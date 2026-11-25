@@ -47,6 +47,12 @@ Instala las dependencias:
 pip install -r tools/requirements.txt
 ```
 
+Excluye de git los ficheros generados. El repositorio no tiene `.gitignore`, así que la lista se guarda solo en tu copia local (`.git/info/exclude`):
+
+```bash
+printf '%s\n' 'skills/archifact-workspace/' '__pycache__/' '.venv/' '*.skill' '.ruff_cache/' '.pytest_cache/' >> .git/info/exclude
+```
+
 ## 3. Validar el repositorio (tras T014)
 
 ```bash

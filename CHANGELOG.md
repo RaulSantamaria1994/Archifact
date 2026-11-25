@@ -12,4 +12,8 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - `LICENSE` con la licencia MIT (T002, #2).
 - `CHANGELOG.md` con el formato Keep a Changelog (T003).
 
+### Cambiado
+- La tarea T004 pasa a ser la traducción del repositorio al inglés (decisión R-10).
+- El repositorio no incluirá `.gitignore`: las exclusiones son locales (decisión R-13).
+
 [Unreleased]: https://github.com/RaulSantamaria1994/Archifact/commits/main

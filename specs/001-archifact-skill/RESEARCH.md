@@ -59,9 +59,9 @@ Cada decisión sigue el formato: **Decisión**, **Motivo** y **Alternativas desc
 - **Alternativas descartadas:** Apache-2.0, más larga y sin ventaja para este proyecto.
 
 ### R-10 · Idioma
-- **Decisión:** el contenido en español; el código y los nombres de ficheros en inglés.
-- **Motivo:** legible para el equipo y estándar en el código.
-- **Alternativas descartadas:** todo en inglés, menos accesible para el equipo actual.
+- **Decisión:** todo el repositorio en inglés: documentación, fichas, código, comentarios y mensajes de commit. Se aplica en la tarea T004. La skill sigue respondiendo en el idioma del usuario (FR-019).
+- **Motivo:** decisión del propietario del proyecto. El inglés es el idioma estándar del código abierto y de las herramientas de IA, y así cualquier desarrollador puede contribuir.
+- **Alternativas descartadas:** contenido en español con código en inglés (decisión anterior, sustituida el 2026-11-25).
 
 ### R-11 · Flujo de trabajo con Git
 - **Decisión:** GitHub Flow: una rama por cambio desde `main`, pull request, integración continua, revisión humana y "Squash and merge". Mensajes con Conventional Commits.
@@ -76,6 +76,14 @@ Cada decisión sigue el formato: **Decisión**, **Motivo** y **Alternativas desc
   - Los ficheros de los casos de prueba (`prompt.md` y graders) mantienen su nombre en minúsculas porque lo exige `claude plugin eval`.
   - En macOS y Windows, que no distinguen mayúsculas de minúsculas en los nombres, un cambio solo de mayúsculas se hace con `git mv`.
 - **Alternativas descartadas:** minúsculas, como en Spec Kit; mayúsculas también en los casos de prueba, que rompería la herramienta de evals.
+
+### R-13 · Sin `.gitignore` en el repositorio
+- **Decisión:** el repositorio no incluye `.gitignore`. Cada copia local excluye los ficheros generados en `.git/info/exclude` ([`QUICKSTART.md` §2](QUICKSTART.md#2-preparar-el-entorno-tras-t008)).
+- **Motivo:** decisión del propietario del proyecto.
+- **Consecuencias:**
+  - `git add .` y `git add -A` están prohibidos: cada commit añade solo los ficheros de su tarea.
+  - Si alguien sube un fichero generado (`skills/archifact-workspace/`, `__pycache__/`), la revisión de la PR lo detecta y se quita en la misma rama.
+- **Alternativas descartadas:** un `.gitignore` versionado, que es la práctica habitual.
 
 ---
 

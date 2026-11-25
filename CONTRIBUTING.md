@@ -111,6 +111,8 @@ Ejecuta las comprobaciones que ya existan (ver [`QUICKSTART.md` §3](specs/001-a
 
 ### Paso 5 · Haz el commit y súbelo
 
+Añade solo los ficheros de la tarea, uno a uno. **NO DEBES** usar `git add .` ni `git add -A`: el repositorio no tiene `.gitignore` y subirías ficheros generados.
+
 ```bash
 git add <ficheros>
 ```

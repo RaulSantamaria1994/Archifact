@@ -33,7 +33,13 @@
 - [X] T001 🛑 (persona) Configurar GitHub: opciones de merge y protección de `main` ([`CONTRIBUTING.md` §2](../../CONTRIBUTING.md#2-configuración-inicial-de-github-una-sola-vez)), salvo la regla de status checks
 - [X] T002 [P] Crear `LICENSE` con el texto MIT, el año 2026 y el titular del repositorio
 - [X] T003 [P] Crear `CHANGELOG.md` en formato Keep a Changelog, con la sección `[Unreleased]`
-- [ ] T004 [P] Crear `.gitignore` con las entradas de [`PLAN.md` §5.2](PLAN.md#52-código-y-contenido-raíz-del-repositorio)
+- [ ] T004 Traducir todo el repositorio al inglés ([`RESEARCH.md` R-10](RESEARCH.md#r-10--idioma)). Bloquea T005–T060: ninguna otra tarea empieza hasta su merge.
+  1. Traduce el contenido de todos los ficheros del repositorio. No cambies los nombres de fichero ni los identificadores (`T0NN`, `FR-0NN`, `SC-0NN`, `V-NN`, `R-NN`, `D01`–`D14`, `US1`–`US5`).
+  2. Cambia las reglas de idioma a inglés: constitución §5.2 y §6 (documentación, docstrings y comentarios), `CONTRIBUTING.md` §5 (descripción del commit), campo `name` de los contratos de fichas y tarea T005 (Contributor Covenant en inglés). La skill sigue respondiendo en el idioma del usuario (FR-019).
+  3. Añade a la constitución §5.2 esta excepción: los datos de prueba que comprueban FR-019 pueden estar en otro idioma. Sube la constitución a la versión 1.3.0.
+  4. Cambia las secciones del CHANGELOG a las de Keep a Changelog en inglés (`Added`, `Changed`, `Fixed`…) y su enlace a la versión en inglés.
+  5. Actualiza los enlaces con ancla (`#…`) a los nuevos títulos.
+  6. Comprueba que `grep -rnP "[áéíóúüñÁÉÍÓÚÜÑ¿¡]" --exclude-dir=.git .` no devuelve resultados y que no hay enlaces internos rotos. Pon el resultado de las 2 comprobaciones en la descripción de la PR.
 - [ ] T005 [P] Crear `CODE_OF_CONDUCT.md` con Contributor Covenant 2.1 en español
 - [ ] T006 [P] Crear `SECURITY.md`: cómo reportar un problema y en qué plazo se responde (7 días)
 - [ ] T007 [P] Crear `pyproject.toml` con la configuración de [`PLAN.md` §5.2](PLAN.md#52-código-y-contenido-raíz-del-repositorio)
