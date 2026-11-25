@@ -22,7 +22,7 @@ description: >
 | Campo | Obligatorio | Regla |
 |---|---|---|
 | `name` | Sí | Exactamente `archifact` |
-| `description` | Sí | Dice qué hace y cuándo usarla. Se optimiza en la tarea T060. |
+| `description` | Sí | Dice qué hace y cuándo usarla. Se optimiza en la tarea T055. |
 
 ## Cuerpo
 

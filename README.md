@@ -14,25 +14,32 @@ El proyecto sigue estándares abiertos de desarrollo con IA:
 - [AGENTS.md](https://agents.md) para las instrucciones a agentes de IA.
 - [Agent Skills](https://agentskills.io) para la estructura de la skill.
 
-| Orden | Fichero | Qué contiene |
-|---|---|---|
-| 1 | [`AGENTS.md`](AGENTS.md) | Instrucciones para agentes de IA y mapa del repositorio |
-| 2 | [`.specify/memory/constitution.md`](.specify/memory/constitution.md) | Reglas no negociables |
-| 3 | [`spec.md`](specs/001-archifact-skill/spec.md) | Qué hace la skill y por qué |
-| 4 | [`plan.md`](specs/001-archifact-skill/plan.md) | Cómo se construye |
-| 5 | [`data-model.md`](specs/001-archifact-skill/data-model.md) | Entidades y reglas de validación |
-| 6 | [`contracts/`](specs/001-archifact-skill/contracts/) | Formato exacto de cada tipo de fichero |
-| 7 | [`research.md`](specs/001-archifact-skill/research.md) | Decisiones tomadas y su motivo |
-| 8 | [`tasks.md`](specs/001-archifact-skill/tasks.md) | Tareas en orden |
-| 9 | [`quickstart.md`](specs/001-archifact-skill/quickstart.md) | Cómo probarla |
-| — | [`docs/glossary.md`](docs/glossary.md) | Definiciones de términos |
+| Fichero | Qué contiene |
+|---|---|
+| [`AGENTS.md`](AGENTS.md) | Instrucciones para agentes de IA: orden de lectura y protocolo |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Flujo de ramas, pull requests y recetas de mantenimiento |
+| [`.specify/memory/constitution.md`](.specify/memory/constitution.md) | Reglas no negociables |
+| [`spec.md`](specs/001-archifact-skill/spec.md) | Qué hace la skill y por qué |
+| [`plan.md`](specs/001-archifact-skill/plan.md) | Cómo se construye |
+| [`data-model.md`](specs/001-archifact-skill/data-model.md) | Entidades y reglas de validación |
+| [`contracts/`](specs/001-archifact-skill/contracts/) | Formato exacto de cada tipo de fichero |
+| [`research.md`](specs/001-archifact-skill/research.md) | Decisiones tomadas y su motivo |
+| [`tasks.md`](specs/001-archifact-skill/tasks.md) | Tareas en orden |
+| [`quickstart.md`](specs/001-archifact-skill/quickstart.md) | Cómo probarla |
+| [`docs/glossary.md`](docs/glossary.md) | Definiciones de términos |
+
+## Flujo de trabajo
+
+Todo cambio va en **una rama nueva**, entra en `main` mediante una **pull request** y la mergea **una persona** tras comprobarla.
+El procedimiento completo está en [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Contribuir
 
-1. Lee `AGENTS.md` y la constitución.
-2. Elige la primera tarea sin marcar de `tasks.md`.
-3. Sigue el protocolo de `AGENTS.md`.
+| Si eres… | Empieza por |
+|---|---|
+| Un agente de IA | [`AGENTS.md`](AGENTS.md) §1: orden de lectura obligatorio |
+| Una persona | Este README → [constitución](.specify/memory/constitution.md) → [`spec.md`](specs/001-archifact-skill/spec.md) → [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 ## Licencia
 
-MIT (el fichero `LICENSE` se crea en la tarea T001).
+MIT (el fichero `LICENSE` se crea en la tarea T002).

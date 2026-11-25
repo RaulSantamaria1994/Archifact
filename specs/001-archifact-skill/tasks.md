@@ -17,27 +17,29 @@
 ## Cómo leer este fichero
 
 - **Formato:** `- [ ] T000 [P] [USn] Descripción con la ruta exacta`
-  - `[P]`: se puede hacer en paralelo con otras `[P]` de la misma fase (son ficheros distintos y no dependen entre sí).
+  - `[P]`: se puede hacer a la vez que otras `[P]` de la misma fase, en ramas distintas. Un mismo agente hace una sola tarea a la vez.
   - `[USn]`: historia de usuario de `spec.md` a la que pertenece.
-  - 🛑: checkpoint. La IA para hasta que una persona escriba "aprobado".
-- **Al terminar cada tarea:** cumple la [definición de hecho](../../.specify/memory/constitution.md#83-definición-de-hecho-todas-las-tareas) y marca `[X]`.
-- **Si algo es ambiguo:** para y pregunta ([principio XIII](../../.specify/memory/constitution.md#xiii-ejecución-por-ia-con-control-humano)).
+  - 🛑: checkpoint. La IA presenta el resultado en la PR y no sigue hasta que la persona lo apruebe.
+  - **(persona):** la hace una persona, no la IA.
+- **Cada tarea es un cambio:** una rama, una PR y un merge ([`CONTRIBUTING.md` §4](../../CONTRIBUTING.md#4-flujo-de-trabajo-por-ramas)).
+- **Una tarea está hecha** cuando su PR está mergeada ([constitución §8.3](../../.specify/memory/constitution.md#83-definición-de-hecho-todas-las-tareas)).
+- **Si algo es ambiguo:** para y pregunta.
 - **Rutas:** las que empiezan por `references/` cuelgan de `skills/archifact/`.
 
 ---
 
 ## Fase 1 · Preparación
 
-- [ ] T001 [P] Crear `LICENSE` con el texto MIT, el año 2026 y el titular del repositorio
-- [ ] T002 [P] Crear `CHANGELOG.md` en formato Keep a Changelog, con la sección `[Unreleased]`
-- [ ] T003 [P] Crear `.gitignore` con las entradas de [`plan.md` §5.2](plan.md#52-código-y-contenido-raíz-del-repositorio)
-- [ ] T004 [P] Crear `CODE_OF_CONDUCT.md` con Contributor Covenant 2.1 en español
-- [ ] T005 [P] Crear `SECURITY.md`: cómo reportar un problema y en qué plazo se responde (7 días)
-- [ ] T006 [P] Crear `pyproject.toml` con la configuración de [`plan.md` §5.2](plan.md#52-código-y-contenido-raíz-del-repositorio)
-- [ ] T007 [P] Crear `tools/requirements.txt` con `PyYAML`, `pytest` y `ruff` en sus versiones estables actuales, fijadas con `==`
-- [ ] T008 Crear `CONTRIBUTING.md` con: flujo SDD, Git y versionado ([constitución §8](../../.specify/memory/constitution.md#8-flujo-de-desarrollo)), revisiones y recetas ([`plan.md` §7](plan.md#7-mantenimiento)) y cómo ejecutar los evals ([`quickstart.md`](quickstart.md))
+- [ ] T001 🛑 (persona) Configurar GitHub: opciones de merge y protección de `main` ([`CONTRIBUTING.md` §2](../../CONTRIBUTING.md#2-configuración-inicial-de-github-una-sola-vez)), salvo la regla de status checks
+- [ ] T002 [P] Crear `LICENSE` con el texto MIT, el año 2026 y el titular del repositorio
+- [ ] T003 [P] Crear `CHANGELOG.md` en formato Keep a Changelog, con la sección `[Unreleased]`
+- [ ] T004 [P] Crear `.gitignore` con las entradas de [`plan.md` §5.2](plan.md#52-código-y-contenido-raíz-del-repositorio)
+- [ ] T005 [P] Crear `CODE_OF_CONDUCT.md` con Contributor Covenant 2.1 en español
+- [ ] T006 [P] Crear `SECURITY.md`: cómo reportar un problema y en qué plazo se responde (7 días)
+- [ ] T007 [P] Crear `pyproject.toml` con la configuración de [`plan.md` §5.2](plan.md#52-código-y-contenido-raíz-del-repositorio)
+- [ ] T008 [P] Crear `tools/requirements.txt` con `PyYAML`, `pytest` y `ruff` en sus versiones estables actuales, fijadas con `==`
 
-**Checkpoint:** el repositorio tiene los ficheros estándar.
+**Checkpoint:** `main` está protegida y tiene los ficheros estándar.
 
 ---
 
@@ -50,29 +52,30 @@
 - [ ] T010 [P] Crear `references/stacks/_template.md` según [`contracts/stack-card.md`](contracts/stack-card.md)
 - [ ] T011 [P] Crear `references/technologies/_template.md` según [`contracts/technology-card.md`](contracts/technology-card.md)
 
-**Validador (primero los tests)**
+**Validador e integración continua (primero los tests)**
 - [ ] T012 Crear `tools/tests/fixtures/` con 1 ficha válida y 1 inválida por tipo, 1 caso de prueba válido y 1 inválido, y 1 matriz válida y 1 inválida
 - [ ] T013 Escribir `tools/tests/test_validate_references.py` con al menos 1 test por regla V-01 a V-10 ([`data-model.md` §9](data-model.md#9-reglas-de-validación)). Comprobar que todos fallan.
 - [ ] T014 Implementar `tools/validate_references.py` hasta que pasen todos los tests de T013
+- [ ] T015 Crear `.github/workflows/validate.yml`: un job llamado `validate` que en cada PR hacia `main` ejecuta el validador, `ruff check`, `ruff format --check` y `pytest`
+- [ ] T016 🛑 (persona) Activar en el ruleset `protect-main` la regla "Require status checks to pass" con el check `validate` ([`CONTRIBUTING.md` §2.2](../../CONTRIBUTING.md#22-protección-de-main))
 
 **Skill**
-- [ ] T015 Crear `skills/archifact/SKILL.md` según [`contracts/skill-md.md`](contracts/skill-md.md)
-- [ ] T016 Crear `references/workflow/1-interview.md` con la tabla de drivers ([`data-model.md` §1](data-model.md#1-driver)), las restricciones (§2), la plantilla del perfil (§3) y 1 ejemplo de descripción con el perfil que resulta. Sin reglas de preguntas (llegan en T042).
-- [ ] T017 Crear `references/workflow/2-decision.md` con los pasos 1 a 5 de [`plan.md` §4.2](plan.md#42-algoritmo-de-decisión) y la matriz vacía (celdas con `?`) según [`data-model.md` §5](data-model.md#5-matriz-de-decisión)
-- [ ] T018 Crear `references/workflow/3-report.md` según [`contracts/report.md`](contracts/report.md), con un informe de ejemplo corto
-- [ ] T019 [P] Crear `skills/archifact/assets/adr-template.md` con las secciones de MADR: Contexto, Decisión, Alternativas y Consecuencias
-- [ ] T020 [P] Crear `skills/archifact/assets/c4-mermaid-template.md` con un diagrama de contexto y uno de contenedores, con huecos `<...>`
+- [ ] T017 Crear `skills/archifact/SKILL.md` según [`contracts/skill-md.md`](contracts/skill-md.md)
+- [ ] T018 Crear `references/workflow/1-interview.md` con la tabla de drivers ([`data-model.md` §1](data-model.md#1-driver)), las restricciones (§2), la plantilla del perfil (§3) y 1 ejemplo de descripción con el perfil que resulta. Sin reglas de preguntas (llegan en T040).
+- [ ] T019 Crear `references/workflow/2-decision.md` con los pasos 1 a 5 de [`plan.md` §4.2](plan.md#42-algoritmo-de-decisión) y la matriz vacía (celdas con `?`) según [`data-model.md` §5](data-model.md#5-matriz-de-decisión)
+- [ ] T020 Crear `references/workflow/3-report.md` según [`contracts/report.md`](contracts/report.md), con un informe de ejemplo corto
+- [ ] T021 [P] Crear `skills/archifact/assets/adr-template.md` con las secciones de MADR: Contexto, Decisión, Alternativas y Consecuencias
+- [ ] T022 [P] Crear `skills/archifact/assets/c4-mermaid-template.md` con un diagrama de contexto y uno de contenedores, con huecos `<...>`
 
 **Contenido base**
-- [ ] T021 🛑 Crear las fichas piloto `references/architectures/deployment/modular-monolith.md`, `references/stacks/fastapi.md` y `references/technologies/databases.md`, más los 3 `_index.md` (tabla: `id`, nombre, descripción de una línea y enlace). Presentarlas a la persona y aplicar sus correcciones también a las plantillas.
-- [ ] T022 [P] Crear las 6 fichas restantes de `references/architectures/deployment/` ([`data-model.md` §4.1](data-model.md#41-lista-exacta-de-fichas)) con el mismo formato que la piloto
-- [ ] T023 [P] Crear las 8 fichas de `references/architectures/code/`
-- [ ] T024 [P] Crear las 5 fichas de `references/architectures/frontend/`
-- [ ] T025 Añadir las 20 fichas a `references/architectures/_index.md`
-- [ ] T026 Rellenar la matriz de `references/workflow/2-decision.md`. Calcular a mano `small-shop-django-react`, `b2b-saas-multitenant` y `large-org-many-teams`, y comprobar que gana la arquitectura que espera `spec.md`. Si la matriz no cabe en 200 líneas, moverla a `references/workflow/2b-decision-matrix.md` y enlazarla.
-- [ ] T027 Ejecutar el validador, `ruff check`, `ruff format --check` y `pytest` sin errores
+- [ ] T023 🛑 Crear las fichas piloto `references/architectures/deployment/modular-monolith.md`, `references/stacks/fastapi.md` y `references/technologies/databases.md`, más los 3 `_index.md` (tabla: `id`, nombre, descripción de una línea y enlace). Aplicar las correcciones de la persona también a las plantillas.
+- [ ] T024 [P] Crear las 6 fichas restantes de `references/architectures/deployment/` ([`data-model.md` §4.1](data-model.md#41-lista-exacta-de-fichas)) con el mismo formato que la piloto
+- [ ] T025 [P] Crear las 8 fichas de `references/architectures/code/`
+- [ ] T026 [P] Crear las 5 fichas de `references/architectures/frontend/`
+- [ ] T027 Añadir las 20 fichas a `references/architectures/_index.md`
+- [ ] T028 Rellenar la matriz de `references/workflow/2-decision.md`. Calcular a mano `small-shop-django-react`, `b2b-saas-multitenant` y `large-org-many-teams`, poner los cálculos en la descripción de la PR y comprobar que gana la arquitectura que espera `spec.md`. Si la matriz no cabe en 200 líneas, moverla a `references/workflow/2b-decision-matrix.md` y enlazarla.
 
-**Checkpoint:** la base está lista. Las historias pueden empezar.
+**Checkpoint:** la base está lista y la integración continua está en verde.
 
 ---
 
@@ -82,18 +85,17 @@
 **Prueba independiente:** los 11 casos de la historia 1 cumplen SC-001, SC-002 y SC-003.
 
 **Casos de prueba (primero)**
-- [ ] T028 [P] [US1] Crear los 11 casos de la historia 1 en `skills/archifact/evals/<id>/` según [`contracts/eval-case.md`](contracts/eval-case.md)
-- [ ] T029 [US1] 🛑 Presentar una tabla de caso, prompt resumido y `expected_outcome`. Aplicar las correcciones de la persona.
+- [ ] T029 [US1] 🛑 Crear los 11 casos de la historia 1 en `skills/archifact/evals/<id>/` según [`contracts/eval-case.md`](contracts/eval-case.md). En la PR, incluir una tabla de caso, prompt resumido y `expected_outcome` para que la persona la revise.
 
 **Implementación**
 - [ ] T030 [P] [US1] Crear las 7 fichas restantes de `references/stacks/` con el mismo formato que `fastapi.md`
 - [ ] T031 [US1] Añadir las 8 fichas a `references/stacks/_index.md`
-- [ ] T032 [US1] Completar en `SKILL.md` el caso especial "stack sin ficha" (FR-011) y "fuera de alcance"
+- [ ] T032 [US1] Completar en `SKILL.md` los casos especiales "stack sin ficha" (FR-011) y "fuera de alcance"
 
 **Evaluación**
-- [ ] T033 [US1] Ejecutar con `skill-creator` los 11 casos con y sin la skill (1 ejecución por caso). Guardar en `skills/archifact-workspace/iteration-1/`, con `timing.json`.
+- [ ] T033 [US1] Ejecutar con `skill-creator` los 11 casos con y sin la skill (1 ejecución por caso). Guardar en `skills/archifact-workspace/iteration-1/`, con `timing.json`. Esta tarea no cambia ficheros versionados: su PR solo marca la tarea y resume los resultados.
 - [ ] T034 [US1] 🛑 Calificar, generar `benchmark.json` y el visor con `generate_review.py`, y entregárselo a la persona. Esperar su `feedback.json`.
-- [ ] T035 [US1] Corregir e iterar (máximo 5 iteraciones) hasta cumplir SC-001, SC-002 y SC-003. Si en la quinta no se cumplen, parar e informar.
+- [ ] T035 [US1] Corregir e iterar (máximo 5 iteraciones, una rama para todas) hasta cumplir SC-001, SC-002 y SC-003. Si en la quinta no se cumplen, parar e informar.
 
 **Checkpoint:** MVP funcional. CHANGELOG → `[0.1.0]`.
 
@@ -103,10 +105,9 @@
 
 **Prueba independiente:** los 2 casos de la historia 2 cumplen SC-004.
 
-- [ ] T036 [P] [US2] Crear los 2 casos de la historia 2 en `skills/archifact/evals/`
-- [ ] T037 [US2] 🛑 Revisión de los casos (como en T029)
-- [ ] T038 [US2] Añadir a `references/workflow/2-decision.md` el paso 6 de [`plan.md` §4.2](plan.md#42-algoritmo-de-decisión) y la regla de restricciones incompatibles (FR-005)
-- [ ] T039 [US2] Ejecutar los casos de las historias 1 y 2. Iterar hasta cumplir SC-004 sin que bajen los resultados de la historia 1.
+- [ ] T036 [US2] 🛑 Crear los 2 casos de la historia 2 en `skills/archifact/evals/`, con la tabla de revisión en la PR
+- [ ] T037 [US2] Añadir a `references/workflow/2-decision.md` el paso 6 de [`plan.md` §4.2](plan.md#42-algoritmo-de-decisión) y la regla de restricciones incompatibles (FR-005)
+- [ ] T038 [US2] Ejecutar los casos de las historias 1 y 2. Iterar hasta cumplir SC-004 sin que bajen los resultados de la historia 1.
 
 **Checkpoint:** las historias 1 y 2 funcionan.
 
@@ -116,10 +117,9 @@
 
 **Prueba independiente:** los 2 casos de la historia 3 cumplen SC-005.
 
-- [ ] T040 [P] [US3] Crear los 2 casos de la historia 3. `vague-description-asks-questions` no lleva los graders comunes.
-- [ ] T041 [US3] 🛑 Revisión de los casos
-- [ ] T042 [US3] Añadir a `references/workflow/1-interview.md` las reglas de la entrevista: preguntar los críticos, como máximo 5 preguntas por ronda y 2 rondas, y valores por defecto declarados (FR-003, FR-004)
-- [ ] T043 [US3] Ejecutar los casos de las historias 1, 2 y 3. Iterar hasta cumplir SC-005 sin regresiones.
+- [ ] T039 [US3] 🛑 Crear los 2 casos de la historia 3. `vague-description-asks-questions` no lleva los graders comunes.
+- [ ] T040 [US3] Añadir a `references/workflow/1-interview.md` las reglas de la entrevista: preguntar los críticos, como máximo 5 preguntas por ronda y 2 rondas, y valores por defecto declarados (FR-003, FR-004)
+- [ ] T041 [US3] Ejecutar los casos de las historias 1, 2 y 3. Iterar hasta cumplir SC-005 sin regresiones.
 
 **Checkpoint:** las historias 1 a 3 funcionan.
 
@@ -129,12 +129,11 @@
 
 **Prueba independiente:** el caso de la historia 4 cumple sus graders.
 
-- [ ] T044 [P] [US4] Crear el caso `no-stack-suggests-stack`
-- [ ] T045 [US4] 🛑 Revisión del caso
-- [ ] T046 [P] [US4] Crear las 6 fichas restantes de `references/technologies/` con el mismo formato que `databases.md`
-- [ ] T047 [US4] Añadir las 7 fichas a `references/technologies/_index.md`
-- [ ] T048 [US4] Añadir a `SKILL.md` la regla para proponer un stack cuando no hay ninguno (FR-012)
-- [ ] T049 [US4] Ejecutar todos los casos. Iterar hasta que el caso nuevo pase sin regresiones.
+- [ ] T042 [US4] 🛑 Crear el caso `no-stack-suggests-stack`
+- [ ] T043 [P] [US4] Crear las 6 fichas restantes de `references/technologies/` con el mismo formato que `databases.md`
+- [ ] T044 [US4] Añadir las 7 fichas a `references/technologies/_index.md`
+- [ ] T045 [US4] Añadir a `SKILL.md` la regla para proponer un stack cuando no hay ninguno (FR-012)
+- [ ] T046 [US4] Ejecutar todos los casos. Iterar hasta que el caso nuevo pase sin regresiones.
 
 **Checkpoint:** las historias 1 a 4 funcionan. CHANGELOG → `[0.2.0]`.
 
@@ -144,14 +143,12 @@
 
 **Prueba independiente:** los 3 escenarios de la historia 5 pasan. Son tests de `pytest` y una prueba manual, no evals.
 
-- [ ] T050 [P] [US5] Escribir `tools/tests/test_check_freshness.py` (escenario `freshness-detects-old-card` y los 3 límites de antigüedad). Comprobar que fallan.
-- [ ] T051 [US5] Implementar `tools/check_freshness.py` hasta que pasen los tests de T050. Código de salida `1` si hay fichas caducadas.
-- [ ] T052 [P] [US5] Añadir a `tools/tests/test_validate_references.py` el escenario `validator-reports-missing-field`, si T013 no lo cubre ya
-- [ ] T053 [P] [US5] Crear `.github/workflows/validate.yml`: en cada pull request ejecuta el validador, `ruff check`, `ruff format --check` y `pytest`
-- [ ] T054 [P] [US5] Crear `.github/workflows/freshness.yml`: el día 1 de cada mes ejecuta `check_freshness.py` y, si falla, abre un issue con la lista
-- [ ] T055 [P] [US5] Crear `.github/ISSUE_TEMPLATE/new-stack.md`, `knowledge-update.md` y `wrong-recommendation.md` (este último pide el prompt, la respuesta recibida y la esperada)
-- [ ] T056 [P] [US5] Crear `.github/pull_request_template.md` con la definición de hecho de la constitución
-- [ ] T057 [US5] Probar el escenario `new-stack-without-skill-changes`: en una rama temporal, añadir un stack ficticio siguiendo `CONTRIBUTING.md` y comprobar SC-008. Borrar después la rama.
+- [ ] T047 [US5] Escribir `tools/tests/test_check_freshness.py` (escenario `freshness-detects-old-card` y los 3 límites de antigüedad). Comprobar que fallan.
+- [ ] T048 [US5] Implementar `tools/check_freshness.py` hasta que pasen los tests de T047. Código de salida `1` si hay fichas caducadas.
+- [ ] T049 [P] [US5] Añadir a `tools/tests/test_validate_references.py` el escenario `validator-reports-missing-field`, si T013 no lo cubre ya
+- [ ] T050 [P] [US5] Crear `.github/workflows/freshness.yml`: el día 1 de cada mes ejecuta `check_freshness.py` y, si falla, abre un issue con la lista
+- [ ] T051 [P] [US5] Crear `.github/ISSUE_TEMPLATE/new-stack.md`, `knowledge-update.md` y `wrong-recommendation.md` (este último pide el prompt, la respuesta recibida y la esperada)
+- [ ] T052 [US5] Probar el escenario `new-stack-without-skill-changes`: en una rama temporal, añadir un stack ficticio con [`CONTRIBUTING.md` §9.1](../../CONTRIBUTING.md#91-añadir-un-stack) y comprobar SC-008. Cerrar la PR de prueba sin merge y anotar el resultado en la PR de esta tarea.
 
 **Checkpoint:** el mantenimiento está automatizado. CHANGELOG → `[0.3.0]`.
 
@@ -159,14 +156,14 @@
 
 ## Fase 8 · Cierre y publicación
 
-- [ ] T058 Crear 9 casos más hasta llegar a 25 (SC-009): primero 1 por cada stack y por cada arquitectura de despliegue que aún no tengan caso. Añadir antes su escenario a `spec.md`. 🛑 Revisión.
-- [ ] T059 🛑 Crear `tests/trigger-queries.json` con 20 consultas: 10 que deben activar la skill y 10 casos límite que no (ejemplo: "explícame qué es CQRS"). Presentarlas a la persona.
-- [ ] T060 Optimizar la `description` de `SKILL.md` con el optimizador de `skill-creator` (5 iteraciones) hasta cumplir SC-006. Enseñar la versión anterior y la nueva.
-- [ ] T061 Ejecución final: todos los casos, 3 ejecuciones cada uno. Verificar de SC-001 a SC-009.
-- [ ] T062 [P] Crear `.claude-plugin/plugin.json` y `.claude-plugin/marketplace.json` siguiendo la documentación oficial de plugins de Claude Code. Probar la instalación.
-- [ ] T063 Empaquetar el `.skill` con el script de `skill-creator`. Comprobar que no incluye `evals/` ni `archifact-workspace/`.
-- [ ] T064 Completar `README.md`: instalación en Claude Code y claude.ai, y 1 ejemplo real de informe
-- [ ] T065 🛑 Pasar el CHANGELOG a `[1.0.0]`, crear la etiqueta `v1.0.0` y una release en GitHub con el `.skill` adjunto, cuando la persona lo apruebe
+- [ ] T053 🛑 Crear 9 casos más hasta llegar a 25 (SC-009): primero 1 por cada stack y por cada arquitectura de despliegue que aún no tengan caso. Añadir antes su escenario a `spec.md`.
+- [ ] T054 🛑 Crear `tests/trigger-queries.json` con 20 consultas: 10 que deben activar la skill y 10 casos límite que no (ejemplo: "explícame qué es CQRS")
+- [ ] T055 Optimizar la `description` de `SKILL.md` con el optimizador de `skill-creator` (5 iteraciones) hasta cumplir SC-006. Poner la versión anterior y la nueva en la PR.
+- [ ] T056 Ejecución final: todos los casos, 3 ejecuciones cada uno. Verificar de SC-001 a SC-009 y poner la tabla de resultados en la PR.
+- [ ] T057 [P] Crear `.claude-plugin/plugin.json` y `.claude-plugin/marketplace.json` siguiendo la documentación oficial de plugins de Claude Code. Probar la instalación.
+- [ ] T058 Empaquetar el `.skill` con el script de `skill-creator`. Comprobar que no incluye `evals/` ni `archifact-workspace/`.
+- [ ] T059 Completar `README.md`: instalación en Claude Code y claude.ai, y 1 ejemplo real de informe
+- [ ] T060 🛑 Abrir la PR `chore/release-1.0.0` que pasa el CHANGELOG a `[1.0.0]`. Tras el merge, la persona crea la etiqueta `v1.0.0` y la release en GitHub con el `.skill` adjunto.
 
 ---
 
@@ -183,10 +180,10 @@
 | 7 · Historia 5 | 2 | 8 |
 | 8 · Cierre | 4, 5, 6, 7 | — |
 
-**En paralelo:** cuando la fase 3 termine, las fases 4, 5 y 6 pueden avanzar a la vez. La fase 7 puede hacerse desde que termine la fase 2.
+**En paralelo (varias personas o agentes):** cuando termine la fase 3, las fases 4, 5 y 6 pueden avanzar a la vez en ramas distintas. La fase 7 puede empezar cuando termine la fase 2.
 
 ## Estrategia
 
-1. **MVP primero:** fases 1, 2 y 3. Parar en el checkpoint y validar con la persona.
+1. **MVP primero:** fases 1, 2 y 3. Validar con la persona en el checkpoint.
 2. **Incremental:** una historia cada vez. Cada una se prueba sola y no rompe las anteriores.
-3. **Commits:** uno por tarea, con el mensaje `T0NN: <descripción>`.
+3. **Una tarea, una rama, una PR:** el merge lo hace siempre una persona.

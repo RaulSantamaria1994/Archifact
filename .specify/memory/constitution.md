@@ -82,9 +82,16 @@ Una instrucción que admite dos interpretaciones es un error.
 Cada dato vive en un único fichero. Los demás enlazan a él.
 
 ### XIII. Ejecución por IA con control humano
-- La IA ejecuta las tareas de `tasks.md` en orden.
+- La IA ejecuta las tareas de `tasks.md` en orden, una a la vez.
+- La IA lee los documentos en el orden fijo de `AGENTS.md` §1 al inicio de cada sesión, sin fiarse de la memoria de la conversación.
 - Si algo es ambiguo, contradictorio o falta información, la IA **DEBE** parar y preguntar. **NO DEBE** suponer.
 - En cada checkpoint marcado con 🛑, la IA **DEBE** parar hasta que una persona apruebe.
+
+### XIV. Todo cambio pasa por una pull request
+- Todo cambio se hace en una rama nueva creada desde `main` actualizado.
+- Todo cambio entra en `main` mediante una pull request con la integración continua en verde.
+- Solo una persona hace el merge, siempre con "Squash and merge". La IA **NO DEBE** hacer merge, aprobar PR ni hacer push a `main`.
+- El procedimiento está en [`CONTRIBUTING.md`](../../CONTRIBUTING.md).
 
 ---
 
@@ -199,20 +206,24 @@ def count_lines(file_path: Path) -> int:
 4. **Implementar:** se ejecutan las tareas una a una.
 
 ### 8.2 Git
+El procedimiento completo está en [`CONTRIBUTING.md`](../../CONTRIBUTING.md). Resumen:
+
 | Elemento | Regla | Ejemplo |
 |---|---|---|
-| Rama | Una por especificación | `001-archifact-skill` |
-| Commit | Uno por tarea: `<ID>: <descripción en imperativo>` | `T001: crear LICENSE` |
-| Pull request | Una por cada checkpoint de fase de `tasks.md` | — |
-| CHANGELOG | Cada tarea añade su línea en `[Unreleased]` | — |
-| Versiones | SemVer: MAYOR = cambia el flujo o el formato del informe; MENOR = ficha nueva; PARCHE = corrección | `1.2.0` |
+| Rama | Una por cambio (una tarea = un cambio), creada desde `main` | `docs/T002-license` |
+| Commit | Conventional Commits: `<tipo>(<id>): <descripción en imperativo>` | `docs(T002): crear LICENSE` |
+| Pull request | Una por rama, con el mismo título que el commit | — |
+| Merge | Squash and merge, solo lo hace una persona | — |
+| CHANGELOG | Cada PR añade su línea en `[Unreleased]` | — |
+| Versiones | SemVer (ver `CONTRIBUTING.md` §8) | `1.2.0` |
 
 ### 8.3 Definición de hecho (todas las tareas)
 - [ ] Se cumple lo que pide la tarea y su contrato en `contracts/`.
 - [ ] El validador, `ruff` y `pytest` terminan sin errores (desde que existen).
-- [ ] El CHANGELOG tiene la línea de la tarea.
+- [ ] El CHANGELOG tiene la línea de la tarea (desde que existe).
 - [ ] La tarea está marcada `[X]` en `tasks.md`.
-- [ ] Hay un commit con el formato de §8.2.
+- [ ] La PR está abierta con la plantilla completa y la integración continua en verde.
+- [ ] Una persona ha hecho el merge. **Hasta el merge, la tarea no está hecha.**
 
 ---
 
@@ -222,4 +233,9 @@ def count_lines(file_path: Path) -> int:
 2. Cambiarla exige una pull request que explique el motivo y actualice los documentos afectados.
 3. Versionado de la constitución: MAYOR = se elimina o redefine un principio; MENOR = se añade un principio o una regla; PARCHE = aclaraciones.
 
-**Versión:** 1.0.0 · **Ratificada:** 2026-11-25 · **Última modificación:** 2026-11-25
+**Versión:** 1.1.0 · **Ratificada:** 2026-11-25 · **Última modificación:** 2026-11-25
+
+| Versión | Cambio |
+|---|---|
+| 1.1.0 | Principio XIV (flujo por ramas y pull requests) y orden de lectura fijo en el principio XIII |
+| 1.0.0 | Versión inicial |

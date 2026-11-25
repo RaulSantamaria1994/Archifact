@@ -11,7 +11,7 @@ Este documento dice **cómo** se construye lo que pide [`spec.md`](spec.md).
 4. [Diseño de la skill](#4-diseño-de-la-skill)
 5. [Estructura del proyecto](#5-estructura-del-proyecto)
 6. [Seguimiento de la complejidad](#6-seguimiento-de-la-complejidad)
-7. [Mantenimiento](#7-mantenimiento)
+7. [Mantenimiento y flujo de trabajo](#7-mantenimiento-y-flujo-de-trabajo)
 
 ---
 
@@ -56,7 +56,8 @@ Dos herramientas en Python validan las fichas y detectan las caducadas. La calid
 | X. Lenguaje explícito | Reglas de redacción y graders sin palabras vagas | ✅ |
 | XI. Optimización medible | Lectura bajo demanda (§4.1) y límites de líneas | ✅ |
 | XII. Una sola fuente | Formatos en `contracts/`, entidades en `data-model.md` | ✅ |
-| XIII. IA con control humano | Checkpoints 🛑 en `tasks.md` | ✅ |
+| XIII. IA con control humano | Checkpoints 🛑 en `tasks.md` y orden de lectura fijo en `AGENTS.md` | ✅ |
+| XIV. Todo cambio por PR | Una rama y una PR por tarea; integración continua desde T015 | ✅ |
 
 ---
 
@@ -191,36 +192,18 @@ No hay excepciones a la constitución.
 
 ---
 
-## 7. Mantenimiento
+## 7. Mantenimiento y flujo de trabajo
 
-Las recetas completas van en `CONTRIBUTING.md` (tarea T008).
-
-### 7.1 Revisiones periódicas
-| Tipo de ficha | Límite de antigüedad |
+| Tema | Dónde está |
 |---|---|
-| Stack | 90 días |
-| Tecnología | 180 días |
-| Arquitectura | 365 días |
+| Flujo por ramas, pull requests y merge | [`CONTRIBUTING.md` §4–§6](../../CONTRIBUTING.md#4-flujo-de-trabajo-por-ramas) |
+| Recetas: añadir un stack o una arquitectura, corregir una recomendación, actualizar fichas | [`CONTRIBUTING.md` §9](../../CONTRIBUTING.md#9-recetas-de-mantenimiento) |
+| Límites de antigüedad de las fichas | [`data-model.md` §4](data-model.md#4-fichas) |
+| Versionado | [`CONTRIBUTING.md` §8](../../CONTRIBUTING.md#8-versionado-y-changelog) |
 
 Todos los evals se ejecutan en cada versión MENOR o MAYOR.
 
-### 7.2 Receta: añadir un stack
-1. Copia `stacks/_template.md` a `stacks/<id>.md`.
-2. Rellénalo consultando la documentación oficial y cítala en `sources`.
-3. Añade su línea en `stacks/_index.md`.
-4. Crea 1 caso de prueba que lo use.
-5. Ejecuta el validador sin errores.
-6. Ejecuta los evals y comprueba que el acierto no baja.
-7. Añade la línea al CHANGELOG y sube la versión MENOR.
-
-### 7.3 Receta: corregir una recomendación errónea
-1. Abre un issue con la plantilla `wrong-recommendation`.
-2. Crea un caso de prueba que reproduzca el error y comprueba que falla.
-3. Corrige la ficha o la matriz.
-4. Ejecuta los evals hasta que el caso pase sin romper otros.
-5. Publica la corrección como versión PARCHE.
-
-### 7.4 Especificaciones futuras
+### 7.1 Especificaciones futuras
 | Especificación | Contenido |
 |---|---|
 | `002-archifact-mcp` | Servidor MCP con un motor de decisión determinista |

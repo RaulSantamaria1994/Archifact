@@ -5,11 +5,11 @@ Cómo preparar el entorno y comprobar que la skill funciona.
 
 ## Índice
 1. [Requisitos](#1-requisitos)
-2. [Preparar el entorno](#2-preparar-el-entorno-tras-t007)
+2. [Preparar el entorno](#2-preparar-el-entorno-tras-t008)
 3. [Validar el repositorio](#3-validar-el-repositorio-tras-t014)
 4. [Probar la skill a mano](#4-probar-la-skill-a-mano-tras-t035)
-5. [Ejecutar los evals](#5-ejecutar-los-evals-tras-t028)
-6. [Comprobar la frescura de las fichas](#6-comprobar-la-frescura-de-las-fichas-tras-t051)
+5. [Ejecutar los evals](#5-ejecutar-los-evals-tras-t029)
+6. [Comprobar la frescura de las fichas](#6-comprobar-la-frescura-de-las-fichas-tras-t048)
 
 ## 1. Requisitos
 
@@ -19,7 +19,7 @@ Cómo preparar el entorno y comprobar que la skill funciona.
 | Python | 3.12 o superior |
 | Claude Code | la última versión |
 
-## 2. Preparar el entorno (tras T007)
+## 2. Preparar el entorno (tras T008)
 
 Clona el repositorio y entra en él:
 
@@ -87,7 +87,7 @@ Abre Claude Code y prueba estos 3 escenarios:
 | 2 | "Quiero hacer una app" | 5 preguntas o menos, sin informe |
 | 3 | "Mi empresa me obliga a usar Angular y Spring Boot para un portal de empleados" | Un informe que usa Angular y Spring Boot, marcados como `[IMPUESTA]` |
 
-## 5. Ejecutar los evals (tras T028)
+## 5. Ejecutar los evals (tras T029)
 
 **Opción A: con la skill `skill-creator`** (la que usa `tasks.md`). Pide a Claude Code:
 
@@ -104,7 +104,7 @@ claude plugin eval . --allow-tools Write,Edit,Bash
 Los resultados se guardan en `skills/archifact-workspace/` (opción A) o en `evals/results/` (opción B).
 Las dos opciones hacen ejecuciones reales del modelo y tienen coste.
 
-## 6. Comprobar la frescura de las fichas (tras T051)
+## 6. Comprobar la frescura de las fichas (tras T048)
 
 ```bash
 python tools/check_freshness.py

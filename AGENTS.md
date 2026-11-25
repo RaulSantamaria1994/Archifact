@@ -1,35 +1,57 @@
 # AGENTS.md
 
-Instrucciones para agentes de IA que trabajen en este repositorio (estándar [agents.md](https://agents.md)).
+Instrucciones para agentes de IA (estándar [agents.md](https://agents.md)). Sigue este fichero **siempre igual**, tengas el contexto que tengas.
+Proyecto: Archifact, una skill que recomienda arquitecturas de software. Se desarrolla con Spec-Driven Development ([Spec Kit](https://github.com/github/spec-kit)).
 
-## Proyecto
-Archifact es una skill de Claude que recomienda la arquitectura de software de un proyecto y la adapta a su stack.
-El repositorio sigue **Spec-Driven Development** con la estructura de [GitHub Spec Kit](https://github.com/github/spec-kit).
+## 1. Orden de lectura al empezar cada sesión
 
-## Dónde está cada cosa
+Lee estos ficheros **en este orden**, completos, al inicio de cada sesión. También si la conversación se ha resumido o si crees recordarlos.
 
-| Necesitas | Lee |
+| # | Fichero | Para qué |
+|---|---|---|
+| 1 | `AGENTS.md` | Este protocolo |
+| 2 | `.specify/memory/constitution.md` | Reglas no negociables |
+| 3 | `CONTRIBUTING.md` | Flujo de ramas, commits y pull requests |
+| 4 | `specs/001-archifact-skill/tasks.md` | Estado del trabajo y siguiente tarea |
+
+**Fuente de verdad del estado:** la rama `main` de GitHub y las pull requests abiertas. **NO DEBES** fiarte de la memoria de la conversación ni de un resumen.
+
+## 2. Qué hacer ahora (sigue el primer caso que se cumpla)
+
+1. **Hay ambigüedad, contradicción o falta información** → para y pregunta a la persona.
+2. **Hay una PR tuya abierta** → lee sus comentarios, aplica los cambios en esa misma rama y espera el merge. No empieces otra tarea.
+3. **La persona pide algo que no está en `tasks.md`** → clasifícalo con `CONTRIBUTING.md` §7 y sigue ese camino.
+4. **En cualquier otro caso** → actualiza `main` y toma la primera tarea `[ ]` de `tasks.md`, de arriba abajo, cuyas fases previas estén completas.
+
+## 3. Qué leer para cada tarea
+
+Después del paso 1, lee **solo** lo que necesite la tarea:
+
+| La tarea… | Lee además |
 |---|---|
-| Las reglas obligatorias | `.specify/memory/constitution.md` |
-| Qué se construye y por qué | `specs/001-archifact-skill/spec.md` |
-| Cómo se construye | `specs/001-archifact-skill/plan.md` |
-| Entidades y reglas de validación | `specs/001-archifact-skill/data-model.md` |
-| El formato exacto de un fichero | `specs/001-archifact-skill/contracts/` |
-| Decisiones y su motivo | `specs/001-archifact-skill/research.md` |
-| Qué tarea toca | `specs/001-archifact-skill/tasks.md` |
-| Cómo probar | `specs/001-archifact-skill/quickstart.md` |
-| Qué significa un término | `docs/glossary.md` |
+| Cita un contrato (`contracts/…`) | Ese contrato |
+| Cita una sección (`plan.md §4.2`, `data-model.md §1`…) | Esa sección |
+| Crea o cambia una ficha | Su contrato, su plantilla `_template.md` y la ficha piloto del mismo tipo |
+| Crea casos de prueba | `contracts/eval-case.md` y los escenarios de `spec.md` |
+| Cambia código Python | La constitución §6 y los tests existentes |
+| Cambia la especificación | `spec.md`, `plan.md` y `checklists/requirements.md` |
+| Usa un término que no conoces | `docs/glossary.md` |
 
-## Protocolo por tarea
-1. Lee la constitución y la tarea en `tasks.md`.
-2. Comprueba que las tareas anteriores están marcadas `[X]`.
-3. Lee el contrato o la sección que cita la tarea.
-4. Modifica **solo** los ficheros que nombra la tarea.
-5. Si algo es ambiguo o falta información, **para y pregunta**. No supongas.
-6. Cumple la definición de hecho (constitución §8.3).
-7. En una tarea con 🛑, para hasta que una persona escriba "aprobado".
+`research.md` solo se lee si la tarea pregunta por el motivo de una decisión.
 
-## Comandos
+## 4. Flujo de cada tarea
+
+El detalle, con comandos, está en `CONTRIBUTING.md` §4.
+
+1. Actualiza `main` y crea la rama `<tipo>/<id>-<descripcion>`.
+2. Modifica **solo** los ficheros que nombra la tarea.
+3. Marca la tarea `[X]` en `tasks.md` y añade su línea al `CHANGELOG.md`.
+4. Ejecuta las comprobaciones locales (§5).
+5. Haz el commit `<tipo>(<id>): <descripción>` y sube la rama.
+6. Abre la PR hacia `main` con la plantilla. En tareas 🛑, explica qué debe aprobar la persona.
+7. Para. Espera la revisión y el merge de la persona.
+
+## 5. Comandos
 
 ```bash
 pip install -r tools/requirements.txt
@@ -47,20 +69,13 @@ ruff check . && ruff format --check .
 pytest
 ```
 
-```bash
-python tools/check_freshness.py
-```
+Ejecuta solo los que ya existan.
 
-## Reglas clave (resumen; manda la constitución)
-- Frases de 25 palabras como máximo, en imperativo y con números concretos.
-- Prohibido: "quizás", "podría", "etc.", "algunos", "normalmente".
-- Contenido en español; código y nombres de ficheros en inglés kebab-case.
-- Cada dato en un único fichero; los demás enlazan.
-- Python 3.12: funciones de 30 líneas como máximo, con type hints y docstring en español.
-- Respeta los límites de líneas de la constitución §7.
-- No escribas versiones ni librerías de memoria: consulta la documentación oficial.
+## 6. Prohibido
 
-## Commits y pull requests
-- Un commit por tarea: `T0NN: <descripción en imperativo>`.
-- Una pull request por cada checkpoint de fase.
-- Cada tarea añade su línea en `CHANGELOG.md`, sección `[Unreleased]`.
+- Hacer commits o push directamente en `main`.
+- Hacer merge o aprobar una pull request.
+- Trabajar en más de una tarea a la vez.
+- Modificar ficheros que la tarea no nombra.
+- Escribir versiones o librerías de memoria: consulta la documentación oficial.
+- Saltarte un checkpoint 🛑.

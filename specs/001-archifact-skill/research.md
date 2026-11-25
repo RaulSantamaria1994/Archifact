@@ -63,6 +63,11 @@ Cada decisión sigue el formato: **Decisión**, **Motivo** y **Alternativas desc
 - **Motivo:** legible para el equipo y estándar en el código.
 - **Alternativas descartadas:** todo en inglés, menos accesible para el equipo actual.
 
+### R-11 · Flujo de trabajo con Git
+- **Decisión:** GitHub Flow: una rama por cambio desde `main`, pull request, integración continua, revisión humana y "Squash and merge". Mensajes con Conventional Commits.
+- **Motivo:** es el flujo más simple y conocido. Cada tarea queda como un solo commit revisado en `main`, y el historial se puede leer como una lista de tareas.
+- **Alternativas descartadas:** Git Flow (ramas `develop` y `release`), demasiado complejo para un solo producto; trabajar en `main` directamente, que no permite revisar antes de integrar.
+
 ---
 
 ## 2. Catálogo de arquitecturas
