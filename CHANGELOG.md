@@ -23,5 +23,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
 - The repository does not include a `.gitignore`: exclusions are local (decision R-13, #4).
 - The whole repository is translated into English, and the language rules now require English (T004).
+- `DATA-MODEL.md` §5.1 defines the Markdown format of the decision matrix, and V-10 checks it.
 
 [Unreleased]: https://github.com/RaulSantamaria1994/Archifact/commits/main
