@@ -107,6 +107,30 @@ A table that states how well each architecture fits each driver value. It lives 
 
 **Consistency rule:** a 0 matches a condition in the card's "When to avoid it"; a 3 matches one in "When to use it".
 
+### 5.1 Markdown format
+
+The validator (V-10) and the skill find the matrix with these rules:
+
+1. The matrix is in a section with the exact title `## Decision matrix`.
+2. That section has 3 subsections with the exact titles `### Deployment`, `### Code` and `### Frontend`, in this order.
+3. Each subsection has exactly 1 table.
+4. The first header cell is `Driver value`. The other header cells are the architecture ids of that layer, in the order of [§4.1](#41-exact-list-of-cards-id).
+5. The first cell of each row is a driver value with the format `<ID> = <value>`. The value is written as in the "Possible values" column of [§1](#1-driver). Example: `D05 = fewer than 100`.
+6. If the matrix is moved to `2B-DECISION-MATRIX.md` (task T028), the same rules apply in that file.
+
+**Example (deployment layer, first 2 columns and 2 rows)**
+
+```markdown
+## Decision matrix
+
+### Deployment
+
+| Driver value | layered-monolith | modular-monolith |
+|---|---|---|
+| D03 = 1–3 | 3 | 3 |
+| D03 = more than 30 | 0 | 1 |
+```
+
 ---
 
 ## 6. Score
@@ -150,7 +174,7 @@ Each case matches an acceptance scenario of [`SPEC.md`](SPEC.md) with the same i
 | V-07 | Internal Markdown links point to files that exist. |
 | V-08 | Each file respects its line limit ([constitution §7](../../.specify/memory/CONSTITUTION.md#7-measurable-limits)). |
 | V-09 | Each test case has `prompt.md`, `case.yaml` and at least 1 grader, and `name` equals the folder name. |
-| V-10 | The decision matrix has no empty cells and no `?`, and all cells are integers from 0 to 3. |
+| V-10 | The decision matrix follows the format of [§5.1](#51-markdown-format), has no empty cells and no `?`, and all its cells are integers from 0 to 3. |
 | V-11 | Every `.md` file in the repository has an uppercase name, except for the exceptions in [constitution §5.1](../../.specify/memory/CONSTITUTION.md#51-names). |
 
 **Validator output:** one error per line in the format of [constitution §6.8](../../.specify/memory/CONSTITUTION.md#6-python-code-rules). Exit code `0` if there are no errors and `1` if there are.
