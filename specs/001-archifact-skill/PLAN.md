@@ -83,7 +83,7 @@ It is applied to each layer: deployment, code and frontend (the last one only if
 1. **Hard filter.** Discard every architecture that breaks a constraint.
 2. **Fit.** For each driver, read in the matrix the fit (0–3) of the architecture with the value of the driver.
 3. **Weight.** Each driver weighs 1. Critical drivers weigh 2. The drivers that the user marks as priorities weigh 3.
-4. **Score.** `score = Σ (weight × fit)` over the 14 drivers.
+4. **Score.** `score = Σ (weight × fit)` over the 13 scored drivers (all except D04, see §4.3).
 5. **Tie-break.** If the difference between the top two is ≤ 10 % of the higher one, the one with the lower complexity wins.
 6. **Imposed architecture.** If the user imposes one, it is used. The top-scoring one goes to "Alternatives" and the cost of the imposed one goes to "Risks and warnings".
 
@@ -98,7 +98,18 @@ It is applied to each layer: deployment, code and frontend (the last one only if
 
 The modular monolith wins.
 
-### 4.3 Components
+### 4.3 Stack choice
+
+The stack is chosen after the architecture, with these rules in order. The first rule that applies wins.
+
+1. **Imposed stack.** If a constraint imposes a stack, use it and label it `[IMPOSED]`.
+2. **Known stack (D04).** If the team knows a stack that covers the product type (D01), use it and label it `[SUGGESTED]`, with the reason "the team knows it". If D04 lists several, use the first one the user wrote. If the stack has no card, FR-011 applies.
+3. **No stack.** If D04 is empty, propose a stack and justify it (FR-012).
+4. **Conflicts.** If the chosen stack clashes with a driver (example: D10 = yes and a stack without real-time support), keep it and explain the risk in "Risks and warnings". The person decides whether to change it.
+
+**Why D04 is not scored:** the stack that the team knows must not be traded off against other drivers inside a sum. It stays visible and under the person's control ([`RESEARCH.md` R-14](RESEARCH.md#r-14--d04-is-a-stack-preference-not-a-score)).
+
+### 4.4 Components
 
 | Component | Responsibility | Format |
 |---|---|---|

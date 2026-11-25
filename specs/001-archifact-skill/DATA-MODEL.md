@@ -39,6 +39,8 @@ A **critical** driver is asked about if the description does not make it clear.
 | D13 | Integrations | How many external systems does it connect to? | 0–2, 3–10, more than 10 | 0–2 | No |
 | D14 | Data volume | How much data will you store in the first year? | less than 10 GB, 10 GB–1 TB, more than 1 TB | less than 10 GB | No |
 
+**D04 is not scored.** It has no fixed values, so the decision matrix has no D04 rows. The skill uses it only to choose the stack ([`PLAN.md` §4.3](PLAN.md#43-stack-choice)). The other 13 drivers are scored.
+
 ---
 
 ## 2. Constraint
@@ -101,7 +103,7 @@ A table that states how well each architecture fits each driver value. It lives 
 | Element | Definition |
 |---|---|
 | Tables | 3, one per layer: deployment, code and frontend |
-| Rows | Each possible value of D01–D14. Example: "D03 = 1–3" |
+| Rows | Each possible value of D01–D03 and D05–D14. D04 has no rows ([§1](#1-driver)). Example: "D03 = 1–3" |
 | Columns | The `id` of the architectures of that layer |
 | Cells | Integer from 0 to 3: 0 = does not fit, 1 = fits with effort, 2 = fits, 3 = ideal fit |
 

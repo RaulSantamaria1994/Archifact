@@ -9,7 +9,7 @@ They always go in this order and with these titles.
 
 | # | Title | Contents | Requirement |
 |---|---|---|---|
-| 1 | `## Recommendation` | 3 lines: the architecture of each layer and the stack | FR-014 |
+| 1 | `## Recommendation` | 3 lines: the architecture of each layer and the stack, with the reason for the stack | FR-014, FR-024 |
 | 2 | `## Project profile` | Table D01–D14: driver, value and origin (`user` or `assumed`) | FR-002 |
 | 3 | `## Assumptions` | List of the assumed values, or "None" | FR-004 |
 | 4 | `## Architecture per layer` | For each layer: the chosen architecture, the 3 drivers that weighed the most and its complexity (1–5) | FR-008 |
