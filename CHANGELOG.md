@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Template for architecture cards, `references/architectures/_TEMPLATE.md` (T009).
 - Template for stack cards, `references/stacks/_TEMPLATE.md` (T010).
 - Template for technology cards, `references/technologies/_TEMPLATE.md` (T011).
+- Validator fixtures in `tools/tests/fixtures/`: a valid and an invalid copy of the repository structure (T012).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).

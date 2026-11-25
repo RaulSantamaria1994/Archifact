@@ -59,7 +59,7 @@
 - [X] T011 [P] Create `references/technologies/_TEMPLATE.md` following [`contracts/TECHNOLOGY-CARD.md`](contracts/TECHNOLOGY-CARD.md)
 
 **Validator and continuous integration (tests first)**
-- [ ] T012 Create `tools/tests/fixtures/` with 1 valid and 1 invalid card per type, 1 valid and 1 invalid test case, and 1 valid and 1 invalid matrix
+- [X] T012 Create `tools/tests/fixtures/` with 1 valid and 1 invalid card per type, 1 valid and 1 invalid test case, and 1 valid and 1 invalid matrix
 - [ ] T013 Write `tools/tests/test_validate_references.py` with at least 1 test per rule V-01 to V-11 ([`DATA-MODEL.md` §9](DATA-MODEL.md#9-validation-rules)). Check that all of them fail.
 - [ ] T014 Implement `tools/validate_references.py` until all the tests of T013 pass
 - [ ] T015 Create `.github/workflows/validate.yml`: a job named `validate` that, on each PR to `main`, runs the validator, `ruff check`, `ruff format --check` and `pytest`
