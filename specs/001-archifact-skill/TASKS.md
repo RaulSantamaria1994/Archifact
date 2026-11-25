@@ -30,8 +30,8 @@
 
 ## Fase 1 · Preparación
 
-- [ ] T001 🛑 (persona) Configurar GitHub: opciones de merge y protección de `main` ([`CONTRIBUTING.md` §2](../../CONTRIBUTING.md#2-configuración-inicial-de-github-una-sola-vez)), salvo la regla de status checks
-- [ ] T002 [P] Crear `LICENSE` con el texto MIT, el año 2026 y el titular del repositorio
+- [X] T001 🛑 (persona) Configurar GitHub: opciones de merge y protección de `main` ([`CONTRIBUTING.md` §2](../../CONTRIBUTING.md#2-configuración-inicial-de-github-una-sola-vez)), salvo la regla de status checks
+- [X] T002 [P] Crear `LICENSE` con el texto MIT, el año 2026 y el titular del repositorio
 - [ ] T003 [P] Crear `CHANGELOG.md` en formato Keep a Changelog, con la sección `[Unreleased]`
 - [ ] T004 [P] Crear `.gitignore` con las entradas de [`PLAN.md` §5.2](PLAN.md#52-código-y-contenido-raíz-del-repositorio)
 - [ ] T005 [P] Crear `CODE_OF_CONDUCT.md` con Contributor Covenant 2.1 en español
