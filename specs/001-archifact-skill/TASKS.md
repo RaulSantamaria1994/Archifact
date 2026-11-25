@@ -54,7 +54,7 @@
 ⚠️ No story starts until this phase ends.
 
 **Templates**
-- [ ] T009 [P] Create `references/architectures/_TEMPLATE.md` following [`contracts/ARCHITECTURE-CARD.md`](contracts/ARCHITECTURE-CARD.md), with one line per section that explains what goes in it
+- [X] T009 [P] Create `references/architectures/_TEMPLATE.md` following [`contracts/ARCHITECTURE-CARD.md`](contracts/ARCHITECTURE-CARD.md), with one line per section that explains what goes in it
 - [ ] T010 [P] Create `references/stacks/_TEMPLATE.md` following [`contracts/STACK-CARD.md`](contracts/STACK-CARD.md)
 - [ ] T011 [P] Create `references/technologies/_TEMPLATE.md` following [`contracts/TECHNOLOGY-CARD.md`](contracts/TECHNOLOGY-CARD.md)
 
