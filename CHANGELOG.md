@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `tools/requirements.txt` with `PyYAML` 6.0.4, `pytest` 9.2.0 and `ruff` 0.17.6 (T008).
 - Template for architecture cards, `references/architectures/_TEMPLATE.md` (T009).
 - Template for stack cards, `references/stacks/_TEMPLATE.md` (T010).
+- Template for technology cards, `references/technologies/_TEMPLATE.md` (T011).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
