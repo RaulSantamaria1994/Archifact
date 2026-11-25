@@ -40,7 +40,7 @@
   4. Change the CHANGELOG sections to the English Keep a Changelog ones (`Added`, `Changed`, `Fixed`…) and its link to the English version.
   5. Update the links with an anchor (`#…`) to the new headings.
   6. Check that `LC_ALL=C.UTF-8 grep -rnP "[\x{00C0}-\x{00D6}\x{00D8}-\x{00F6}\x{00F8}-\x{00FF}\x{00A1}\x{00BF}]" --exclude-dir=.git .` returns no results (accented letters and Spanish punctuation, excluding the math signs × and ÷) and that there are no broken internal links. Put the result of both checks in the PR description.
-- [ ] T005 [P] Create `CODE_OF_CONDUCT.md` with Contributor Covenant 2.1 in English
+- [X] T005 [P] Create `CODE_OF_CONDUCT.md` with Contributor Covenant 2.1 in English
 - [ ] T006 [P] Create `SECURITY.md`: how to report a problem and within how many days the project answers (7 days)
 - [ ] T007 [P] Create `pyproject.toml` with the configuration of [`PLAN.md` §5.2](PLAN.md#52-code-and-content-repository-root)
 - [ ] T008 [P] Create `tools/requirements.txt` with `PyYAML`, `pytest` and `ruff` in their current stable versions, pinned with `==`

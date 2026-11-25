@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Project documentation: constitution, specification, plan, data model, contracts, tasks, `AGENTS.md` and `CONTRIBUTING.md` (#1).
 - `LICENSE` with the MIT license (T002, #2).
 - `CHANGELOG.md` in the Keep a Changelog format (T003).
+- `CODE_OF_CONDUCT.md` with the Contributor Covenant 2.1 (T005).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
