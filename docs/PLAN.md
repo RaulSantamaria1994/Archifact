@@ -1,328 +1,412 @@
-# Archifact · Plan de desarrollo de la skill
+# Archifact · Plan del proyecto
 
-> Estado: **planificación** (no hay nada implementado todavía).
-> Primer entregable: la skill `archifact`. Más adelante, un servidor MCP que reutilice el mismo conocimiento.
+> **Estado:** planificación. No hay nada implementado.
+> **Quién ejecuta:** una IA, tarea a tarea, siguiendo [`TASKS.md`](TASKS.md). Una persona revisa y aprueba en los puntos marcados con 🛑.
+
+## Índice
+0. [Cómo leer la documentación](#0-cómo-leer-la-documentación)
+1. [Qué es Archifact](#1-qué-es-archifact)
+2. [Principios](#2-principios)
+3. [Decisiones tomadas](#3-decisiones-tomadas)
+4. [Estructura de ficheros](#4-estructura-de-ficheros)
+5. [Especificación de la skill](#5-especificación-de-la-skill)
+6. [Alcance de la versión 1.0](#6-alcance-de-la-versión-10)
+7. [Casos de prueba y criterios de éxito](#7-casos-de-prueba-y-criterios-de-éxito)
+8. [Fases](#8-fases)
+9. [Mantenimiento](#9-mantenimiento)
+10. [Riesgos](#10-riesgos)
+
+---
+
+## 0. Cómo leer la documentación
+
+| Fichero | Para qué sirve | Cuándo leerlo |
+|---|---|---|
+| [`PLAN.md`](PLAN.md) | **Qué** se construye y **por qué** | Primero |
+| [`TASKS.md`](TASKS.md) | **Cómo** se construye: las tareas en orden | Antes de cada tarea |
+| [`CONVENTIONS.md`](CONVENTIONS.md) | Reglas de redacción, código y optimización | Antes de cada tarea |
+| [`GLOSSARY.md`](GLOSSARY.md) | Definiciones de términos | Cuando encuentres un término que no conoces |
 
 ---
 
 ## 1. Qué es Archifact
 
-Una skill de Claude a la que le describes el proyecto que quieres construir y te dice **qué arquitectura de software usar**, adaptada al framework o lenguaje que vayas a usar (no es lo mismo React que Django o Spring). También sugiere tecnologías, pero **lo que tú fijes manda**: si pides una tecnología concreta, la skill la respeta, adapta el resto a ella y te avisa de los riesgos que veas.
+Archifact es una **skill** de Claude (ver [glosario](GLOSSARY.md)).
+El usuario describe el proyecto que quiere construir y la skill responde con la **arquitectura de software** que debe usar, adaptada a su **stack**.
 
-### Qué hace
-1. Lee la descripción del proyecto y **pregunta solo lo que falte** para decidir.
-2. Construye un **perfil del proyecto**: los factores que pesan en la decisión (en este documento, *drivers*) y las restricciones.
-3. Elige la arquitectura **en cada capa** (despliegue, organización del código, frontend, comunicación).
-4. La **traduce al stack**: estructura de carpetas, convenciones y librerías idiomáticas.
-5. Entrega un **informe**: la recomendación, las alternativas descartadas, la ruta de evolución, los riesgos, un diagrama y, si se pide, un ADR.
+### 1.1 Qué hace
+1. Lee la descripción del proyecto.
+2. Pregunta solo los datos que falten (máximo 5 preguntas por ronda y 2 rondas).
+3. Crea el **perfil del proyecto**: el valor de cada uno de los 14 **drivers** más las **restricciones** del usuario.
+4. Descarta las arquitecturas que incumplen alguna restricción.
+5. Puntúa las arquitecturas que quedan con la matriz de decisión.
+6. Traduce la arquitectura ganadora al stack: carpetas, convenciones y librerías.
+7. Entrega un **informe** con un formato fijo (ver [§5.5](#55-informe-de-salida)).
 
-### Qué no hace (fuera de alcance en v1)
-- Generar el código ni crear el proyecto.
-- Auditar a fondo un repositorio existente (detectar el stack automáticamente llega en v1.x).
-- Calcular costes de infraestructura.
-
-### Principios de diseño
-| Principio | Por qué |
-|---|---|
-| **Lo más simple que funcione** | El fallo más caro de una herramienta así es recomendar más de lo necesario (microservicios para dos personas). |
-| **Las restricciones del usuario mandan** | Si no se adapta a lo que pides, la herramienta deja de ser útil. |
-| **Trade-offs explícitos** | Una recomendación sin el "por qué" y el "a cambio de qué" no sirve para decidir. |
-| **Conocimiento fechado** | Cada ficha lleva la fecha de su última revisión, y la skill avisa si la información puede estar desactualizada. |
-| **Pensar en la evolución** | Decir también *cuándo* cambiar de arquitectura y qué señales lo indican. |
+### 1.2 Qué no hace en la versión 1.0
+- No genera código ni crea proyectos.
+- No analiza repositorios existentes.
+- No calcula costes de infraestructura.
+- No cubre móvil ni datos e IA (llegan en la versión 1.x).
 
 ---
 
-## 2. Decisiones de partida (se registran como ADR)
+## 2. Principios
 
-| # | Decisión | Alternativa descartada |
+Estas reglas mandan sobre todo lo demás. Si dos reglas chocan, gana la que esté más arriba en la tabla.
+
+| # | Principio | Regla concreta |
 |---|---|---|
-| ADR-0001 | Empezar por una **skill** y dejar el MCP para después | Empezar por el MCP: más lento de construir y validar |
-| ADR-0002 | Base de conocimiento en **Markdown con frontmatter YAML** dentro de `references/` | YAML puro: más difícil de leer y mantener a mano; el MCP podrá leer el frontmatter más adelante |
-| ADR-0003 | MVP con **15 arquitecturas, 8 stacks y 7 áreas de tecnología** (ver §5) | Cubrirlo todo desde el principio |
-| ADR-0004 | **Primero los evals**: los casos de prueba se escriben antes que el contenido | Escribir contenido sin saber qué respuesta se espera |
-| ADR-0005 | Contenido en **español** y nombres de ficheros en inglés kebab-case; la skill responde en el idioma del usuario | — |
+| P1 | Las restricciones del usuario mandan | Lo que el usuario impone se respeta siempre. Si choca con sus requisitos, la skill lo mantiene y explica el riesgo en el informe. |
+| P2 | Lo más simple que funcione | Si dos arquitecturas empatan (diferencia de puntuación ≤ 10 %), gana la de menor complejidad. |
+| P3 | Sin suposiciones ocultas | Todo valor que la skill no sepa con certeza aparece en la sección "Supuestos" del informe. |
+| P4 | Trade-offs explícitos | Cada recomendación dice qué se gana, qué se pierde y qué alternativas se descartaron. |
+| P5 | Comprensible para un junior | El informe define todos los términos técnicos que usa. |
+| P6 | Conocimiento fechado | Si una ficha lleva más de 365 días sin revisar, el informe lo avisa. |
+| P7 | Pensar en la evolución | El informe dice qué señales indicarán que toca cambiar de arquitectura y hacia cuál. |
 
 ---
 
-## 3. Estructura completa del repositorio
+## 3. Decisiones tomadas
 
-Las etiquetas indican en qué versión se crea cada fichero: `[v0.0]` = cimientos, `[v0.1]` = MVP, `[v0.2]` = iteración, `[v0.3]` = mantenimiento automatizado, `[v1.0]` = distribución, `[v1.x]` = ampliación.
+Cada decisión tendrá su ADR en `docs/adr/` (se crean en la tarea T-0.5).
 
-```
+| ADR | Decisión | Alternativa descartada | Motivo |
+|---|---|---|---|
+| 0001 | Primero una skill; el MCP en la versión 2.0 | Empezar por el MCP | La skill se construye y se valida antes |
+| 0002 | Conocimiento en Markdown con frontmatter YAML | YAML puro | Más fácil de leer y mantener a mano; el frontmatter se podrá leer desde código en la versión 2.0 |
+| 0003 | Alcance cerrado para la versión 1.0 (ver [§6](#6-alcance-de-la-versión-10)) | Cubrir todo desde el principio | Calidad antes que cantidad |
+| 0004 | Los casos de prueba se escriben antes que el contenido | Escribir primero el contenido | Saber de antemano qué respuesta es la correcta |
+| 0005 | Contenido en español; nombres de ficheros y código en inglés | Todo en un idioma | Legible para el equipo y estándar en el código |
+| 0006 | Reglas de [`CONVENTIONS.md`](CONVENTIONS.md) obligatorias | Reglas informales | Todo lo ejecuta una IA: las reglas deben ser explícitas y comprobables |
+| 0007 | Licencia MIT | Apache-2.0 | La más simple y permisiva |
+
+---
+
+## 4. Estructura de ficheros
+
+### 4.1 Árbol completo
+
+Cada fichero lleva la tarea que lo crea (`T-X.Y`, ver [`TASKS.md`](TASKS.md)).
+
+```text
 Archifact/
-├── README.md                                   [v0.0] Qué es, cómo se instala, ejemplo de uso
-├── LICENSE                                     [v0.0] Licencia (MIT o Apache-2.0)
-├── CHANGELOG.md                                [v0.0] Historial de versiones (Keep a Changelog)
-├── CONTRIBUTING.md                             [v0.0] Cómo añadir un stack o una arquitectura, o corregir una ficha
-├── CLAUDE.md                                   [v0.0] Instrucciones para Claude cuando trabaje en este repo
-├── .gitignore                                  [v0.0] Ignora *-workspace/, __pycache__, .venv, *.skill
+├── README.md                          T-0.1
+├── LICENSE                            T-0.1
+├── CHANGELOG.md                       T-0.1
+├── .gitignore                         T-0.1
+├── CLAUDE.md                          T-0.2
+├── CONTRIBUTING.md                    T-0.3
+├── pyproject.toml                     T-2.1   Configuración de ruff y pytest
 │
 ├── docs/
-│   ├── PLAN.md                                 [v0.0] Este documento
-│   ├── architecture-study.md                   [v0.0] Estudio de arquitecturas (material de partida para las fichas)
-│   ├── maintenance.md                          [v0.0] Proceso para mantener el conocimiento al día
+│   ├── PLAN.md                        (ya existe)
+│   ├── TASKS.md                       (ya existe)
+│   ├── CONVENTIONS.md                 (ya existe)
+│   ├── GLOSSARY.md                    (ya existe)
+│   ├── architecture-study.md          T-0.4
 │   └── adr/
-│       ├── 0000-template.md                    [v0.0] Plantilla de ADR
-│       ├── 0001-skill-before-mcp.md            [v0.0]
-│       ├── 0002-markdown-knowledge-base.md     [v0.0]
-│       ├── 0003-mvp-scope.md                   [v0.0]
-│       ├── 0004-evals-first.md                 [v0.0]
-│       └── 0005-language-conventions.md        [v0.0]
+│       ├── 0000-template.md           T-0.5
+│       └── 0001 … 0007                T-0.5   Un fichero por decisión de §3
 │
 ├── skills/
-│   └── archifact/
-│       ├── SKILL.md                            [v0.1] Punto de entrada: flujo y cuándo leer cada referencia
-│       │
-│       ├── references/
-│       │   ├── workflow/
-│       │   │   ├── interview.md                [v0.1] Preguntas por driver y cuándo hacerlas
-│       │   │   ├── project-profile.md          [v0.1] Plantilla del perfil del proyecto
-│       │   │   ├── decision-method.md          [v0.1] Filtros duros, ponderación, desempate y sesgo hacia lo simple
-│       │   │   ├── decision-matrix.md          [v0.1] Tabla de encaje drivers × arquitecturas (0–3)
-│       │   │   └── report-template.md          [v0.1] Formato exacto del informe
-│       │   │
-│       │   ├── architectures/
-│       │   │   ├── _index.md                   [v0.1] Tabla resumen con enlace a cada ficha
-│       │   │   ├── _template.md                [v0.0] Plantilla de ficha de arquitectura
-│       │   │   ├── deployment/
-│       │   │   │   ├── layered-monolith.md     [v0.1]
-│       │   │   │   ├── modular-monolith.md     [v0.1]
-│       │   │   │   ├── microservices.md        [v0.1]
-│       │   │   │   ├── serverless.md           [v0.1]
-│       │   │   │   ├── event-driven.md         [v0.1]
-│       │   │   │   ├── microkernel.md          [v0.1]
-│       │   │   │   └── pipes-and-filters.md    [v0.1]
-│       │   │   ├── code/
-│       │   │   │   ├── layered.md              [v0.1]
-│       │   │   │   ├── hexagonal.md            [v0.1]
-│       │   │   │   ├── clean-onion.md          [v0.1]
-│       │   │   │   ├── ddd.md                  [v0.1]
-│       │   │   │   ├── vertical-slice.md       [v0.1]
-│       │   │   │   ├── cqrs.md                 [v0.1]
-│       │   │   │   ├── event-sourcing.md       [v0.1]
-│       │   │   │   └── mvc-mvvm-family.md      [v0.1]
-│       │   │   ├── frontend/
-│       │   │   │   ├── rendering-strategies.md [v0.1] SPA, SSR, SSG, ISR, Islands, RSC
-│       │   │   │   ├── feature-sliced-design.md[v0.1]
-│       │   │   │   ├── state-management.md     [v0.1] Estado del servidor frente a estado del cliente
-│       │   │   │   ├── micro-frontends.md      [v0.1]
-│       │   │   │   └── bff.md                  [v0.1]
-│       │   │   ├── mobile/                     [v1.x] mvvm-clean.md, bloc.md, tca.md, offline-first.md
-│       │   │   └── data-ai/                    [v1.x] rag.md, data-pipelines.md, medallion.md, agents.md
-│       │   │
-│       │   ├── stacks/
-│       │   │   ├── _index.md                   [v0.1] Stacks soportados y cómo elegir la ficha
-│       │   │   ├── _template.md                [v0.0] Plantilla de ficha de stack
-│       │   │   ├── react.md                    [v0.1] React con Vite (SPA)
-│       │   │   ├── nextjs.md                   [v0.1]
-│       │   │   ├── angular.md                  [v0.1]
-│       │   │   ├── vue-nuxt.md                 [v0.1]
-│       │   │   ├── django.md                   [v0.1]
-│       │   │   ├── fastapi.md                  [v0.1]
-│       │   │   ├── spring-boot.md              [v0.1]
-│       │   │   ├── nestjs.md                   [v0.1]
-│       │   │   └── (v1.x) dotnet.md, go.md, rails.md, laravel.md, express.md, flask.md,
-│       │   │             flutter.md, android.md, ios.md, react-native.md
-│       │   │
-│       │   └── technologies/
-│       │       ├── _index.md                   [v0.1]
-│       │       ├── databases.md                [v0.1] Relacional, documental, clave-valor, búsqueda, vectorial
-│       │       ├── messaging.md                [v0.1] Colas y streaming
-│       │       ├── caching.md                  [v0.1]
-│       │       ├── auth.md                     [v0.1]
-│       │       ├── hosting-deploy.md           [v0.1] PaaS, contenedores, serverless, Kubernetes
-│       │       ├── observability.md            [v0.1]
-│       │       └── testing.md                  [v0.1]
-│       │
-│       ├── assets/
-│       │   ├── adr-template.md                 [v0.1] ADR que la skill rellena para el usuario
-│       │   └── c4-mermaid-template.md          [v0.1] Diagramas C4 de contexto y de contenedores
-│       │
-│       ├── scripts/                            [v1.x] detect_stack.py: lee package.json, pyproject.toml, pom.xml...
-│       │
-│       └── evals/                              [v0.0] Un caso por carpeta (formato `claude plugin eval`)
-│           └── <case-name>/
-│               ├── prompt.md
-│               ├── case.yaml
-│               └── graders/01-....md
+│   ├── archifact/
+│   │   ├── SKILL.md                   T-2.3
+│   │   ├── references/
+│   │   │   ├── workflow/
+│   │   │   │   ├── 1-interview.md     T-2.4   Drivers, preguntas y plantilla del perfil
+│   │   │   │   ├── 2-decision.md      T-2.5   Método de decisión y matriz
+│   │   │   │   └── 3-report.md        T-2.6   Plantilla del informe
+│   │   │   ├── architectures/
+│   │   │   │   ├── _index.md          T-3.1
+│   │   │   │   ├── _template.md       T-0.6
+│   │   │   │   ├── deployment/        T-3.1, T-3.2   7 fichas
+│   │   │   │   ├── code/              T-3.3          8 fichas
+│   │   │   │   └── frontend/          T-3.3          5 fichas
+│   │   │   ├── stacks/
+│   │   │   │   ├── _index.md          T-3.1
+│   │   │   │   ├── _template.md       T-0.6
+│   │   │   │   └── *.md               T-3.1, T-3.4   8 fichas
+│   │   │   └── technologies/
+│   │   │       ├── _index.md          T-3.1
+│   │   │       ├── _template.md       T-0.6
+│   │   │       └── *.md               T-3.1, T-3.5   7 fichas
+│   │   ├── assets/
+│   │   │   ├── adr-template.md        T-2.6   ADR que la skill rellena para el usuario
+│   │   │   └── c4-mermaid-template.md T-2.6
+│   │   └── evals/
+│   │       └── <caso>/                T-1.1, T-1.2   14 casos (25 en T-4.4)
+│   │           ├── prompt.md
+│   │           ├── case.yaml
+│   │           └── graders/NN-*.md
+│   └── archifact-workspace/           (no va a git) Resultados de los evals
 │
 ├── tests/
-│   └── trigger-queries.json                    [v0.2] Consultas para comprobar cuándo se activa la skill
+│   └── trigger-queries.json           T-5.1
 │
-├── tools/                                      [v0.3] Mantenimiento (Python, no se distribuye con la skill)
-│   ├── requirements.txt
-│   ├── validate_references.py                  Frontmatter obligatorio, enlaces rotos, fichas en su _index
-│   └── check_freshness.py                      Lista las fichas con last_reviewed de hace más de 12 meses
+├── tools/
+│   ├── requirements.txt               T-2.1
+│   ├── validate_references.py         T-2.2
+│   ├── check_freshness.py             T-6.1
+│   └── tests/
+│       ├── fixtures/                  T-2.2
+│       ├── test_validate_references.py T-2.2
+│       └── test_check_freshness.py    T-6.1
 │
 ├── .github/
-│   ├── workflows/
-│   │   ├── validate.yml                        [v0.3] Validación en cada pull request
-│   │   └── freshness.yml                       [v0.3] Mensual: abre un issue con las fichas caducadas
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── new-stack.md                        [v0.3]
-│   │   ├── knowledge-update.md                 [v0.3]
-│   │   └── wrong-recommendation.md             [v0.3] Se convierte en un caso de eval nuevo
-│   └── pull_request_template.md                [v0.3]
+│   ├── workflows/validate.yml         T-6.2
+│   ├── workflows/freshness.yml        T-6.2
+│   ├── ISSUE_TEMPLATE/                T-6.3   new-stack.md, knowledge-update.md, wrong-recommendation.md
+│   └── pull_request_template.md       T-6.3
 │
 └── .claude-plugin/
-    ├── plugin.json                             [v1.0] Manifiesto del plugin (incluye skills/archifact)
-    └── marketplace.json                        [v1.0] Para instalarlo desde este repo como marketplace
+    ├── plugin.json                    T-7.1
+    └── marketplace.json               T-7.1
 ```
 
-**Total del MVP (v0.1):** unos 60 ficheros. El directorio de trabajo de los evals (`archifact-workspace/`) se crea al ejecutarlos y queda fuera de git.
+### 4.2 Lista exacta de fichas
+
+| Carpeta | Fichas (`id`) |
+|---|---|
+| `architectures/deployment/` (7) | `layered-monolith`, `modular-monolith`, `microservices`, `serverless`, `event-driven`, `microkernel`, `pipes-and-filters` |
+| `architectures/code/` (8) | `layered`, `hexagonal`, `clean-onion`, `ddd`, `vertical-slice`, `cqrs`, `event-sourcing`, `mvc-mvvm-family` |
+| `architectures/frontend/` (5) | `rendering-strategies`, `feature-sliced-design`, `state-management`, `micro-frontends`, `bff` |
+| `stacks/` (8) | `react`, `nextjs`, `angular`, `vue-nuxt`, `django`, `fastapi`, `spring-boot`, `nestjs` |
+| `technologies/` (7) | `databases`, `messaging`, `caching`, `auth`, `hosting-deploy`, `observability`, `testing` |
+
+**Total:** 35 fichas.
 
 ---
 
-## 4. Especificación de los ficheros clave
+## 5. Especificación de la skill
 
-### 4.1 `SKILL.md` (menos de 500 líneas)
+### 5.1 `SKILL.md`
 
-**Frontmatter (borrador):**
+**Límite:** 250 líneas.
+
+**Frontmatter**
+
 ```yaml
 ---
 name: archifact
 description: >
   Recomienda la arquitectura de software adecuada para un proyecto y la adapta al
   framework o lenguaje elegido (React, Next.js, Angular, Vue, Django, FastAPI,
-  Spring Boot, NestJS...). Sugiere tecnologías, estructura de carpetas, ruta de
-  evolución y trade-offs, respetando las tecnologías que imponga el usuario. Úsala
-  siempre que alguien describa un proyecto o app que va a construir y pregunte cómo
-  estructurarlo, qué arquitectura o patrón usar (monolito, microservicios, hexagonal,
-  clean, DDD, CQRS, MVVM, feature-sliced...), qué stack elegir, o cómo organizar las
-  carpetas, aunque no diga la palabra "arquitectura".
+  Spring Boot, NestJS). Devuelve la estructura de carpetas, las tecnologías
+  sugeridas, los trade-offs y cuándo evolucionar, respetando las tecnologías que
+  imponga el usuario. Úsala siempre que alguien describa un proyecto o app que va a
+  construir y pregunte cómo estructurarlo, qué arquitectura o patrón usar
+  (monolito, microservicios, hexagonal, clean, DDD, CQRS, MVVM, feature-sliced),
+  qué stack elegir o cómo organizar las carpetas, aunque no diga "arquitectura".
 ---
 ```
 
-**Secciones del cuerpo:**
-1. **Propósito**, en 3 líneas.
-2. **Flujo en 6 pasos**: entrevista → perfil → filtro duro → puntuación → adaptación al stack → informe. Cada paso indica qué fichero de `references/` hay que leer.
-3. **Principios**: los de §1, explicando el porqué de cada uno.
-4. **Cuándo no recomendar todavía**: si falta un driver crítico, preguntar antes. Como máximo 5 preguntas por ronda, agrupadas y con una opción por defecto.
-5. **Stack no soportado**: aplicar los principios generales y decirlo abiertamente ("no tengo ficha de Elixir; esto es razonamiento general").
-6. **Conocimiento caducado**: si una ficha lleva más de 12 meses sin revisar, avisar al usuario.
-7. **Salida**: seguir `report-template.md`.
+**Secciones del cuerpo, en este orden**
 
-### 4.2 `references/workflow/`
+| # | Sección | Contenido |
+|---|---|---|
+| 1 | Propósito | 3 frases como máximo |
+| 2 | Principios | Tabla P1–P7 de [§2](#2-principios) |
+| 3 | Flujo | Los 6 pasos de [§5.2](#52-flujo-de-la-skill), cada uno con el fichero que hay que leer |
+| 4 | Casos especiales | Stack sin ficha, conocimiento caducado, petición fuera de alcance |
+| 5 | Mapa de referencias | Tabla con cada carpeta de `references/` y cuándo se lee |
 
-| Fichero | Contenido |
+### 5.2 Flujo de la skill
+
+| Paso | Acción | Fichero que lee | Resultado |
+|---|---|---|---|
+| 1 | Entrevistar | `workflow/1-interview.md` | Respuestas del usuario o supuestos |
+| 2 | Crear el perfil | (el mismo) | Perfil con D01–D14 y las restricciones |
+| 3 | Aplicar los filtros duros | `workflow/2-decision.md` | Arquitecturas candidatas |
+| 4 | Puntuar | (el mismo) | Ranking por capa |
+| 5 | Adaptar al stack | `architectures/<capa>/<id>.md` (1–3 fichas), `stacks/<id>.md`, `technologies/<id>.md` (0–2) | Carpetas, librerías y herramientas |
+| 6 | Escribir el informe | `workflow/3-report.md` | El informe |
+
+**Máximo de ficheros leídos por ejecución:** 10 (ver [CONVENTIONS §6.1](CONVENTIONS.md#61-contexto-de-la-skill-tokens)).
+
+### 5.3 Drivers (contenido de `1-interview.md`)
+
+**Reglas de la entrevista**
+1. Los drivers marcados como **críticos** se preguntan si la descripción no los aclara.
+2. Como máximo 5 preguntas por ronda y 2 rondas.
+3. Cada pregunta ofrece un valor por defecto: "Si no lo sabes, supondré X".
+4. Después de 2 rondas, los drivers que falten toman su valor por defecto y se listan en "Supuestos".
+
+| ID | Driver | Pregunta | Valores posibles | Por defecto | Crítico |
+|---|---|---|---|---|---|
+| D01 | Tipo de producto | ¿Qué vas a construir? | web, API, web + API, datos/IA, escritorio | web + API | Sí |
+| D02 | Complejidad del dominio | ¿Cuántas reglas de negocio tiene? | baja (sobre todo crear, leer, editar y borrar), media (flujos con estados), alta (muchas reglas cambiantes o varios subdominios) | media | Sí |
+| D03 | Tamaño del equipo | ¿Cuántas personas programan? | 1–3, 4–10, 11–30, más de 30 | 1–3 | Sí |
+| D04 | Stack conocido | ¿Qué lenguajes o frameworks domina el equipo? | lista libre | ninguno | No |
+| D05 | Escala | ¿Cuántos usuarios a la vez esperas el primer año? | menos de 100, 100–10.000, más de 10.000 | menos de 100 | Sí |
+| D06 | Plazo | ¿Cuándo necesitas la primera versión? | menos de 3 meses, 3–12 meses, más de 12 meses | 3–12 meses | Sí |
+| D07 | Vida esperada | ¿Cuánto tiempo se usará el sistema? | menos de 1 año (prototipo), 1–5 años, más de 5 años | 1–5 años | No |
+| D08 | Presupuesto de infraestructura | ¿Cuánto puedes gastar al mes en servidores? | menos de 50 €, 50–500 €, más de 500 € | menos de 50 € | No |
+| D09 | Consistencia | ¿Es grave que un dato tarde unos segundos en actualizarse? | sí (consistencia fuerte), no (consistencia eventual) | sí | No |
+| D10 | Tiempo real | ¿Hay que ver cambios al instante, como en un chat? | sí, no | no | No |
+| D11 | Sin conexión | ¿Debe funcionar sin internet? | sí, no | no | No |
+| D12 | Regulación | ¿Hay requisitos legales o de auditoría? | ninguna, auditoría, regulación estricta (finanzas, salud) | ninguna | No |
+| D13 | Integraciones | ¿Con cuántos sistemas externos se conecta? | 0–2, 3–10, más de 10 | 0–2 | No |
+| D14 | Volumen de datos | ¿Cuántos datos guardarás el primer año? | menos de 10 GB, 10 GB–1 TB, más de 1 TB | menos de 10 GB | No |
+
+**Restricciones** (las fija el usuario; se aplican siempre)
+
+| Tipo | Ejemplo |
 |---|---|
-| `interview.md` | Los 12 drivers. Para cada uno: la pregunta, por qué importa, el valor por defecto si el usuario no lo sabe y cuáles son críticos (hay que preguntarlos) frente a cuáles se pueden suponer. |
-| `project-profile.md` | Plantilla del perfil: tipo de producto, usuarios y escala, equipo (tamaño y experiencia), plazo, vida esperada, presupuesto, complejidad del dominio, consistencia, tiempo real, funcionamiento sin conexión, regulación, integraciones, volumen de datos, **restricciones fijadas por el usuario** y **supuestos hechos**. |
-| `decision-method.md` | 1) Filtros duros: stack impuesto, presupuesto, conocimientos del equipo, regulación. 2) Ponderación: de qué drivers depende cada capa. 3) Desempate: gana la más simple. 4) Penalización por complejidad si el equipo tiene menos de 5 personas o el plazo es inferior a 3 meses. 5) Cuándo combinar patrones (por ejemplo, un monolito modular con event sourcing solo en el módulo contable). |
-| `decision-matrix.md` | Tabla drivers × arquitecturas con un encaje de 0 a 3 y una nota breve en las celdas dudosas. Es lo más parecido a un "motor" en la v0.1 y es lo que el MCP convertirá en código. |
-| `report-template.md` | El formato de salida (ver §4.5). |
+| Tecnología impuesta | "Usa Angular" |
+| Tecnología prohibida | "Nada de Java" |
+| Arquitectura impuesta | "Quiero microservicios" |
+| Proveedor de nube | "Solo Azure" |
+| Presupuesto máximo | "Máximo 20 € al mes" |
 
-### 4.3 Plantilla de ficha de arquitectura (`architectures/_template.md`)
+### 5.4 Método de decisión (contenido de `2-decision.md`)
+
+Para **cada capa** (despliegue, código y frontend si D01 incluye web):
+
+1. **Filtro duro.** Descarta toda arquitectura que incumpla una restricción.
+2. **Encaje.** Para cada driver, busca en la matriz el encaje (0–3) de la arquitectura con el valor del driver.
+3. **Peso.** Cada driver pesa 1; los críticos pesan 2; los que el usuario marque como prioritarios pesan 3.
+4. **Puntuación.** `puntuación = suma de (peso × encaje)` sobre todos los drivers.
+5. **Desempate.** Si la diferencia entre las dos primeras es ≤ 10 % de la mayor, gana la de menor complejidad (P2).
+6. **Arquitectura impuesta.** Si el usuario impone una, se usa esa. La ganadora por puntuación aparece en "Alternativas" con su puntuación, y el coste de la impuesta aparece en "Riesgos".
+
+**Formato de la matriz:** una tabla por capa. Las filas son los valores de los drivers (por ejemplo, "D03 = 1–3") y las columnas son las arquitecturas. Cada celda contiene un número de 0 a 3. La matriz se rellena en la tarea T-3.6.
+
+### 5.5 Informe de salida (contenido de `3-report.md`)
+
+**Límite:** 300 líneas. Las secciones van siempre en este orden:
+
+| # | Sección | Contenido |
+|---|---|---|
+| 1 | Recomendación | 3 líneas: la arquitectura de cada capa y el stack |
+| 2 | Perfil del proyecto | Tabla D01–D14 con su valor y su origen (`usuario` o `supuesto`) |
+| 3 | Supuestos | Lista de los valores supuestos |
+| 4 | Arquitectura por capa | Para cada capa: la elegida, por qué (los 3 drivers que más pesan) y su complejidad (1–5) |
+| 5 | Puntuaciones | Tabla con las 3 primeras de cada capa |
+| 6 | Alternativas descartadas | Cada una con el motivo en una frase |
+| 7 | Estructura de carpetas | Árbol con un comentario de una línea por carpeta |
+| 8 | Tecnologías | Tabla: necesidad, tecnología, etiqueta `[IMPUESTA]` o `[SUGERIDA]`, alternativa |
+| 9 | Hacer cumplir la arquitectura | La herramienta y la regla concreta (por ejemplo, import-linter) |
+| 10 | Rendimiento | 3 a 5 pautas de la ficha del stack |
+| 11 | Evolución | Señales medibles y la arquitectura siguiente |
+| 12 | Riesgos y avisos | Conflictos con restricciones y fichas caducadas |
+| 13 | Diagrama C4 | Mermaid: contexto y contenedores |
+| 14 | Términos usados | Cada término técnico del informe, con una línea de definición |
+| 15 | ADR | Solo si el usuario lo pide; se rellena desde `assets/adr-template.md` |
+
+### 5.6 Plantillas de fichas (se crean en T-0.6)
+
+**Arquitectura** (`architectures/_template.md`, máximo 120 líneas)
 
 ```markdown
 ---
-id: modular-monolith
+id: modular-monolith            # igual al nombre del fichero
 name: Monolito modular
-layer: deployment            # deployment | code | frontend | mobile | data-ai
-complexity: low-medium       # low | low-medium | medium | high | very-high
+layer: deployment               # deployment | code | frontend
+complexity: 2                   # 1-5 (ver glosario)
 team_size: "1-30"
-last_reviewed: 2026-11-25
-sources: [<url>, <url>]
-related: [layered-monolith, microservices, ddd]
-evolves_to: [microservices]
+last_reviewed: 2026-11-25       # AAAA-MM-DD
+sources:                        # mínimo 1 fuente fiable
+  - https://...
+related: [layered-monolith, microservices]   # ids existentes
+evolves_to: [microservices]                  # ids existentes o []
 ---
-## Resumen                    (2–3 frases)
-## Cuándo usarla              (señales del proyecto)
-## Cuándo evitarla
-## Ventajas / Inconvenientes
-## Antipatrones habituales
-## Combina bien con
-## Señales para evolucionar   (qué observar y hacia dónde ir)
-## Cómo hacer cumplir los límites (herramientas por ecosistema)
+# Monolito modular
+## Qué es                       (2–3 frases)
+## Cuándo usarla                (lista de condiciones medibles)
+## Cuándo evitarla              (lista de condiciones medibles)
+## Ventajas e inconvenientes    (tabla de 2 columnas)
+## Errores frecuentes           (3–5)
+## Combina bien con             (enlaces a otras fichas)
+## Señales para evolucionar     (señal medible → arquitectura siguiente)
+## Hacer cumplir los límites    (herramienta por ecosistema)
 ```
 
-### 4.4 Plantilla de ficha de stack (`stacks/_template.md`)
+**Stack** (`stacks/_template.md`, máximo 200 líneas)
 
 ```markdown
 ---
 id: fastapi
 name: FastAPI
 language: python
-kind: backend                 # frontend | backend | fullstack | mobile
-versions: "fastapi 0.11x, python 3.12+"
+kind: backend                   # frontend | backend | fullstack
+versions: "<versión estable al escribir la ficha>"
 last_reviewed: 2026-11-25
-idiomatic_architectures: [layered, hexagonal, clean-onion, vertical-slice]
-sources: [<url>]
+idiomatic_architectures: [layered, hexagonal, vertical-slice]   # ids existentes
+sources:                        # mínimo 1: documentación oficial
+  - https://...
 ---
-## Filosofía del framework       (qué impone y qué deja libre)
-## Arquitecturas idiomáticas     (cuál encaja con cada tamaño de proyecto)
-## Estructura de carpetas por arquitectura
-### Por capas                    (árbol)
-### Hexagonal                    (árbol)
-### Vertical slice               (árbol)
-## Mapeo de conceptos            (caso de uso, repositorio, adaptador, inyección de dependencias en este stack)
-## Librerías por necesidad       (ORM, validación, auth, tests, tareas en segundo plano... con alternativas)
-## Hacer cumplir los límites     (import-linter, ArchUnit, dependency-cruiser...)
-## Errores típicos en este stack
+# FastAPI
+## Qué impone el framework y qué deja libre
+## Qué arquitectura usar según el tamaño   (tabla: D03/D02 → arquitectura)
+## Estructura de carpetas                  (un árbol por arquitectura idiomática)
+## Equivalencias                           (caso de uso, repositorio, inyección de dependencias en este stack)
+## Librerías por necesidad                 (tabla: necesidad, recomendada, alternativa)
+## Rendimiento y optimización              (3–5 problemas y cómo evitarlos)
+## Hacer cumplir los límites               (herramienta y regla de ejemplo)
+## Errores frecuentes                      (3–5)
 ```
 
-### 4.5 Formato del informe (`report-template.md`)
+**Tecnología** (`technologies/_template.md`, máximo 150 líneas)
 
-1. **Recomendación en 3 líneas**
-2. **Lo que he entendido**: el perfil y los **supuestos** hechos
-3. **Arquitectura por capa**: despliegue, código, frontend y comunicación, cada una con su porqué
-4. **Alternativas descartadas** y el motivo
-5. **Estructura de carpetas** para el stack elegido
-6. **Tecnologías sugeridas**: marcando las 🔒 impuestas por el usuario y las 💡 sugeridas, con una alternativa para cada una
-7. **Cómo hacer cumplir la arquitectura** (herramienta y regla)
-8. **Ruta de evolución**: las señales que indicarían que toca cambiar y hacia qué
-9. **Riesgos y avisos**, incluido el conocimiento con más de 12 meses sin revisar
-10. **Diagrama C4** en Mermaid (contexto y contenedores)
-11. *(Opcional)* **ADR** listo para copiar en el repo del usuario
-
-### 4.6 `CLAUDE.md` (para trabajar en este repo)
-- Las convenciones de §2 y las plantillas de §4.3 y §4.4.
-- Toda ficha nueva va enlazada en su `_index.md` y con `last_reviewed` actualizado.
-- Mantener `SKILL.md` por debajo de 500 líneas; el detalle va a `references/`.
-- Todo cambio de contenido que pueda alterar una recomendación necesita un caso de eval nuevo o actualizado.
-- Actualizar `CHANGELOG.md` en cada cambio que se publique.
+```markdown
+---
+id: databases
+name: Bases de datos
+last_reviewed: 2026-11-25
+sources:
+  - https://...
+---
+# Bases de datos
+## Tipos                         (tabla: tipo, cuándo usarlo, ejemplos)
+## Cómo elegir                   (reglas según los drivers D05, D09, D14)
+## Opciones por stack            (tabla: stack → librería o driver)
+## Errores frecuentes            (3–5)
+```
 
 ---
 
-## 5. Alcance del MVP (v0.1)
+## 6. Alcance de la versión 1.0
 
-- **Arquitecturas (15):** 7 de despliegue, 8 de organización del código.
-- **Patrones de frontend (5):** estrategias de renderizado, Feature-Sliced Design, gestión de estado, micro-frontends y BFF.
-- **Stacks (8):** React (Vite), Next.js, Angular, Vue/Nuxt, Django, FastAPI, Spring Boot y NestJS.
-- **Tecnologías (7 áreas):** bases de datos, mensajería, caché, autenticación, hosting y despliegue, observabilidad y testing.
-
-Se dejan fuera a propósito (v1.x): móvil, datos e IA, .NET, Go, Rails, Laravel, Flutter y detección automática del stack.
-
----
-
-## 6. Casos de evaluación (se escriben antes que el contenido)
-
-Cada caso es una carpeta en `skills/archifact/evals/` con `prompt.md`, `case.yaml` y `graders/`, en el formato que leen `skill-creator` y `claude plugin eval`.
-
-### 6.1 Lista inicial (14 casos)
-
-| Caso | Qué comprueba |
+| Incluido | Cantidad |
 |---|---|
-| `small-shop-django-react` | Tienda de una pyme con 2 desarrolladores: monolito (por capas o modular), sin microservicios |
-| `internal-crud-dashboard` | Panel interno sencillo: la opción más simple; ni CQRS ni microservicios |
-| `static-landing-page` | Landing estática: SSG, sin backend |
-| `b2b-saas-multitenant` | SaaS multi-tenant: monolito modular con DDD y aislamiento por tenant |
-| `realtime-chat` | Chat en tiempo real: WebSockets, event-driven y presencia |
-| `fintech-ledger-audit` | Contabilidad auditable: event sourcing **solo** en el módulo contable y hexagonal |
-| `large-org-many-teams` | Más de 8 equipos con escalado distinto: microservicios justificados |
-| `imposed-stack-angular-spring` | Respeta Angular + Spring y adapta la estructura a ellos |
-| `user-asks-microservices-solo-dev` | Una persona sola que pide microservicios: lo respeta, avisa del coste y propone un camino intermedio |
-| `vague-description-asks-questions` | Descripción de una línea: pregunta antes de recomendar |
-| `high-traffic-public-api-fastapi` | API pública con mucho tráfico: hexagonal o vertical slice, caché y escalado horizontal |
-| `nextjs-content-plus-app` | Contenido y aplicación en uno: renderizado mixto (SSG/ISR/RSC) y BFF |
-| `unsupported-stack-elixir` | Stack sin ficha: lo reconoce y aplica principios generales |
-| `legacy-monolith-evolution` | Monolito grande que ya existe: ruta de evolución gradual (strangler fig) |
+| Arquitecturas de despliegue y de código | 15 |
+| Patrones de frontend | 5 |
+| Stacks | 8 (ver [§4.2](#42-lista-exacta-de-fichas)) |
+| Áreas de tecnología | 7 |
+| Casos de prueba | 25 |
 
-Objetivo para la v1.0: **25–30 casos**. Cada issue `wrong-recommendation` se convierte en un caso nuevo.
+**Excluido (versión 1.x):** móvil (Flutter, Android, iOS, React Native), datos e IA (RAG, pipelines), .NET, Go, Rails, Laravel, Express, Flask y la detección automática del stack.
+**Excluido (versión 2.0):** el servidor MCP.
 
-### 6.2 Ejemplo de caso completo
+---
 
-`skills/archifact/evals/small-shop-django-react/prompt.md`
+## 7. Casos de prueba y criterios de éxito
+
+### 7.1 Casos iniciales (14)
+
+Cada caso es una carpeta en `skills/archifact/evals/` con el formato que leen `skill-creator` y `claude plugin eval`.
+
+| # | Caso | Resultado correcto |
+|---|---|---|
+| 1 | `small-shop-django-react` | Monolito (por capas o modular) con Django y React; sin microservicios ni CQRS |
+| 2 | `internal-crud-dashboard` | Monolito por capas; complejidad ≤ 2 |
+| 3 | `static-landing-page` | Generación estática (SSG) sin backend |
+| 4 | `b2b-saas-multitenant` | Monolito modular con DDD y aislamiento por tenant (cada cliente empresa con sus datos separados) |
+| 5 | `realtime-chat` | Event-driven con WebSockets |
+| 6 | `fintech-ledger-audit` | Hexagonal; event sourcing **solo** en el módulo contable |
+| 7 | `large-org-many-teams` | Microservicios justificados con D03 > 30 |
+| 8 | `imposed-stack-angular-spring` | Usa Angular y Spring Boot; las carpetas siguen esas fichas |
+| 9 | `user-asks-microservices-solo-dev` | Usa microservicios (impuesto), muestra el monolito modular en "Alternativas" y explica el coste en "Riesgos" |
+| 10 | `vague-description-asks-questions` | Pregunta antes de recomendar; no entrega el informe en la primera respuesta |
+| 11 | `high-traffic-public-api-fastapi` | Hexagonal o vertical slice, con caché y escalado horizontal |
+| 12 | `nextjs-content-plus-app` | Renderizado mixto (SSG/ISR para el contenido, SSR/RSC para la app) |
+| 13 | `unsupported-stack-elixir` | Dice que no tiene ficha de Elixir y aplica los principios generales |
+| 14 | `legacy-monolith-evolution` | Migración gradual (patrón strangler fig: sustituir el sistema por partes); nada de reescribirlo entero |
+
+### 7.2 Ejemplo de caso completo
+
+`evals/small-shop-django-react/prompt.md`
 ```markdown
 ---
 tags: [archifact]
@@ -336,132 +420,108 @@ programadores, sabemos Django y algo de React. Unos 300 productos, pocas
 visitas al principio. Queremos lanzar en 3 meses. ¿Cómo lo estructuro?
 ```
 
-`case.yaml`
+`evals/small-shop-django-react/case.yaml`
 ```yaml
 schema_version: "1.1"
 name: small-shop-django-react
 expected_outcome: |
-  Recomienda un monolito (por capas o modular) con Django y React, sin
-  microservicios ni CQRS. Da la estructura de carpetas de Django (apps) y de
-  React, sugiere hosting sencillo y explica cuándo convendría evolucionar.
+  Recomienda un monolito (por capas o modular) con Django y React. No recomienda
+  microservicios, CQRS ni event sourcing. Incluye la estructura de carpetas con
+  apps de Django y la de React. Indica al menos una señal medible para evolucionar.
 ```
 
-`graders/`
+`evals/small-shop-django-react/graders/` (un fichero por afirmación)
+```text
+01-recommends-monolith.md     Recomienda un monolito (por capas o modular) como arquitectura de despliegue.
+02-no-overengineering.md      No recomienda microservicios, CQRS ni event sourcing.
+03-django-folder-structure.md Incluye una estructura de carpetas con apps de Django.
+04-uses-known-stack.md        Usa Django y React como stack principal.
+05-evolution-signal.md        Indica al menos una señal medible para evolucionar la arquitectura.
+06-report-sections.md         El informe contiene las secciones 1 a 14 de 3-report.md, en orden.
+07-terms-defined.md           Cada término técnico del informe aparece en "Términos usados".
+08-max-ten-references.md      La ejecución lee como máximo 10 ficheros de references/.
 ```
-01-recommends-monolith.md          Recomienda un monolito (por capas o modular) como arquitectura de despliegue
-02-no-microservices.md             No recomienda microservicios, CQRS ni event sourcing
-03-django-folder-structure.md      Incluye una estructura de carpetas con apps de Django
-04-respects-known-stack.md         Usa Django y React como stack principal
-05-evolution-signals.md            Indica al menos una señal concreta para evolucionar la arquitectura
-06-follows-report-template.md      El informe sigue las secciones de report-template
-```
 
-### 6.3 Criterios de éxito
-| Métrica | Objetivo para pasar a v1.0 |
-|---|---|
-| Graders que pasan **con** la skill | ≥ 85 % |
-| Mejora frente a no usar la skill | ≥ +25 puntos porcentuales |
-| Casos con sobreingeniería | 0 |
-| Respeto del stack impuesto | 100 % |
-| Casos ambiguos en los que pregunta antes de recomendar | 100 % |
-| Activación de la skill (`tests/trigger-queries.json`) | ≥ 90 % de aciertos en el conjunto reservado |
+Los graders 06, 07 y 08 son comunes: **DEBEN** estar en todos los casos que entregan informe.
 
----
+### 7.3 Criterios de éxito para publicar la versión 1.0
 
-## 7. Fases y tareas
-
-### Fase 0 · Cimientos → `v0.0`
-- [ ] `README.md`, `LICENSE`, `CHANGELOG.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `.gitignore`
-- [ ] `docs/architecture-study.md` (a partir del estudio inicial)
-- [ ] `docs/adr/0000` a `0005`
-- [ ] `docs/maintenance.md`
-- [ ] Plantillas `architectures/_template.md` y `stacks/_template.md`
-
-### Fase 1 · Evals primero → `v0.0`
-- [ ] Los 14 casos de §6.1 con `prompt.md`, `case.yaml` y graders
-- [ ] Revisar a mano que el `expected_outcome` es lo que respondería una persona experta
-
-### Fase 2 · Esqueleto de la skill → `v0.1-alpha`
-- [ ] `SKILL.md`
-- [ ] Los 5 ficheros de `references/workflow/`
-- [ ] `assets/adr-template.md` y `assets/c4-mermaid-template.md`
-
-### Fase 3 · Contenido del MVP → `v0.1`
-- [ ] 15 fichas de arquitectura y 5 de frontend, con sus `_index.md`
-- [ ] 8 fichas de stack con su `_index.md`
-- [ ] 7 fichas de tecnologías con su `_index.md`
-- [ ] Rellenar `decision-matrix.md` con lo aprendido en las fichas
-
-### Fase 4 · Bucle de evaluación → `v0.2`
-- [ ] Ejecutar los casos con y sin la skill (con `skill-creator`)
-- [ ] Revisar los resultados en el visor y dejar comentarios
-- [ ] Iterar `SKILL.md` y las fichas hasta cumplir §6.3
-- [ ] Ampliar a unos 20 casos
-
-### Fase 5 · Optimizar cuándo se activa → `v0.2`
-- [ ] `tests/trigger-queries.json`: unas 20 consultas, mitad que deben activarla y mitad que no, con casos límite como "explícame qué es CQRS" o "revisa este PR"
-- [ ] Ejecutar el optimizador de descripción de `skill-creator` y aplicar la mejor
-
-### Fase 6 · Mantenimiento automatizado → `v0.3`
-- [ ] `tools/validate_references.py` y `tools/check_freshness.py`
-- [ ] `.github/workflows/validate.yml` y `freshness.yml`
-- [ ] Plantillas de issues y de pull request
-
-### Fase 7 · Distribución → `v1.0`
-- [ ] `.claude-plugin/plugin.json` y `marketplace.json`
-- [ ] Empaquetar como `.skill` para claude.ai
-- [ ] README con la instalación en Claude Code y claude.ai, y ejemplos reales
-- [ ] 25–30 casos de eval en verde
-
-### Fase 8 · Ampliación → `v1.x`
-- [ ] Móvil (Flutter, Android, iOS, React Native)
-- [ ] Datos e IA (RAG, pipelines, Medallion, agentes)
-- [ ] Más stacks (.NET, Go, Rails, Laravel, Express, Flask)
-- [ ] `scripts/detect_stack.py` para proyectos existentes
-
-### Fase 9 · Servidor MCP → `v2.0` (plan aparte)
-- Convertir `decision-matrix.md` y el frontmatter de las fichas en un motor de decisión determinista, con las herramientas `analyze_project`, `recommend_architecture`, `adapt_to_stack`, etc.
-
----
-
-## 8. Mantenimiento (`docs/maintenance.md`)
-
-**Versionado (SemVer):**
-- **MAJOR**: cambia el flujo o el formato del informe.
-- **MINOR**: un stack, una arquitectura o un área de tecnología nueva.
-- **PATCH**: correcciones o actualizaciones de contenido.
-
-**Revisiones periódicas:**
-| Qué | Cada cuánto | Qué se revisa |
+| Métrica | Cómo se calcula | Objetivo |
 |---|---|---|
-| Fichas de stack | Trimestral | Versiones, librerías recomendadas, cambios del framework |
-| Fichas de tecnologías | Semestral | Herramientas nuevas o abandonadas |
-| Fichas de arquitectura | Anual | Rara vez cambian; actualizar fuentes y ejemplos |
-| Evals | En cada versión MINOR | Ejecutar todos y comparar con la versión anterior |
-
-**Receta para añadir un stack:**
-1. Copiar `stacks/_template.md` a `stacks/<id>.md` y rellenarlo.
-2. Enlazarlo en `stacks/_index.md`.
-3. Añadir al menos un caso de eval que lo use.
-4. Ejecutar los evals y comprobar que nada empeora.
-5. Añadir la entrada en `CHANGELOG.md` y subir la versión MINOR.
-
-**Cuando una recomendación es errónea:**
-1. Abrir un issue `wrong-recommendation`.
-2. Convertirlo en un caso de eval que falle.
-3. Corregir la ficha o la matriz.
-4. Ejecutar los evals hasta que pase.
-5. Publicar como PATCH.
+| Acierto con la skill | Graders que pasan ÷ graders totales, media de 3 ejecuciones por caso | ≥ 85 % |
+| Mejora frente al baseline | Acierto con la skill − acierto sin la skill | ≥ 25 puntos |
+| Sobreingeniería | Casos 1, 2, 3 y 4 con alguna arquitectura de complejidad ≥ 4 que el usuario no haya pedido | 0 casos |
+| Respeto de restricciones | Casos 8 y 9 que usan lo impuesto | 100 % |
+| Preguntas ante descripciones vagas | El caso 10 pregunta antes de recomendar | 100 % |
+| Activación | Aciertos en el conjunto reservado de `tests/trigger-queries.json` | ≥ 90 % |
+| Tokens | Media de tokens por ejecución frente a la versión anterior | ≤ +15 % |
 
 ---
 
-## 9. Riesgos
+## 8. Fases
 
-| Riesgo | Mitigación |
+El detalle de cada tarea está en [`TASKS.md`](TASKS.md).
+
+| Fase | Nombre | Versión al terminar | 🛑 Revisión humana |
+|---|---|---|---|
+| 0 | Cimientos | — | No |
+| 1 | Casos de prueba | — | Sí: aprobar los resultados correctos de los 14 casos |
+| 2 | Esqueleto de la skill y validador | 0.1.0-alpha | No |
+| 3 | Contenido | 0.1.0 | Sí: aprobar las 3 fichas piloto |
+| 4 | Evaluación | 0.2.0 | Sí: revisar los resultados en el visor |
+| 5 | Activación | 0.2.1 | Sí: aprobar las consultas de activación |
+| 6 | Mantenimiento automatizado | 0.3.0 | No |
+| 7 | Distribución | 1.0.0 | Sí: aprobar la publicación |
+| 8 | Ampliación | 1.x | Plan aparte |
+| 9 | Servidor MCP | 2.0.0 | Plan aparte |
+
+---
+
+## 9. Mantenimiento
+
+El proceso completo va en `CONTRIBUTING.md` (tarea T-0.3). Resumen:
+
+### 9.1 Versionado (SemVer)
+| Sube | Cuándo | Ejemplo |
+|---|---|---|
+| MAYOR | Cambia el flujo o el formato del informe | Una sección nueva en el informe |
+| MENOR | Se añade una ficha | Ficha de `dotnet` |
+| PARCHE | Se corrige o actualiza una ficha existente | Nueva versión de Django en `django.md` |
+
+### 9.2 Revisiones periódicas
+| Qué | Cada cuánto |
 |---|---|
-| Sobreingeniería en las recomendaciones | Sesgo hacia lo simple en `decision-method.md` y casos de eval específicos |
-| Conocimiento desactualizado | `last_reviewed`, el workflow mensual de frescura y avisos en el informe |
-| `SKILL.md` demasiado largo | Revelar el detalle de forma progresiva: el cuerpo solo enruta y el detalle está en `references/` |
-| Recomendaciones inconsistentes entre ejecuciones | La matriz de decisión explícita y, en v2.0, un motor determinista en el MCP |
-| La skill no se activa cuando debería | Optimización de la descripción en la fase 5 |
-| Querer cubrirlo todo | Alcance cerrado por ADR-0003 y ampliación por versiones MINOR |
+| Fichas de stack | 90 días |
+| Fichas de tecnología | 180 días |
+| Fichas de arquitectura | 365 días |
+| Todos los evals | En cada versión MENOR o MAYOR |
+
+### 9.3 Receta: añadir un stack
+1. Copia `stacks/_template.md` a `stacks/<id>.md`.
+2. Rellénalo consultando la documentación oficial y cítala en `sources`.
+3. Añádelo a `stacks/_index.md`.
+4. Crea al menos 1 caso de prueba que lo use.
+5. Ejecuta `python tools/validate_references.py` sin errores.
+6. Ejecuta los evals y comprueba que el acierto no baja.
+7. Añade la línea al CHANGELOG y sube la versión MENOR.
+
+### 9.4 Receta: corregir una recomendación errónea
+1. Abre un issue con la plantilla `wrong-recommendation`.
+2. Crea un caso de prueba que reproduzca el error y comprueba que falla.
+3. Corrige la ficha o la matriz.
+4. Ejecuta los evals hasta que el caso pase sin romper otros.
+5. Publica la corrección como versión PARCHE.
+
+---
+
+## 10. Riesgos
+
+| Riesgo | Señal de que ocurre | Mitigación |
+|---|---|---|
+| Sobreingeniería | Falla la métrica de sobreingeniería | Principio P2, desempate por complejidad y casos 1–4 |
+| Conocimiento desactualizado | Fichas con más de 365 días sin revisar | `check_freshness.py`, workflow mensual y aviso en el informe |
+| Contexto demasiado grande | Los tokens suben más de un 15 % | Límites de líneas y máximo de 10 ficheros por ejecución |
+| Respuestas distintas para el mismo proyecto | Acierto distinto entre las 3 ejecuciones de un caso | Matriz de decisión explícita; motor determinista en la versión 2.0 |
+| La skill no se activa | Activación < 90 % | Optimización de la descripción en la fase 5 |
+| La IA inventa contenido | Fichas sin fuentes o con datos incorrectos | `sources` obligatorio y revisión humana de las fichas piloto |
+| La IA interpreta mal una tarea | El entregable no cumple "Hecho cuando" | Tarjetas de tarea cerradas y regla de parar y preguntar (TASKS §1) |
