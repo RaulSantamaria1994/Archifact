@@ -1,0 +1,6 @@
+# Python dependencies of the tools in tools/ (constitution §6.1).
+# Runtime
+PyYAML==6.0.4
+# Development
+pytest==9.2.0
+ruff==0.17.6
