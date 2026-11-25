@@ -1,155 +1,155 @@
-# Plan de implementación: skill Archifact
+# Implementation plan: Archifact skill
 
-**Rama:** `001-archifact-skill` · **Fecha:** 2026-11-25 · **Especificación:** [`SPEC.md`](SPEC.md)
+**Branch:** `001-archifact-skill` · **Date:** 2026-11-25 · **Specification:** [`SPEC.md`](SPEC.md)
 
-Este documento dice **cómo** se construye lo que pide [`SPEC.md`](SPEC.md).
+This document states **how** to build what [`SPEC.md`](SPEC.md) asks for.
 
-## Índice
-1. [Resumen](#1-resumen)
-2. [Contexto técnico](#2-contexto-técnico)
-3. [Comprobación de la constitución](#3-comprobación-de-la-constitución)
-4. [Diseño de la skill](#4-diseño-de-la-skill)
-5. [Estructura del proyecto](#5-estructura-del-proyecto)
-6. [Seguimiento de la complejidad](#6-seguimiento-de-la-complejidad)
-7. [Mantenimiento y flujo de trabajo](#7-mantenimiento-y-flujo-de-trabajo)
-
----
-
-## 1. Resumen
-
-Archifact es una skill que sigue el estándar abierto [Agent Skills](https://agentskills.io): un fichero `SKILL.md` y ficheros de apoyo en `references/` y `assets/`.
-`SKILL.md` contiene el flujo de trabajo. El conocimiento está en fichas Markdown que la skill lee solo cuando las necesita.
-Dos herramientas en Python validan las fichas y detectan las caducadas. La calidad se mide con casos de prueba (evals).
+## Contents
+1. [Summary](#1-summary)
+2. [Technical context](#2-technical-context)
+3. [Constitution check](#3-constitution-check)
+4. [Skill design](#4-skill-design)
+5. [Project structure](#5-project-structure)
+6. [Complexity tracking](#6-complexity-tracking)
+7. [Maintenance and workflow](#7-maintenance-and-workflow)
 
 ---
 
-## 2. Contexto técnico
+## 1. Summary
 
-| Campo | Valor |
+Archifact is a skill that follows the open [Agent Skills](https://agentskills.io) standard: a `SKILL.md` file and support files in `references/` and `assets/`.
+`SKILL.md` contains the workflow. The knowledge is in Markdown cards that the skill reads only when it needs them.
+Two Python tools validate the cards and detect the outdated ones. Quality is measured with test cases (evals).
+
+---
+
+## 2. Technical context
+
+| Field | Value |
 |---|---|
-| **Tipo de proyecto** | Skill de Claude (estándar Agent Skills) con herramientas de mantenimiento |
-| **Lenguaje de la skill** | Markdown con frontmatter YAML |
-| **Lenguaje de las herramientas** | Python 3.12 |
-| **Dependencias** | `PyYAML` (ejecución); `pytest` y `ruff` (desarrollo) |
-| **Almacenamiento** | Ficheros en el repositorio; sin base de datos |
-| **Pruebas** | Evals en el formato de `claude plugin eval`, ejecutados con la skill `skill-creator`; `pytest` para las herramientas |
-| **Plataforma** | Claude Code y claude.ai |
-| **Rendimiento** | ≤ 10 ficheros de `references/` por ejecución; tokens ≤ +15 % entre versiones |
-| **Restricciones** | Límites de líneas de la [constitución §7](../../.specify/memory/CONSTITUTION.md#7-límites-medibles) |
-| **Alcance** | 20 fichas de arquitectura, 8 de stack, 7 de tecnología y ≥ 25 casos de prueba |
+| **Project type** | Claude skill (Agent Skills standard) with maintenance tools |
+| **Skill language** | Markdown with YAML frontmatter |
+| **Tools language** | Python 3.12 |
+| **Dependencies** | `PyYAML` (runtime); `pytest` and `ruff` (development) |
+| **Storage** | Files in the repository; no database |
+| **Testing** | Evals in the `claude plugin eval` format, run with the `skill-creator` skill; `pytest` for the tools |
+| **Platform** | Claude Code and claude.ai |
+| **Performance** | ≤ 10 files from `references/` per run; tokens ≤ +15 % between versions |
+| **Constraints** | Line limits of [constitution §7](../../.specify/memory/CONSTITUTION.md#7-measurable-limits) |
+| **Scope** | 20 architecture cards, 8 stack cards, 7 technology cards and ≥ 25 test cases |
 
 ---
 
-## 3. Comprobación de la constitución
+## 3. Constitution check
 
-| Principio | Cómo lo cumple este plan | Estado |
+| Principle | How this plan meets it | Status |
 |---|---|---|
-| I. Restricciones mandan | Filtro duro y regla de arquitectura impuesta (§4.2, pasos 1 y 6) | ✅ |
-| II. Lo más simple | Desempate por complejidad (§4.2, paso 5) | ✅ |
-| III. Sin suposiciones ocultas | Sección "Supuestos" en el informe ([contrato](contracts/REPORT.md)) | ✅ |
-| IV. Trade-offs | Secciones "Puntuaciones" y "Alternativas" en el informe | ✅ |
-| V. Junior | Sección "Términos usados" en el informe; grader común | ✅ |
-| VI. Conocimiento fechado | `last_reviewed` y `sources` obligatorios; `check_freshness.py` | ✅ |
-| VII. Evolución | Sección "Evolución" en el informe; campo `evolves_to` | ✅ |
-| VIII. Primero la especificación | Este plan sale de `SPEC.md` | ✅ |
-| IX. Primero los evals | En `TASKS.md`, los casos de cada historia van antes que su implementación | ✅ |
-| X. Lenguaje explícito | Reglas de redacción y graders sin palabras vagas | ✅ |
-| XI. Optimización medible | Lectura bajo demanda (§4.1) y límites de líneas | ✅ |
-| XII. Una sola fuente | Formatos en `contracts/`, entidades en `DATA-MODEL.md` | ✅ |
-| XIII. IA con control humano | Checkpoints 🛑 en `TASKS.md` y orden de lectura fijo en `AGENTS.md` | ✅ |
-| XIV. Todo cambio por PR | Una rama y una PR por tarea; integración continua desde T015 | ✅ |
+| I. Constraints rule | Hard filter and imposed-architecture rule (§4.2, steps 1 and 6) | ✅ |
+| II. The simplest thing | Tie-break by complexity (§4.2, step 5) | ✅ |
+| III. No hidden assumptions | "Assumptions" section in the report ([contract](contracts/REPORT.md)) | ✅ |
+| IV. Trade-offs | "Scores" and "Alternatives" sections in the report | ✅ |
+| V. Junior | "Terms used" section in the report; common grader | ✅ |
+| VI. Dated knowledge | Mandatory `last_reviewed` and `sources`; `check_freshness.py` | ✅ |
+| VII. Evolution | "Evolution" section in the report; `evolves_to` field | ✅ |
+| VIII. Specification first | This plan comes from `SPEC.md` | ✅ |
+| IX. Evals first | In `TASKS.md`, the cases of each story come before its implementation | ✅ |
+| X. Explicit language | Writing rules and graders without vague words | ✅ |
+| XI. Measurable optimization | On-demand reading (§4.1) and line limits | ✅ |
+| XII. Single source | Formats in `contracts/`, entities in `DATA-MODEL.md` | ✅ |
+| XIII. AI with human control | 🛑 checkpoints in `TASKS.md` and fixed reading order in `AGENTS.md` | ✅ |
+| XIV. Every change through a PR | One branch and one PR per task; continuous integration from T015 | ✅ |
 
 ---
 
-## 4. Diseño de la skill
+## 4. Skill design
 
-### 4.1 Flujo
+### 4.1 Workflow
 
-| Paso | Acción | Fichero que lee | Resultado |
+| Step | Action | File it reads | Result |
 |---|---|---|---|
-| 1 | Entrevistar | `references/workflow/1-INTERVIEW.md` | Respuestas o supuestos |
-| 2 | Crear el perfil | (el mismo) | [Perfil del proyecto](DATA-MODEL.md#3-perfil-del-proyecto) |
-| 3 | Aplicar filtros y puntuar | `references/workflow/2-DECISION.md` | Ranking por capa |
-| 4 | Leer las fichas ganadoras | `references/architectures/<capa>/<ID>.md` (1–3 fichas) | Detalle de la arquitectura |
-| 5 | Adaptar al stack | `references/stacks/<ID>.md` (1) y `references/technologies/<ID>.md` (0–2) | Carpetas, librerías y herramientas |
-| 6 | Escribir el informe | `references/workflow/3-REPORT.md` | [Informe](contracts/REPORT.md) |
+| 1 | Interview | `references/workflow/1-INTERVIEW.md` | Answers or assumptions |
+| 2 | Build the profile | (the same) | [Project profile](DATA-MODEL.md#3-project-profile) |
+| 3 | Apply filters and score | `references/workflow/2-DECISION.md` | Ranking per layer |
+| 4 | Read the winning cards | `references/architectures/<layer>/<ID>.md` (1–3 cards) | Architecture details |
+| 5 | Adapt to the stack | `references/stacks/<ID>.md` (1) and `references/technologies/<ID>.md` (0–2) | Folders, libraries and tools |
+| 6 | Write the report | `references/workflow/3-REPORT.md` | [Report](contracts/REPORT.md) |
 
-**Total máximo de ficheros leídos:** 3 + 3 + 1 + 2 + 1 (`_INDEX.md` de stacks) = **10**.
+**Maximum total of files read:** 3 + 3 + 1 + 2 + 1 (stacks `_INDEX.md`) = **10**.
 
-### 4.2 Algoritmo de decisión
+### 4.2 Decision algorithm
 
-Se aplica a cada capa: despliegue, código y frontend (esta última solo si D01 incluye web).
+It is applied to each layer: deployment, code and frontend (the last one only if D01 includes web).
 
-1. **Filtro duro.** Descarta toda arquitectura que incumpla una restricción.
-2. **Encaje.** Para cada driver, lee en la matriz el encaje (0–3) de la arquitectura con el valor del driver.
-3. **Peso.** Cada driver pesa 1. Los críticos pesan 2. Los que el usuario marque como prioritarios pesan 3.
-4. **Puntuación.** `puntuación = Σ (peso × encaje)` sobre los 14 drivers.
-5. **Desempate.** Si la diferencia entre las dos primeras es ≤ 10 % de la mayor, gana la de menor complejidad.
-6. **Arquitectura impuesta.** Si el usuario impone una, se usa. La ganadora por puntuación va a "Alternativas" y el coste de la impuesta va a "Riesgos y avisos".
+1. **Hard filter.** Discard every architecture that breaks a constraint.
+2. **Fit.** For each driver, read in the matrix the fit (0–3) of the architecture with the value of the driver.
+3. **Weight.** Each driver weighs 1. Critical drivers weigh 2. The drivers that the user marks as priorities weigh 3.
+4. **Score.** `score = Σ (weight × fit)` over the 14 drivers.
+5. **Tie-break.** If the difference between the top two is ≤ 10 % of the higher one, the one with the lower complexity wins.
+6. **Imposed architecture.** If the user imposes one, it is used. The top-scoring one goes to "Alternatives" and the cost of the imposed one goes to "Risks and warnings".
 
-**Ejemplo (capa de despliegue, 3 drivers para abreviar)**
+**Example (deployment layer, 3 drivers for brevity)**
 
-| Driver (valor) | Peso | Monolito modular | Microservicios |
+| Driver (value) | Weight | Modular monolith | Microservices |
 |---|---|---|---|
-| D03 equipo (1–3) | 2 | 3 → 6 | 0 → 0 |
-| D05 escala (< 100) | 2 | 3 → 6 | 1 → 2 |
-| D06 plazo (< 3 meses) | 2 | 3 → 6 | 0 → 0 |
+| D03 team (1–3) | 2 | 3 → 6 | 0 → 0 |
+| D05 scale (< 100) | 2 | 3 → 6 | 1 → 2 |
+| D06 deadline (< 3 months) | 2 | 3 → 6 | 0 → 0 |
 | **Total** | | **18** | **2** |
 
-Gana el monolito modular.
+The modular monolith wins.
 
-### 4.3 Componentes
+### 4.3 Components
 
-| Componente | Responsabilidad | Formato |
+| Component | Responsibility | Format |
 |---|---|---|
-| `SKILL.md` | Flujo y mapa de referencias | [contrato](contracts/SKILL-MD.md) |
-| `references/workflow/` | Entrevista, decisión e informe | [data-model](DATA-MODEL.md) y [contrato del informe](contracts/REPORT.md) |
-| `references/architectures/` | 20 fichas | [contrato](contracts/ARCHITECTURE-CARD.md) |
-| `references/stacks/` | 8 fichas | [contrato](contracts/STACK-CARD.md) |
-| `references/technologies/` | 7 fichas | [contrato](contracts/TECHNOLOGY-CARD.md) |
-| `assets/` | Plantillas de ADR y C4 | Markdown |
-| `evals/` | Casos de prueba | [contrato](contracts/EVAL-CASE.md) |
-| `tools/validate_references.py` | Aplica las reglas de validación V-01 a V-11 | Python |
-| `tools/check_freshness.py` | Lista las fichas caducadas | Python |
+| `SKILL.md` | Workflow and reference map | [contract](contracts/SKILL-MD.md) |
+| `references/workflow/` | Interview, decision and report | [data model](DATA-MODEL.md) and [report contract](contracts/REPORT.md) |
+| `references/architectures/` | 20 cards | [contract](contracts/ARCHITECTURE-CARD.md) |
+| `references/stacks/` | 8 cards | [contract](contracts/STACK-CARD.md) |
+| `references/technologies/` | 7 cards | [contract](contracts/TECHNOLOGY-CARD.md) |
+| `assets/` | ADR and C4 templates | Markdown |
+| `evals/` | Test cases | [contract](contracts/EVAL-CASE.md) |
+| `tools/validate_references.py` | Applies the validation rules V-01 to V-11 | Python |
+| `tools/check_freshness.py` | Lists the outdated cards | Python |
 
 ---
 
-## 5. Estructura del proyecto
+## 5. Project structure
 
-### 5.1 Documentación (estándar Spec Kit)
+### 5.1 Documentation (Spec Kit standard)
 
 ```text
-.specify/memory/CONSTITUTION.md      Reglas no negociables
+.specify/memory/CONSTITUTION.md      Non-negotiable rules
 specs/001-archifact-skill/
-├── SPEC.md                          Qué y por qué
-├── PLAN.md                          Cómo (este fichero)
-├── RESEARCH.md                      Decisiones e investigación
-├── DATA-MODEL.md                    Entidades y reglas de validación
-├── contracts/                       Formatos exactos de cada fichero
+├── SPEC.md                          What and why
+├── PLAN.md                          How (this file)
+├── RESEARCH.md                      Decisions and research
+├── DATA-MODEL.md                    Entities and validation rules
+├── contracts/                       Exact formats of each file
 │   ├── SKILL-MD.md
 │   ├── REPORT.md
 │   ├── ARCHITECTURE-CARD.md
 │   ├── STACK-CARD.md
 │   ├── TECHNOLOGY-CARD.md
 │   └── EVAL-CASE.md
-├── QUICKSTART.md                    Cómo probar la funcionalidad
-├── TASKS.md                         Tareas en orden
-└── checklists/REQUIREMENTS.md       Calidad de la especificación
+├── QUICKSTART.md                    How to test the feature
+├── TASKS.md                         Tasks in order
+└── checklists/REQUIREMENTS.md       Specification quality
 ```
 
-### 5.2 Código y contenido (raíz del repositorio)
+### 5.2 Code and content (repository root)
 
 ```text
 Archifact/
-├── README.md                    Entrada para personas
-├── AGENTS.md                    Entrada para agentes de IA (estándar agents.md)
-├── CLAUDE.md                    Importa AGENTS.md
-├── CONTRIBUTING.md              Recetas de mantenimiento
+├── README.md                    Entry point for people
+├── AGENTS.md                    Entry point for AI agents (agents.md standard)
+├── CLAUDE.md                    Imports AGENTS.md
+├── CONTRIBUTING.md              Workflow and maintenance recipes
 ├── CHANGELOG.md                 Keep a Changelog
 ├── CODE_OF_CONDUCT.md           Contributor Covenant
-├── SECURITY.md                  Cómo reportar problemas
+├── SECURITY.md                  How to report problems
 ├── LICENSE                      MIT
-├── pyproject.toml               Configuración de ruff y pytest
+├── pyproject.toml               ruff and pytest configuration
 ├── docs/GLOSSARY.md
 ├── skills/
 │   ├── archifact/
@@ -160,9 +160,9 @@ Archifact/
 │   │   │   ├── stacks/          _INDEX.md, _TEMPLATE.md, <ID>.md
 │   │   │   └── technologies/    _INDEX.md, _TEMPLATE.md, <ID>.md
 │   │   ├── assets/              ADR-TEMPLATE.md, C4-MERMAID-TEMPLATE.md
-│   │   └── evals/<caso>/        prompt.md, case.yaml, graders/
-│   └── archifact-workspace/     Resultados de los evals (fuera de git)
-├── tests/trigger-queries.json   Consultas de activación
+│   │   └── evals/<case>/        prompt.md, case.yaml, graders/
+│   └── archifact-workspace/     Eval results (outside git)
+├── tests/trigger-queries.json   Trigger queries
 ├── tools/
 │   ├── requirements.txt
 │   ├── validate_references.py
@@ -175,38 +175,38 @@ Archifact/
 └── .claude-plugin/              plugin.json, marketplace.json
 ```
 
-**Sin `.gitignore`:** el repositorio no incluye `.gitignore` ([`RESEARCH.md` R-13](RESEARCH.md#r-13--sin-gitignore-en-el-repositorio)). Cada copia local excluye los ficheros generados en `.git/info/exclude` ([`QUICKSTART.md` §2](QUICKSTART.md#2-preparar-el-entorno-tras-t008)).
+**No `.gitignore`:** the repository does not include a `.gitignore` ([`RESEARCH.md` R-13](RESEARCH.md#r-13--no-gitignore-in-the-repository)). Each local copy excludes the generated files in `.git/info/exclude` ([`QUICKSTART.md` §2](QUICKSTART.md#2-set-up-the-environment-after-t008)).
 
-**Configuración de `pyproject.toml`:** `requires-python = ">=3.12"`; ruff con longitud de línea 100, reglas `E`, `F`, `I`, `B`, `UP` y `C90`, y complejidad máxima 8; pytest con `testpaths = ["tools/tests"]`.
+**`pyproject.toml` configuration:** `requires-python = ">=3.12"`; ruff with line length 100, rules `E`, `F`, `I`, `B`, `UP` and `C90`, and maximum complexity 8; pytest with `testpaths = ["tools/tests"]`.
 
 ---
 
-## 6. Seguimiento de la complejidad
+## 6. Complexity tracking
 
-No hay excepciones a la constitución.
+There are no exceptions to the constitution.
 
-| Excepción | Por qué hace falta | Alternativa más simple descartada |
+| Exception | Why it is needed | Simpler alternative discarded |
 |---|---|---|
 | — | — | — |
 
 ---
 
-## 7. Mantenimiento y flujo de trabajo
+## 7. Maintenance and workflow
 
-| Tema | Dónde está |
+| Topic | Where it is |
 |---|---|
-| Flujo por ramas, pull requests y merge | [`CONTRIBUTING.md` §4–§6](../../CONTRIBUTING.md#4-flujo-de-trabajo-por-ramas) |
-| Recetas: añadir un stack o una arquitectura, corregir una recomendación, actualizar fichas | [`CONTRIBUTING.md` §9](../../CONTRIBUTING.md#9-recetas-de-mantenimiento) |
-| Límites de antigüedad de las fichas | [`DATA-MODEL.md` §4](DATA-MODEL.md#4-fichas) |
-| Versionado | [`CONTRIBUTING.md` §8](../../CONTRIBUTING.md#8-versionado-y-changelog) |
+| Branch workflow, pull requests and merge | [`CONTRIBUTING.md` §4–§6](../../CONTRIBUTING.md#4-branch-workflow) |
+| Recipes: add a stack or an architecture, fix a recommendation, update cards | [`CONTRIBUTING.md` §9](../../CONTRIBUTING.md#9-maintenance-recipes) |
+| Card age limits | [`DATA-MODEL.md` §4](DATA-MODEL.md#4-cards) |
+| Versioning | [`CONTRIBUTING.md` §8](../../CONTRIBUTING.md#8-versioning-and-changelog) |
 
-Todos los evals se ejecutan en cada versión MENOR o MAYOR.
+All the evals run in each MINOR or MAJOR version.
 
-### 7.1 Especificaciones futuras
-| Especificación | Contenido |
+### 7.1 Future specifications
+| Specification | Contents |
 |---|---|
-| `002-archifact-mcp` | Servidor MCP con un motor de decisión determinista |
-| `003-mobile` | Fichas de móvil |
-| `004-data-ai` | Fichas de datos e IA |
-| `005-more-stacks` | .NET, Go, Rails, Laravel, Express y Flask |
-| `006-repo-analysis` | Detección del stack en repositorios existentes |
+| `002-archifact-mcp` | MCP server with a deterministic decision engine |
+| `003-mobile` | Mobile cards |
+| `004-data-ai` | Data and AI cards |
+| `005-more-stacks` | .NET, Go, Rails, Laravel, Express and Flask |
+| `006-repo-analysis` | Stack detection in existing repositories |

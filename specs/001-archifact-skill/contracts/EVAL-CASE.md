@@ -1,24 +1,24 @@
-# Contrato: caso de prueba (eval)
+# Contract: test case (eval)
 
-**Ruta:** `skills/archifact/evals/<id>/` · **Formato:** el que leen `claude plugin eval` y `skill-creator`.
-El `<id>` es el del escenario de aceptación de [`SPEC.md`](../SPEC.md).
+**Path:** `skills/archifact/evals/<id>/` · **Format:** the one that `claude plugin eval` and `skill-creator` read.
+The `<id>` is the one of the acceptance scenario in [`SPEC.md`](../SPEC.md).
 
-## Estructura
+## Structure
 
 ```text
 evals/<id>/
-├── prompt.md        Configuración y prompt del usuario
-├── case.yaml        Nombre y resultado esperado
-└── graders/         Una afirmación comprobable por fichero
-    ├── 01-<descripcion>.md     Específicos del caso: 01–89
-    └── 90-<descripcion>.md     Comunes: 90–93
+├── prompt.md        Configuration and user prompt
+├── case.yaml        Name and expected result
+└── graders/         One checkable statement per file
+    ├── 01-<description>.md     Case-specific: 01–89
+    └── 90-<description>.md     Common: 90–93
 ```
 
-> **Excepción de nombres:** estos ficheros van en minúsculas, aunque sean `.md`. Su nombre lo fija `claude plugin eval` ([constitución §5.1](../../../.specify/memory/CONSTITUTION.md#51-nombres)).
+> **Naming exception:** these files are lowercase, even though they are `.md` files. Their names are set by `claude plugin eval` ([constitution §5.1](../../../.specify/memory/CONSTITUTION.md#51-names)).
 
 ## `prompt.md`
 
-El bloque de configuración se copia tal cual. Después va el prompt, escrito como lo escribiría un usuario real: entre 2 y 6 frases con datos concretos.
+The configuration block is copied as it is. After it goes the prompt, written as a real user would write it: between 2 and 6 sentences with concrete data.
 
 ```markdown
 ---
@@ -28,12 +28,12 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write]
 ---
 
-Voy a montar una tienda online para la ferretería de mi familia. Somos dos
-programadores, sabemos Django y algo de React. Unos 300 productos, pocas
-visitas al principio. Queremos lanzar en 3 meses. ¿Cómo lo estructuro?
+I'm building an online shop for my family's hardware store. We are two
+developers, we know Django and some React. About 300 products, few visits
+at the start. We want to launch in 3 months. How should I structure it?
 ```
 
-**Regla:** no escribas texto libre dentro del bloque de configuración.
+**Rule:** do not write free text inside the configuration block.
 
 ## `case.yaml`
 
@@ -41,20 +41,20 @@ visitas al principio. Queremos lanzar en 3 meses. ¿Cómo lo estructuro?
 schema_version: "1.1"
 name: small-shop-django-react
 expected_outcome: |
-  Recomienda un monolito (por capas o modular) con Django y React. No recomienda
-  microservicios, CQRS ni event sourcing. Incluye la estructura de carpetas con
-  apps de Django y la de React. Indica al menos una señal medible para evolucionar.
+  Recommends a monolith (layered or modular) with Django and React. Does not
+  recommend microservices, CQRS or event sourcing. Includes the folder structure
+  with Django apps and the React one. States at least one measurable signal to evolve.
 ```
 
-| Campo | Regla |
+| Field | Rule |
 |---|---|
-| `schema_version` | Exactamente `"1.1"`, con comillas |
-| `name` | Igual al nombre de la carpeta (V-09) |
-| `expected_outcome` | Amplía la columna "Entonces" del escenario de `SPEC.md` |
+| `schema_version` | Exactly `"1.1"`, with quotes |
+| `name` | Equal to the folder name (V-09) |
+| `expected_outcome` | Expands the "Then" column of the scenario in `SPEC.md` |
 
 ## Graders
 
-Cada fichero contiene una sola afirmación comprobable:
+Each file contains a single checkable statement:
 
 ```markdown
 ---
@@ -63,18 +63,18 @@ focus: trace
 weight: 1
 ---
 
-Recomienda un monolito (por capas o modular) como arquitectura de despliegue.
+Recommends a monolith (layered or modular) as the deployment architecture.
 ```
 
-**Graders específicos (01–89):** de 2 a 6 por caso. Salen de la columna "Entonces" del escenario.
+**Specific graders (01–89):** from 2 to 6 per case. They come from the "Then" column of the scenario.
 
-**Graders comunes (90–93):** van en todos los casos que entregan informe, es decir, en todos menos `vague-description-asks-questions`.
+**Common graders (90–93):** they go in every case that delivers a report, that is, in all of them except `vague-description-asks-questions`.
 
-| Fichero | Afirmación |
+| File | Statement |
 |---|---|
-| `90-report-sections.md` | El informe contiene las secciones 1 a 14 del contrato del informe, en orden. |
-| `91-terms-defined.md` | Cada término técnico del informe aparece definido en "Términos usados". |
-| `92-report-length.md` | El informe tiene 300 líneas o menos. |
-| `93-max-ten-references.md` | La ejecución lee como máximo 10 ficheros de `references/`. |
+| `90-report-sections.md` | The report contains sections 1 to 14 of the report contract, in order. |
+| `91-terms-defined.md` | Each technical term of the report is defined in "Terms used". |
+| `92-report-length.md` | The report has 300 lines or fewer. |
+| `93-max-ten-references.md` | The run reads at most 10 files from `references/`. |
 
-**Regla:** ningún grader usa palabras vagas ([constitución §4](../../../.specify/memory/CONSTITUTION.md#4-reglas-de-redacción)).
+**Rule:** no grader uses vague words ([constitution §4](../../../.specify/memory/CONSTITUTION.md#4-writing-rules)).

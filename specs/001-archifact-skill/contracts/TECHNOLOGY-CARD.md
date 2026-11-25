@@ -1,22 +1,22 @@
-# Contrato: ficha de tecnología
+# Contract: technology card
 
-**Ruta:** `skills/archifact/references/technologies/<ID>.md` · **Máximo:** 150 líneas · **Plantilla:** `technologies/_TEMPLATE.md`
+**Path:** `skills/archifact/references/technologies/<ID>.md` · **Maximum:** 150 lines · **Template:** `technologies/_TEMPLATE.md`
 
 ## Frontmatter
 
-| Campo | Tipo | Obligatorio | Regla |
+| Field | Type | Mandatory | Rule |
 |---|---|---|---|
-| `id` | texto | Sí | Minúsculas y guiones. El nombre del fichero es este `id` en mayúsculas (V-02) |
-| `name` | texto | Sí | Nombre del área en español |
-| `last_reviewed` | fecha | Sí | `AAAA-MM-DD` (V-03) |
-| `sources` | lista de URL | Sí | Mínimo 1 (V-04) |
+| `id` | text | Yes | Lowercase and hyphens. The file name is this `id` in uppercase (V-02) |
+| `name` | text | Yes | Name of the area in English |
+| `last_reviewed` | date | Yes | `YYYY-MM-DD` (V-03) |
+| `sources` | list of URLs | Yes | At least 1 (V-04) |
 
-## Cuerpo
+## Body
 
-| # | Título | Contenido |
+| # | Title | Contents |
 |---|---|---|
-| 1 | `# <name>` | Título |
-| 2 | `## Tipos` | Tabla: tipo, cuándo usarlo y 2 ejemplos |
-| 3 | `## Cómo elegir` | Reglas basadas en los drivers. Ejemplo: "Si D09 = fuerte, usa una base de datos relacional" |
-| 4 | `## Opciones por stack` | Tabla: `id` del stack → librería o cliente recomendado |
-| 5 | `## Errores frecuentes` | 3–5 |
+| 1 | `# <name>` | Title |
+| 2 | `## Types` | Table: type, when to use it and 2 examples |
+| 3 | `## How to choose` | Rules based on the drivers. Example: "If D09 = strong, use a relational database" |
+| 4 | `## Options per stack` | Table: stack `id` → recommended library or client |
+| 5 | `## Common mistakes` | 3–5 |

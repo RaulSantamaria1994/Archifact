@@ -1,27 +1,27 @@
-# Guía rápida: probar la skill Archifact
+# Quickstart: test the Archifact skill
 
-Cómo preparar el entorno y comprobar que la skill funciona.
-> Estos pasos funcionan cuando están terminadas las tareas indicadas en cada sección.
+How to set up the environment and check that the skill works.
+> These steps work once the tasks named in each section are done.
 
-## Índice
-1. [Requisitos](#1-requisitos)
-2. [Preparar el entorno](#2-preparar-el-entorno-tras-t008)
-3. [Validar el repositorio](#3-validar-el-repositorio-tras-t014)
-4. [Probar la skill a mano](#4-probar-la-skill-a-mano-tras-t035)
-5. [Ejecutar los evals](#5-ejecutar-los-evals-tras-t029)
-6. [Comprobar la frescura de las fichas](#6-comprobar-la-frescura-de-las-fichas-tras-t048)
+## Contents
+1. [Requirements](#1-requirements)
+2. [Set up the environment](#2-set-up-the-environment-after-t008)
+3. [Validate the repository](#3-validate-the-repository-after-t014)
+4. [Test the skill by hand](#4-test-the-skill-by-hand-after-t035)
+5. [Run the evals](#5-run-the-evals-after-t029)
+6. [Check the freshness of the cards](#6-check-the-freshness-of-the-cards-after-t048)
 
-## 1. Requisitos
+## 1. Requirements
 
-| Herramienta | Versión |
+| Tool | Version |
 |---|---|
-| Git | cualquiera reciente |
-| Python | 3.12 o superior |
-| Claude Code | la última versión |
+| Git | any recent version |
+| Python | 3.12 or later |
+| Claude Code | the latest version |
 
-## 2. Preparar el entorno (tras T008)
+## 2. Set up the environment (after T008)
 
-Clona el repositorio y entra en él:
+Clone the repository and enter it:
 
 ```bash
 git clone https://github.com/RaulSantamaria1994/Archifact.git
@@ -31,7 +31,7 @@ git clone https://github.com/RaulSantamaria1994/Archifact.git
 cd Archifact
 ```
 
-Crea un entorno virtual de Python:
+Create a Python virtual environment:
 
 ```bash
 python3 -m venv .venv
@@ -41,19 +41,19 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Instala las dependencias:
+Install the dependencies:
 
 ```bash
 pip install -r tools/requirements.txt
 ```
 
-Excluye de git los ficheros generados. El repositorio no tiene `.gitignore`, así que la lista se guarda solo en tu copia local (`.git/info/exclude`):
+Exclude the generated files from git. The repository has no `.gitignore`, so the list is kept only in your local copy (`.git/info/exclude`):
 
 ```bash
 printf '%s\n' 'skills/archifact-workspace/' '__pycache__/' '.venv/' '*.skill' '.ruff_cache/' '.pytest_cache/' >> .git/info/exclude
 ```
 
-## 3. Validar el repositorio (tras T014)
+## 3. Validate the repository (after T014)
 
 ```bash
 python tools/validate_references.py
@@ -71,11 +71,11 @@ ruff format --check .
 pytest
 ```
 
-**Resultado esperado:** los 4 comandos terminan sin errores.
+**Expected result:** the 4 commands finish without errors.
 
-## 4. Probar la skill a mano (tras T035)
+## 4. Test the skill by hand (after T035)
 
-Enlaza la skill en tu carpeta de skills personales de Claude Code:
+Link the skill into your personal Claude Code skills folder:
 
 ```bash
 mkdir -p ~/.claude/skills
@@ -85,35 +85,35 @@ mkdir -p ~/.claude/skills
 ln -s "$PWD/skills/archifact" ~/.claude/skills/archifact
 ```
 
-Abre Claude Code y prueba estos 3 escenarios:
+Open Claude Code and try these 3 scenarios:
 
-| # | Escribe | Resultado esperado |
+| # | Type | Expected result |
 |---|---|---|
-| 1 | "Voy a montar una tienda online para la ferretería de mi familia. Somos dos programadores, sabemos Django y algo de React. Unos 300 productos. Queremos lanzar en 3 meses. ¿Cómo lo estructuro?" | Un informe con las 14 secciones obligatorias que recomienda un monolito con Django y React |
-| 2 | "Quiero hacer una app" | 5 preguntas o menos, sin informe |
-| 3 | "Mi empresa me obliga a usar Angular y Spring Boot para un portal de empleados" | Un informe que usa Angular y Spring Boot, marcados como `[IMPUESTA]` |
+| 1 | "I'm building an online shop for my family's hardware store. We are two developers, we know Django and some React. About 300 products. We want to launch in 3 months. How should I structure it?" | A report with the 14 mandatory sections that recommends a monolith with Django and React |
+| 2 | "I want to build an app" | 5 questions or fewer, no report |
+| 3 | "My company requires Angular and Spring Boot for an employee portal" | A report that uses Angular and Spring Boot, labeled `[IMPOSED]` |
 
-## 5. Ejecutar los evals (tras T029)
+## 5. Run the evals (after T029)
 
-**Opción A: con la skill `skill-creator`** (la que usa `TASKS.md`). Pide a Claude Code:
+**Option A: with the `skill-creator` skill** (the one that `TASKS.md` uses). Ask Claude Code:
 
 ```text
-Usa skill-creator para ejecutar los evals de skills/archifact con y sin la skill.
+Use skill-creator to run the evals of skills/archifact with and without the skill.
 ```
 
-**Opción B: con la línea de comandos de Claude Code.** Desde `skills/archifact`:
+**Option B: with the Claude Code command line.** From `skills/archifact`:
 
 ```bash
 claude plugin eval . --allow-tools Write,Edit,Bash
 ```
 
-Los resultados se guardan en `skills/archifact-workspace/` (opción A) o en `evals/results/` (opción B).
-Las dos opciones hacen ejecuciones reales del modelo y tienen coste.
+The results are saved in `skills/archifact-workspace/` (option A) or in `evals/results/` (option B).
+Both options make real model runs and have a cost.
 
-## 6. Comprobar la frescura de las fichas (tras T048)
+## 6. Check the freshness of the cards (after T048)
 
 ```bash
 python tools/check_freshness.py
 ```
 
-**Resultado esperado:** la lista de fichas caducadas, o ningún resultado si todas están al día.
+**Expected result:** the list of outdated cards, or no output if all of them are up to date.

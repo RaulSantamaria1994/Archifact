@@ -1,33 +1,33 @@
-# Contrato: ficha de stack
+# Contract: stack card
 
-**Ruta:** `skills/archifact/references/stacks/<ID>.md` · **Máximo:** 200 líneas · **Plantilla:** `stacks/_TEMPLATE.md`
+**Path:** `skills/archifact/references/stacks/<ID>.md` · **Maximum:** 200 lines · **Template:** `stacks/_TEMPLATE.md`
 
 ## Frontmatter
 
-| Campo | Tipo | Obligatorio | Regla |
+| Field | Type | Mandatory | Rule |
 |---|---|---|---|
-| `id` | texto | Sí | Minúsculas y guiones. El nombre del fichero es este `id` en mayúsculas (V-02) |
-| `name` | texto | Sí | Nombre oficial del framework |
-| `language` | texto | Sí | Lenguaje principal en minúsculas: `python`, `typescript`, `java` |
-| `kind` | texto | Sí | `frontend`, `backend` o `fullstack` |
-| `versions` | texto | Sí | Versión estable consultada en la documentación oficial el día de la revisión |
-| `last_reviewed` | fecha | Sí | `AAAA-MM-DD` (V-03) |
-| `idiomatic_architectures` | lista de ids | Sí | Ids existentes (V-05) |
-| `sources` | lista de URL | Sí | Mínimo 1; la primera es la documentación oficial (V-04) |
+| `id` | text | Yes | Lowercase and hyphens. The file name is this `id` in uppercase (V-02) |
+| `name` | text | Yes | Official name of the framework |
+| `language` | text | Yes | Main language in lowercase: `python`, `typescript`, `java` |
+| `kind` | text | Yes | `frontend`, `backend` or `fullstack` |
+| `versions` | text | Yes | Stable version checked in the official documentation on the review date |
+| `last_reviewed` | date | Yes | `YYYY-MM-DD` (V-03) |
+| `idiomatic_architectures` | list of ids | Yes | Existing ids (V-05) |
+| `sources` | list of URLs | Yes | At least 1; the first one is the official documentation (V-04) |
 
-## Cuerpo
+## Body
 
-| # | Título | Contenido |
+| # | Title | Contents |
 |---|---|---|
-| 1 | `# <name>` | Título |
-| 2 | `## Qué impone el framework` | Qué decide el framework y qué deja libre |
-| 3 | `## Qué arquitectura usar` | Tabla: valores de D02 y D03 → arquitectura recomendada |
-| 4 | `## Estructura de carpetas` | Un árbol por cada arquitectura idiomática, con un comentario por carpeta |
-| 5 | `## Equivalencias` | Tabla: concepto (caso de uso, repositorio, inyección de dependencias) → cómo se hace en este stack |
-| 6 | `## Librerías por necesidad` | Tabla: necesidad, recomendada, alternativa |
-| 7 | `## Rendimiento y optimización` | 3–5 problemas frecuentes y cómo evitarlos |
-| 8 | `## Hacer cumplir los límites` | Herramienta y 1 regla de ejemplo |
-| 9 | `## Errores frecuentes` | 3–5 |
+| 1 | `# <name>` | Title |
+| 2 | `## What the framework imposes` | What the framework decides and what it leaves open |
+| 3 | `## Which architecture to use` | Table: values of D02 and D03 → recommended architecture |
+| 4 | `## Folder structure` | One tree per idiomatic architecture, with a comment per folder |
+| 5 | `## Equivalences` | Table: concept (use case, repository, dependency injection) → how it is done in this stack |
+| 6 | `## Libraries per need` | Table: need, recommended, alternative |
+| 7 | `## Performance and optimization` | 3–5 frequent problems and how to avoid them |
+| 8 | `## Enforcing the boundaries` | Tool and 1 example rule |
+| 9 | `## Common mistakes` | 3–5 |
 
-## Regla de contenido
-La IA **NO DEBE** escribir versiones ni librerías de memoria. Las consulta en la documentación oficial y la cita en `sources`.
+## Content rule
+The AI **MUST NOT** write versions or libraries from memory. It checks them in the official documentation and cites it in `sources`.

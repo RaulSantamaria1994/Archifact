@@ -1,45 +1,45 @@
 # Archifact
 
-Skill de Claude que recomienda la **arquitectura de software** de un proyecto y la adapta a su **stack** (React, Next.js, Angular, Vue, Django, FastAPI, Spring Boot, NestJS).
-Describes tu proyecto y recibes la arquitectura de cada capa, la estructura de carpetas, las tecnologías sugeridas y cuándo evolucionar. Las tecnologías que tú impongas se respetan siempre.
+A Claude skill that recommends the **software architecture** for a project and adapts it to its **stack** (React, Next.js, Angular, Vue, Django, FastAPI, Spring Boot, NestJS).
+You describe your project and get the architecture for each layer, the folder structure, the suggested technologies and when to evolve. The technologies you impose are always respected.
 
-## Estado
+## Status
 
-🟡 **En especificación.** Todavía no hay código. Las tareas están en [`TASKS.md`](specs/001-archifact-skill/TASKS.md).
+🟡 **In specification.** There is no code yet. The tasks are in [`TASKS.md`](specs/001-archifact-skill/TASKS.md).
 
-## Documentación
+## Documentation
 
-El proyecto sigue estándares abiertos de desarrollo con IA:
-- [Spec-Driven Development](https://github.com/github/spec-kit) para la especificación, el plan y las tareas.
-- [AGENTS.md](https://agents.md) para las instrucciones a agentes de IA.
-- [Agent Skills](https://agentskills.io) para la estructura de la skill.
+The project follows open standards for AI-assisted development:
+- [Spec-Driven Development](https://github.com/github/spec-kit) for the specification, the plan and the tasks.
+- [AGENTS.md](https://agents.md) for the instructions to AI agents.
+- [Agent Skills](https://agentskills.io) for the structure of the skill.
 
-| Fichero | Qué contiene |
+| File | Contents |
 |---|---|
-| [`AGENTS.md`](AGENTS.md) | Instrucciones para agentes de IA: orden de lectura y protocolo |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Flujo de ramas, pull requests y recetas de mantenimiento |
-| [`.specify/memory/CONSTITUTION.md`](.specify/memory/CONSTITUTION.md) | Reglas no negociables |
-| [`SPEC.md`](specs/001-archifact-skill/SPEC.md) | Qué hace la skill y por qué |
-| [`PLAN.md`](specs/001-archifact-skill/PLAN.md) | Cómo se construye |
-| [`DATA-MODEL.md`](specs/001-archifact-skill/DATA-MODEL.md) | Entidades y reglas de validación |
-| [`contracts/`](specs/001-archifact-skill/contracts/) | Formato exacto de cada tipo de fichero |
-| [`RESEARCH.md`](specs/001-archifact-skill/RESEARCH.md) | Decisiones tomadas y su motivo |
-| [`TASKS.md`](specs/001-archifact-skill/TASKS.md) | Tareas en orden |
-| [`QUICKSTART.md`](specs/001-archifact-skill/QUICKSTART.md) | Cómo probarla |
-| [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | Definiciones de términos |
+| [`AGENTS.md`](AGENTS.md) | Instructions for AI agents: reading order and protocol |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Branch workflow, pull requests and maintenance recipes |
+| [`.specify/memory/CONSTITUTION.md`](.specify/memory/CONSTITUTION.md) | Non-negotiable rules |
+| [`SPEC.md`](specs/001-archifact-skill/SPEC.md) | What the skill does and why |
+| [`PLAN.md`](specs/001-archifact-skill/PLAN.md) | How it is built |
+| [`DATA-MODEL.md`](specs/001-archifact-skill/DATA-MODEL.md) | Entities and validation rules |
+| [`contracts/`](specs/001-archifact-skill/contracts/) | Exact format of each file type |
+| [`RESEARCH.md`](specs/001-archifact-skill/RESEARCH.md) | Decisions taken and their reasons |
+| [`TASKS.md`](specs/001-archifact-skill/TASKS.md) | Tasks in order |
+| [`QUICKSTART.md`](specs/001-archifact-skill/QUICKSTART.md) | How to test it |
+| [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | Definitions of terms |
 
-## Flujo de trabajo
+## Workflow
 
-Todo cambio va en **una rama nueva**, entra en `main` mediante una **pull request** y la mergea **una persona** tras comprobarla.
-El procedimiento completo está en [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Every change goes in **a new branch**, enters `main` through a **pull request** and is merged by **a person** after checking it.
+The full procedure is in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-## Contribuir
+## Contributing
 
-| Si eres… | Empieza por |
+| If you are… | Start with |
 |---|---|
-| Un agente de IA | [`AGENTS.md`](AGENTS.md) §1: orden de lectura obligatorio |
-| Una persona | Este README → [constitución](.specify/memory/CONSTITUTION.md) → [`SPEC.md`](specs/001-archifact-skill/SPEC.md) → [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| An AI agent | [`AGENTS.md`](AGENTS.md) §1: mandatory reading order |
+| A person | This README → [constitution](.specify/memory/CONSTITUTION.md) → [`SPEC.md`](specs/001-archifact-skill/SPEC.md) → [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
-## Licencia
+## License
 
-MIT (el fichero `LICENSE` se crea en la tarea T002).
+MIT. See [`LICENSE`](LICENSE).
