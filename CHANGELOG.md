@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SECURITY.md` with GitHub private vulnerability reporting and a first answer within 7 days (T006).
 - `pyproject.toml` with the `ruff` and `pytest` configuration (T007).
 - `tools/requirements.txt` with `PyYAML` 6.0.4, `pytest` 9.2.0 and `ruff` 0.17.6 (T008).
+- Template for architecture cards, `references/architectures/_TEMPLATE.md` (T009).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
