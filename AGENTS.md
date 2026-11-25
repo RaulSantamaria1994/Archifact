@@ -77,6 +77,7 @@ Ejecuta solo los que ya existan.
 - Hacer merge o aprobar una pull request.
 - Trabajar en más de una tarea a la vez.
 - Modificar ficheros que la tarea no nombra.
+- Usar `git add .` o `git add -A`, o añadir un `.gitignore`. Haz `git add` solo de los ficheros de la tarea.
 - Escribir versiones o librerías de memoria: consulta la documentación oficial.
 - Saltarte un checkpoint 🛑.
 - Crear un fichero `.md` con el nombre en minúsculas, salvo las excepciones de la constitución §5.1.

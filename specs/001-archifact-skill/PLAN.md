@@ -149,7 +149,6 @@ Archifact/
 ├── CODE_OF_CONDUCT.md           Contributor Covenant
 ├── SECURITY.md                  Cómo reportar problemas
 ├── LICENSE                      MIT
-├── .gitignore
 ├── pyproject.toml               Configuración de ruff y pytest
 ├── docs/GLOSSARY.md
 ├── skills/
@@ -176,7 +175,7 @@ Archifact/
 └── .claude-plugin/              plugin.json, marketplace.json
 ```
 
-**Contenido de `.gitignore`:** `skills/archifact-workspace/`, `__pycache__/`, `.venv/`, `*.skill`, `.ruff_cache/`, `.pytest_cache/`.
+**Sin `.gitignore`:** el repositorio no incluye `.gitignore` ([`RESEARCH.md` R-13](RESEARCH.md#r-13--sin-gitignore-en-el-repositorio)). Cada copia local excluye los ficheros generados en `.git/info/exclude` ([`QUICKSTART.md` §2](QUICKSTART.md#2-preparar-el-entorno-tras-t008)).
 
 **Configuración de `pyproject.toml`:** `requires-python = ">=3.12"`; ruff con longitud de línea 100, reglas `E`, `F`, `I`, `B`, `UP` y `C90`, y complejidad máxima 8; pytest con `testpaths = ["tools/tests"]`.
 
