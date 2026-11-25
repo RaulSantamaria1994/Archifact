@@ -68,7 +68,7 @@
 **Skill**
 - [ ] T017 Create `skills/archifact/SKILL.md` following [`contracts/SKILL-MD.md`](contracts/SKILL-MD.md)
 - [ ] T018 Create `references/workflow/1-INTERVIEW.md` with the driver table ([`DATA-MODEL.md` §1](DATA-MODEL.md#1-driver)), the constraints (§2), the profile template (§3) and 1 example of a description with the resulting profile. No question rules (they arrive in T040).
-- [ ] T019 Create `references/workflow/2-DECISION.md` with steps 1 to 5 of [`PLAN.md` §4.2](PLAN.md#42-decision-algorithm) and the empty matrix (cells with `?`) following [`DATA-MODEL.md` §5](DATA-MODEL.md#5-decision-matrix)
+- [ ] T019 Create `references/workflow/2-DECISION.md` with steps 1 to 5 of [`PLAN.md` §4.2](PLAN.md#42-decision-algorithm), a `## Stack choice` section with rules 1, 2 and 4 of [`PLAN.md` §4.3](PLAN.md#43-stack-choice) and the empty matrix (cells with `?`) following [`DATA-MODEL.md` §5](DATA-MODEL.md#5-decision-matrix)
 - [ ] T020 Create `references/workflow/3-REPORT.md` following [`contracts/REPORT.md`](contracts/REPORT.md), with a short example report
 - [ ] T021 [P] Create `skills/archifact/assets/ADR-TEMPLATE.md` with the MADR sections: Context, Decision, Alternatives and Consequences
 - [ ] T022 [P] Create `skills/archifact/assets/C4-MERMAID-TEMPLATE.md` with a context diagram and a container diagram, with `<...>` placeholders
@@ -138,7 +138,7 @@
 - [ ] T042 [US4] 🛑 Create the `no-stack-suggests-stack` case
 - [ ] T043 [P] [US4] Create the other 6 cards of `references/technologies/` with the same format as `DATABASES.md`
 - [ ] T044 [US4] Add the 7 cards to `references/technologies/_INDEX.md`
-- [ ] T045 [US4] Add to `SKILL.md` the rule to propose a stack when there is none (FR-012)
+- [ ] T045 [US4] Add rule 3 of [`PLAN.md` §4.3](PLAN.md#43-stack-choice) (propose a stack when there is none, FR-012) to the `## Stack choice` section of `references/workflow/2-DECISION.md`
 - [ ] T046 [US4] Run all the cases. Iterate until the new case passes without regressions.
 
 **Checkpoint:** stories 1 to 4 work. CHANGELOG → `[0.2.0]`.

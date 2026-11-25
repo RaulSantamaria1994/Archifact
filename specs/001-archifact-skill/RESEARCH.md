@@ -85,6 +85,11 @@ Each decision follows the format: **Decision**, **Reason** and **Discarded alter
   - If someone uploads a generated file (`skills/archifact-workspace/`, `__pycache__/`), the PR review detects it and it is removed in the same branch.
 - **Discarded alternatives:** a versioned `.gitignore`, which is the common practice.
 
+### R-14 · D04 is a stack preference, not a score
+- **Decision:** D04 ("Known stack") is not scored. The matrix and the score use the other 13 drivers. D04 only decides the stack, with the rules of [`PLAN.md` §4.3](PLAN.md#43-stack-choice).
+- **Reason:** decision of the project owner, chosen for human control. The stack that the team knows stays visible and is never traded off against other drivers inside a sum. A conflict with the requirements is reported, and the person decides.
+- **Discarded alternatives:** giving D04 fixed values (for example "knows the suggested stack: yes / no") and scoring it, which hides the decision inside the numbers and reduces the team's knowledge to 2 values.
+
 ---
 
 ## 2. Architecture catalog

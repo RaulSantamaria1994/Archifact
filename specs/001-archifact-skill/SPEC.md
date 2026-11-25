@@ -131,6 +131,7 @@ The person who maintains the repository adds and updates cards following a fixed
 - **FR-011:** If the stack has no card, the skill MUST say so and apply the general principles.
 - **FR-012:** If the user has no stack, the skill MUST propose one and justify it.
 - **FR-013:** The skill MUST label each technology as `[IMPOSED]` or `[SUGGESTED]` and give an alternative for each one.
+- **FR-024:** If the team knows a stack (D04) and no stack is imposed, the skill MUST use the known stack and state in "Recommendation" that it was chosen because the team knows it. D04 MUST NOT change the architecture scores.
 
 **Report**
 - **FR-014:** The skill MUST deliver the report in the format of [`contracts/REPORT.md`](contracts/REPORT.md).
