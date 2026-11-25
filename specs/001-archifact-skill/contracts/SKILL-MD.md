@@ -1,6 +1,6 @@
-# Contrato: `SKILL.md`
+# Contract: `SKILL.md`
 
-**Ruta:** `skills/archifact/SKILL.md` · **Máximo:** 250 líneas · **Estándar:** [Agent Skills](https://agentskills.io)
+**Path:** `skills/archifact/SKILL.md` · **Maximum:** 250 lines · **Standard:** [Agent Skills](https://agentskills.io)
 
 ## Frontmatter
 
@@ -8,35 +8,36 @@
 ---
 name: archifact
 description: >
-  Recomienda la arquitectura de software adecuada para un proyecto y la adapta al
-  framework o lenguaje elegido (React, Next.js, Angular, Vue, Django, FastAPI,
-  Spring Boot, NestJS). Devuelve la estructura de carpetas, las tecnologías
-  sugeridas, los trade-offs y cuándo evolucionar, respetando las tecnologías que
-  imponga el usuario. Úsala siempre que alguien describa un proyecto o app que va a
-  construir y pregunte cómo estructurarlo, qué arquitectura o patrón usar
-  (monolito, microservicios, hexagonal, clean, DDD, CQRS, MVVM, feature-sliced),
-  qué stack elegir o cómo organizar las carpetas, aunque no diga "arquitectura".
+  Recommends the right software architecture for a project and adapts it to the
+  chosen framework or language (React, Next.js, Angular, Vue, Django, FastAPI,
+  Spring Boot, NestJS). Returns the folder structure, the suggested technologies,
+  the trade-offs and when to evolve, respecting the technologies that the user
+  imposes. Use it whenever someone describes a project or app they are going to
+  build and asks how to structure it, which architecture or pattern to use
+  (monolith, microservices, hexagonal, clean, DDD, CQRS, MVVM, feature-sliced),
+  which stack to choose or how to organize the folders, even if they do not say
+  "architecture".
 ---
 ```
 
-| Campo | Obligatorio | Regla |
+| Field | Mandatory | Rule |
 |---|---|---|
-| `name` | Sí | Exactamente `archifact` |
-| `description` | Sí | Dice qué hace y cuándo usarla. Se optimiza en la tarea T055. |
+| `name` | Yes | Exactly `archifact` |
+| `description` | Yes | States what it does and when to use it. It is optimized in task T055. |
 
-## Cuerpo
+## Body
 
-Las secciones van en este orden y con estos títulos exactos:
+The sections go in this order and with these exact titles:
 
-| # | Título | Contenido |
+| # | Title | Contents |
 |---|---|---|
-| 1 | `## Propósito` | 3 frases como máximo |
-| 2 | `## Principios` | Los principios I–VII de la constitución, con una frase de motivo cada uno |
-| 3 | `## Flujo` | Los 6 pasos de [`PLAN.md` §4.1](../PLAN.md#41-flujo), cada uno con la ruta exacta del fichero que hay que leer |
-| 4 | `## Casos especiales` | Stack sin ficha, fuera de alcance, restricciones incompatibles y fichas caducadas |
-| 5 | `## Mapa de referencias` | Tabla: carpeta de `references/` y cuándo se lee |
+| 1 | `## Purpose` | 3 sentences at most |
+| 2 | `## Principles` | Principles I–VII of the constitution, each with a one-sentence reason |
+| 3 | `## Workflow` | The 6 steps of [`PLAN.md` §4.1](../PLAN.md#41-workflow), each with the exact path of the file to read |
+| 4 | `## Special cases` | Stack without a card, out of scope, incompatible constraints and outdated cards |
+| 5 | `## Reference map` | Table: `references/` folder and when it is read |
 
-## Reglas
-1. `SKILL.md` no contiene conocimiento de arquitecturas ni de stacks; solo enruta.
-2. Cada ruta que menciona existe en el repositorio.
-3. La skill nunca lee más de 10 ficheros de `references/` en una ejecución.
+## Rules
+1. `SKILL.md` contains no knowledge about architectures or stacks; it only routes.
+2. Every path it mentions exists in the repository.
+3. The skill never reads more than 10 files from `references/` in one run.

@@ -1,20 +1,20 @@
-## Qué cambia
-<!-- 1–3 frases. -->
+## What changes
+<!-- 1–3 sentences. -->
 
-## Tarea o issue
-<!-- Ejemplo: T023, o Closes #12 -->
+## Task or issue
+<!-- Example: T023, or Closes #12 -->
 
-## Tipo
+## Type
 <!-- feat | fix | docs | test | ci | chore -->
 
-## Definición de hecho
-- [ ] La rama sale de `main` actualizado y tiene el formato `<tipo>/<id>-<descripcion>`.
-- [ ] Solo se modifican los ficheros que pide la tarea.
-- [ ] Se cumple el contrato citado en la tarea (`specs/.../contracts/`).
-- [ ] El validador, `ruff` y `pytest` terminan sin errores (si ya existen).
-- [ ] La tarea está marcada `[X]` en `TASKS.md`.
-- [ ] Hay una línea nueva en `CHANGELOG.md`, sección `[Unreleased]` (si ya existe).
-- [ ] El título de la PR sigue `<tipo>(<id>): <descripción>`.
+## Definition of done
+- [ ] The branch starts from an updated `main` and has the format `<type>/<id>-<description>`.
+- [ ] Only the files that the task asks for are changed.
+- [ ] The contract cited by the task is met (`specs/.../contracts/`).
+- [ ] The validator, `ruff` and `pytest` finish without errors (if they already exist).
+- [ ] The task is marked `[X]` in `TASKS.md`.
+- [ ] There is a new line in `CHANGELOG.md`, section `[Unreleased]`.
+- [ ] The PR title follows `<type>(<id>): <description>`.
 
-## Notas para la revisión
-<!-- Dudas, decisiones tomadas o puntos que mirar con atención. En tareas 🛑, qué debe aprobar la persona. -->
+## Notes for the review
+<!-- Doubts, decisions taken or points to look at carefully. In 🛑 tasks, what the person must approve. -->

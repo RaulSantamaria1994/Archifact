@@ -1,31 +1,31 @@
-# Contrato: informe de salida
+# Contract: output report
 
-Respuesta final de la skill. La plantilla vive en `skills/archifact/references/workflow/3-REPORT.md`.
-**Máximo:** 300 líneas.
+Final answer of the skill. The template lives in `skills/archifact/references/workflow/3-REPORT.md`.
+**Maximum:** 300 lines.
 
-## Secciones
+## Sections
 
-Van siempre en este orden y con estos títulos.
+They always go in this order and with these titles.
 
-| # | Título | Contenido | Requisito |
+| # | Title | Contents | Requirement |
 |---|---|---|---|
-| 1 | `## Recomendación` | 3 líneas: la arquitectura de cada capa y el stack | FR-014 |
-| 2 | `## Perfil del proyecto` | Tabla D01–D14: driver, valor y origen (`usuario` o `supuesto`) | FR-002 |
-| 3 | `## Supuestos` | Lista de los valores supuestos, o "Ninguno" | FR-004 |
-| 4 | `## Arquitectura por capa` | Para cada capa: la arquitectura elegida, los 3 drivers que más pesaron y su complejidad (1–5) | FR-008 |
-| 5 | `## Puntuaciones` | Tabla con las 3 primeras de cada capa y su puntuación | FR-008 |
-| 6 | `## Alternativas descartadas` | Cada una con el motivo en una frase | FR-009 |
-| 7 | `## Estructura de carpetas` | Árbol con un comentario de una línea por carpeta | FR-010 |
-| 8 | `## Tecnologías` | Tabla: necesidad, tecnología, etiqueta (`[IMPUESTA]` o `[SUGERIDA]`) y alternativa | FR-013 |
-| 9 | `## Hacer cumplir la arquitectura` | La herramienta y 1 regla de ejemplo | FR-010 |
-| 10 | `## Rendimiento` | 3 a 5 pautas tomadas de la ficha del stack | FR-010 |
-| 11 | `## Evolución` | Tabla: señal medible y arquitectura siguiente | FR-016 |
-| 12 | `## Riesgos y avisos` | Conflictos con restricciones, fichas caducadas y temas fuera de alcance, o "Ninguno" | FR-006, FR-017 |
-| 13 | `## Diagrama` | Mermaid: C4 de contexto y de contenedores | — |
-| 14 | `## Términos usados` | Cada término técnico del informe, con una línea de definición | FR-015 |
-| 15 | `## ADR` | Solo si el usuario lo pide, rellenado desde `assets/ADR-TEMPLATE.md` | FR-018 |
+| 1 | `## Recommendation` | 3 lines: the architecture of each layer and the stack | FR-014 |
+| 2 | `## Project profile` | Table D01–D14: driver, value and origin (`user` or `assumed`) | FR-002 |
+| 3 | `## Assumptions` | List of the assumed values, or "None" | FR-004 |
+| 4 | `## Architecture per layer` | For each layer: the chosen architecture, the 3 drivers that weighed the most and its complexity (1–5) | FR-008 |
+| 5 | `## Scores` | Table with the top 3 of each layer and their score | FR-008 |
+| 6 | `## Discarded alternatives` | Each one with its reason in one sentence | FR-009 |
+| 7 | `## Folder structure` | Tree with a one-line comment per folder | FR-010 |
+| 8 | `## Technologies` | Table: need, technology, label (`[IMPOSED]` or `[SUGGESTED]`) and alternative | FR-013 |
+| 9 | `## Enforcing the architecture` | The tool and 1 example rule | FR-010 |
+| 10 | `## Performance` | 3 to 5 guidelines taken from the stack card | FR-010 |
+| 11 | `## Evolution` | Table: measurable signal and next architecture | FR-016 |
+| 12 | `## Risks and warnings` | Conflicts with constraints, outdated cards and out-of-scope topics, or "None" | FR-006, FR-017 |
+| 13 | `## Diagram` | Mermaid: C4 context and containers | — |
+| 14 | `## Terms used` | Each technical term of the report, with a one-line definition | FR-015 |
+| 15 | `## ADR` | Only if the user asks for it, filled in from `assets/ADR-TEMPLATE.md` | FR-018 |
 
-## Reglas
-1. El informe sigue las reglas de redacción de la [constitución §4](../../../.specify/memory/CONSTITUTION.md#4-reglas-de-redacción).
-2. Si el usuario no tiene web (D01 = API), la capa frontend aparece como "No aplica".
-3. El informe completo se escribe en el idioma del usuario.
+## Rules
+1. The report follows the writing rules of [constitution §4](../../../.specify/memory/CONSTITUTION.md#4-writing-rules).
+2. If the product has no web interface (D01 = API), the frontend layer appears as "Not applicable".
+3. The whole report is written in the user's language, including the section titles, which are translated from this table.

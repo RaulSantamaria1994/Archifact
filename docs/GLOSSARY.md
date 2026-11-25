@@ -1,64 +1,64 @@
-# Glosario
+# Glossary
 
-Definiciones de los términos del proyecto, en orden alfabético. Cada definición tiene una o dos frases.
-Si necesitas un término que no está, añádelo en su posición.
+Definitions of the project terms, in alphabetical order. Each definition has one or two sentences.
+If you need a term that is missing, add it in its position.
 
-| Término | Definición |
+| Term | Definition |
 |---|---|
-| **Activación (trigger)** | Cuando Claude decide usar la skill a partir de lo que escribe el usuario. Depende del campo `description` de `SKILL.md`. |
-| **ADR** (Architecture Decision Record) | Documento corto que registra una decisión: el contexto, la decisión, las alternativas y las consecuencias. La skill genera uno para el usuario si se lo pide. |
-| **Agent Skills** | Estándar abierto que define cómo se estructura una skill: `SKILL.md` más las carpetas `references/`, `assets/` y `scripts/`. |
-| **AGENTS.md** | Fichero estándar en la raíz del repositorio con las instrucciones para cualquier agente de IA. |
-| **Arquitectura de software** | La forma de organizar un sistema: en qué partes se divide, qué hace cada una y cómo se comunican. |
-| **Baseline** | Ejecución de un caso de prueba **sin** la skill. Sirve para medir si la skill mejora el resultado. |
-| **C4** | Forma estándar de dibujar arquitecturas por niveles. Usamos dos: contexto (el sistema y quién lo usa) y contenedores (las piezas que se despliegan). |
-| **Capa** | Cada decisión de arquitectura que toma la skill: despliegue, organización del código y frontend. |
-| **Caso de prueba (eval)** | Carpeta con un prompt de ejemplo y la descripción del resultado correcto. Mide si la skill responde bien. |
-| **CHANGELOG** | Fichero `CHANGELOG.md` con la lista de cambios de cada versión. |
-| **Checkpoint 🛑** | Punto de `TASKS.md` en el que la IA para hasta que una persona escribe "aprobado". |
-| **CI** (integración continua) | Comprobaciones automáticas que GitHub ejecuta en cada pull request. |
-| **Commit** | Conjunto de cambios guardado en git, con un mensaje que lo describe. |
-| **Complejidad (1–5)** | Dificultad de una arquitectura: 1 = muy baja, 2 = baja, 3 = media, 4 = alta, 5 = muy alta. |
-| **Constitución** | Fichero `.specify/memory/CONSTITUTION.md` con las reglas no negociables del proyecto. |
-| **Contexto (ventana de contexto)** | Texto que el modelo de IA tiene cargado mientras trabaja. Cuanto menos ocupe, más rápido y barato es. |
-| **Contrato** | Fichero de `contracts/` que define el formato exacto de un tipo de fichero. |
-| **Conventional Commits** | Estándar para escribir mensajes de commit: `<tipo>(<id>): <descripción>`. Ejemplo: `docs(T002): crear LICENSE`. |
-| **Criterio de éxito (SC)** | Resultado medible que indica si el producto cumple su objetivo. Ejemplo: SC-001. |
-| **Driver** | Característica del proyecto que influye en la decisión. Hay 14, de D01 a D14. Ejemplo: tamaño del equipo. |
-| **Encaje (0–3)** | Lo bien que encaja una arquitectura con el valor de un driver: 0 = no encaja, 1 = con esfuerzo, 2 = encaja, 3 = ideal. |
-| **Escenario de aceptación** | Ejemplo concreto de comportamiento con el formato Dado / Cuando / Entonces. |
-| **Ficha** | Fichero Markdown con el conocimiento sobre una arquitectura, un stack o un área de tecnología. Sigue su contrato. |
-| **Filtro duro** | Regla que descarta una arquitectura antes de puntuarla porque incumple una restricción. |
-| **Frontmatter** | Bloque de datos YAML al principio de un fichero Markdown, entre dos líneas `---`. |
-| **Grader** | Fichero con una afirmación comprobable sobre el resultado de un caso de prueba. Pasa o falla. |
-| **Historia de usuario (US)** | Funcionalidad descrita desde el punto de vista de quien la usa, con su prioridad (P1, P2, P3). |
-| **Idiomático** | La forma natural y recomendada de hacer algo en un framework concreto. |
-| **Informe** | Respuesta final de la skill. Su formato está en `contracts/REPORT.md`. |
-| **Linter** | Programa que revisa el código y avisa de errores de estilo o de calidad. Usamos `ruff`. |
-| **Markdown** | Formato de texto con marcas sencillas (`#` para títulos, `-` para listas). |
-| **MCP** (Model Context Protocol) | Protocolo para que un asistente de IA use herramientas externas. Llegará en la especificación 002. |
-| **Merge** | Integrar los cambios de una rama en otra. Aquí siempre se hace con "Squash and merge" hacia `main`. |
-| **Mermaid** | Lenguaje de texto que se convierte en diagramas. |
-| **Microservicios** | Arquitectura en la que el sistema se divide en servicios pequeños que se despliegan por separado. |
-| **Monolito** | Arquitectura en la que todo el sistema se despliega como una sola aplicación. |
-| **MVP** (producto mínimo viable) | La versión más pequeña que ya aporta valor. Aquí es la historia 1. |
-| **Plugin** | Paquete que instala una o varias skills en Claude Code. |
-| **Prompt** | Texto que se envía al modelo de IA. |
-| **Pull request (PR)** | Propuesta de cambios en GitHub para revisarlos antes de unirlos a la rama principal. |
-| **pytest** | Herramienta de Python para ejecutar tests. |
-| **Rama (branch)** | Copia paralela del código en git donde se hace un cambio sin tocar `main`. |
-| **Referencia** | Fichero de `skills/archifact/references/`. La skill solo lo lee cuando lo necesita. |
-| **Requisito funcional (FR)** | Algo que el sistema DEBE hacer. Ejemplo: FR-001. |
-| **Restricción** | Algo que el usuario impone y la skill siempre respeta. Ejemplo: "usa Angular". |
-| **Ruleset** | Conjunto de reglas de GitHub que protege una rama. Ejemplo: impedir hacer push directo a `main`. |
-| **SDD** (Spec-Driven Development) | Forma de trabajar en la que se escribe primero la especificación, después el plan, después las tareas y por último el código. |
-| **SemVer** | Formato de versión `MAYOR.MENOR.PARCHE`, por ejemplo `1.2.0`. |
-| **Skill** | Carpeta con instrucciones (`SKILL.md`) y ficheros de apoyo que Claude carga cuando la tarea lo requiere. |
-| **Sobreingeniería** | Recomendar una solución más compleja de lo que el proyecto necesita. |
-| **Spec Kit** | Herramienta y estructura de GitHub para Spec-Driven Development: `CONSTITUTION.md`, `SPEC.md`, `PLAN.md`, `TASKS.md`. |
-| **Squash and merge** | Forma de merge que junta todos los commits de una PR en uno solo dentro de `main`. |
-| **Stack** | Lenguaje y framework con los que se construye el proyecto. Ejemplo: Python + Django. |
-| **Tarea `[P]`** | Tarea que se puede hacer en paralelo con otras `[P]` de la misma fase. |
-| **Token** | Unidad de texto que procesa el modelo (unos 3/4 de una palabra). Mide el coste de cada ejecución. |
-| **Trade-off** | Lo que se gana y lo que se pierde al elegir una opción. |
-| **YAML** | Formato de texto para datos estructurados (`clave: valor`). |
+| **Acceptance scenario** | A concrete example of behavior in the Given / When / Then format. |
+| **ADR** (Architecture Decision Record) | A short document that records a decision: the context, the decision, the alternatives and the consequences. The skill generates one for the user on request. |
+| **Agent Skills** | Open standard that defines the structure of a skill: `SKILL.md` plus the `references/`, `assets/` and `scripts/` folders. |
+| **AGENTS.md** | Standard file at the root of the repository with the instructions for any AI agent. |
+| **Baseline** | A run of a test case **without** the skill. It measures whether the skill improves the result. |
+| **Branch** | A parallel copy of the code in git, where a change is made without touching `main`. |
+| **C4** | A standard way of drawing architectures by levels. Two are used: context (the system and who uses it) and containers (the parts that are deployed). |
+| **Card** | A Markdown file with the knowledge about an architecture, a stack or a technology area. It follows its contract. |
+| **CHANGELOG** | The `CHANGELOG.md` file with the list of changes in each version. |
+| **Checkpoint 🛑** | A point in `TASKS.md` where the AI stops until a person writes "approved". |
+| **CI** (continuous integration) | Automatic checks that GitHub runs on each pull request. |
+| **Commit** | A set of changes saved in git, with a message that describes it. |
+| **Complexity (1–5)** | Difficulty of an architecture: 1 = very low, 2 = low, 3 = medium, 4 = high, 5 = very high. |
+| **Constitution** | The `.specify/memory/CONSTITUTION.md` file with the non-negotiable rules of the project. |
+| **Constraint** | Something the user imposes and the skill always respects. Example: "use Angular". |
+| **Context (context window)** | The text that the AI model has loaded while it works. The less it takes up, the faster and cheaper the run. |
+| **Contract** | A file in `contracts/` that defines the exact format of a file type. |
+| **Conventional Commits** | Standard for writing commit messages: `<type>(<id>): <description>`. Example: `docs(T002): create LICENSE`. |
+| **Driver** | A project characteristic that influences the decision. There are 14, from D01 to D14. Example: team size. |
+| **Eval (test case)** | A folder with an example prompt and the description of the correct result. It measures whether the skill answers well. |
+| **Fit (0–3)** | How well an architecture fits the value of a driver: 0 = does not fit, 1 = fits with effort, 2 = fits, 3 = ideal fit. |
+| **Frontmatter** | A block of YAML data at the start of a Markdown file, between two `---` lines. |
+| **Functional requirement (FR)** | Something the system MUST do. Example: FR-001. |
+| **Grader** | A file with a checkable statement about the result of a test case. It passes or fails. |
+| **Hard filter** | A rule that discards an architecture before scoring it, because it breaks a constraint. |
+| **Idiomatic** | The natural and recommended way of doing something in a specific framework. |
+| **Layer** | Each architecture decision that the skill takes: deployment, code organization and frontend. |
+| **Linter** | A program that reviews the code and warns about style or quality errors. The project uses `ruff`. |
+| **Markdown** | A text format with simple marks (`#` for titles, `-` for lists). |
+| **MCP** (Model Context Protocol) | A protocol that lets an AI assistant use external tools. It arrives in specification 002. |
+| **Merge** | Integrating the changes of one branch into another. Here it is always done with "Squash and merge" into `main`. |
+| **Mermaid** | A text language that turns into diagrams. |
+| **Microservices** | An architecture in which the system is split into small services that are deployed separately. |
+| **Monolith** | An architecture in which the whole system is deployed as a single application. |
+| **MVP** (minimum viable product) | The smallest version that already delivers value. Here it is user story 1. |
+| **Overengineering** | Recommending a solution that is more complex than the project needs. |
+| **Plugin** | A package that installs one or more skills in Claude Code. |
+| **Prompt** | The text that is sent to the AI model. |
+| **Pull request (PR)** | A proposal of changes on GitHub, to review them before joining them to the main branch. |
+| **pytest** | A Python tool to run tests. |
+| **Reference** | A file in `skills/archifact/references/`. The skill reads it only when it needs it. |
+| **Report** | The final answer of the skill. Its format is in `contracts/REPORT.md`. |
+| **Ruleset** | A set of GitHub rules that protects a branch. Example: blocking direct pushes to `main`. |
+| **SDD** (Spec-Driven Development) | A way of working in which the specification is written first, then the plan, then the tasks and finally the code. |
+| **SemVer** | Version format `MAJOR.MINOR.PATCH`, for example `1.2.0`. |
+| **Skill** | A folder with instructions (`SKILL.md`) and support files that Claude loads when the task needs it. |
+| **Software architecture** | The way a system is organized: which parts it is split into, what each part does and how they communicate. |
+| **Spec Kit** | GitHub tool and structure for Spec-Driven Development: `constitution`, `spec`, `plan`, `tasks`. |
+| **Squash and merge** | A type of merge that joins all the commits of a PR into a single commit in `main`. |
+| **Stack** | The language and framework used to build the project. Example: Python + Django. |
+| **Success criterion (SC)** | A measurable result that shows whether the product meets its goal. Example: SC-001. |
+| **Task `[P]`** | A task that can be done in parallel with other `[P]` tasks of the same phase. |
+| **Token** | The unit of text that the model processes (about 3/4 of a word). It measures the cost of each run. |
+| **Trade-off** | What is gained and what is lost when choosing an option. |
+| **Trigger** | When Claude decides to use the skill based on what the user writes. It depends on the `description` field of `SKILL.md`. |
+| **User story (US)** | A feature described from the point of view of the person who uses it, with its priority (P1, P2, P3). |
+| **YAML** | A text format for structured data (`key: value`). |

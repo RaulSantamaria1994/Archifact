@@ -1,9 +1,9 @@
 # CLAUDE.md
 
-Las instrucciones del proyecto están en `AGENTS.md`. Léelo primero.
+The project instructions are in `AGENTS.md`. Read it first.
 
 @AGENTS.md
 
-## Específico de Claude Code
-- Para crear y ejecutar los evals, usa la skill `skill-creator` (tareas T033, T034 y siguientes de `TASKS.md`).
-- Para entregar el visor de resultados, usa `generate_review.py` de `skill-creator`. No escribas HTML propio.
+## Claude Code specific
+- To create and run the evals, use the `skill-creator` skill (tasks T033, T034 and later in `TASKS.md`).
+- To deliver the results viewer, use `generate_review.py` from `skill-creator`. Do not write your own HTML.

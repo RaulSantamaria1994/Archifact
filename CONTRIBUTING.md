@@ -1,89 +1,89 @@
-# Cómo contribuir
+# Contributing
 
-Este fichero explica **cómo se hace cualquier cambio** en el repositorio. Aplica igual a personas y a agentes de IA.
-Las reglas no negociables están en la [constitución](.specify/memory/CONSTITUTION.md); aquí está el procedimiento paso a paso.
+This file explains **how any change is made** in the repository. It applies equally to people and to AI agents.
+The non-negotiable rules are in the [constitution](.specify/memory/CONSTITUTION.md); this file has the step-by-step procedure.
 
-## Índice
-1. [Antes de empezar](#1-antes-de-empezar)
-2. [Configuración inicial de GitHub (una sola vez)](#2-configuración-inicial-de-github-una-sola-vez)
-3. [Tipos de cambio](#3-tipos-de-cambio)
-4. [Flujo de trabajo por ramas](#4-flujo-de-trabajo-por-ramas)
-5. [Nombres de ramas, commits y pull requests](#5-nombres-de-ramas-commits-y-pull-requests)
-6. [Revisión y merge](#6-revisión-y-merge)
-7. [Cambios que no están en `TASKS.md`](#7-cambios-que-no-están-en-tasksmd)
-8. [Versionado y CHANGELOG](#8-versionado-y-changelog)
-9. [Recetas de mantenimiento](#9-recetas-de-mantenimiento)
+## Contents
+1. [Before you start](#1-before-you-start)
+2. [Initial GitHub setup (once)](#2-initial-github-setup-once)
+3. [Change types](#3-change-types)
+4. [Branch workflow](#4-branch-workflow)
+5. [Names of branches, commits and pull requests](#5-names-of-branches-commits-and-pull-requests)
+6. [Review and merge](#6-review-and-merge)
+7. [Changes that are not in `TASKS.md`](#7-changes-that-are-not-in-tasksmd)
+8. [Versioning and CHANGELOG](#8-versioning-and-changelog)
+9. [Maintenance recipes](#9-maintenance-recipes)
 
 ---
 
-## 1. Antes de empezar
+## 1. Before you start
 
-| Si eres… | Lee primero |
+| If you are… | Read first |
 |---|---|
-| Un agente de IA | [`AGENTS.md`](AGENTS.md). Define el orden de lectura obligatorio. |
-| Una persona | [`README.md`](README.md) → [constitución](.specify/memory/CONSTITUTION.md) → [`SPEC.md`](specs/001-archifact-skill/SPEC.md) → este fichero |
+| An AI agent | [`AGENTS.md`](AGENTS.md). It defines the mandatory reading order. |
+| A person | [`README.md`](README.md) → [constitution](.specify/memory/CONSTITUTION.md) → [`SPEC.md`](specs/001-archifact-skill/SPEC.md) → this file |
 
-**Regla de oro:** nadie trabaja directamente en `main`. Todo cambio, por pequeño que sea, va en una rama nueva y entra en `main` mediante una pull request (PR) revisada.
+**Golden rule:** nobody works directly on `main`. Every change, however small, goes in a new branch and enters `main` through a reviewed pull request (PR).
 
 ---
 
-## 2. Configuración inicial de GitHub (una sola vez)
+## 2. Initial GitHub setup (once)
 
-La hace la persona propietaria del repositorio, con permisos de administración. Es la tarea T001 de [`TASKS.md`](specs/001-archifact-skill/TASKS.md).
+The repository owner does it, with admin permissions. It is task T001 of [`TASKS.md`](specs/001-archifact-skill/TASKS.md).
 
-### 2.1 Opciones de merge
-En **Settings → General → Pull Requests**:
-1. Deja marcada solo **Allow squash merging**. Desmarca "Allow merge commits" y "Allow rebase merging".
-2. Marca **Automatically delete head branches**.
+### 2.1 Merge options
+In **Settings → General → Pull Requests**:
+1. Leave only **Allow squash merging** checked. Uncheck "Allow merge commits" and "Allow rebase merging".
+2. Check **Automatically delete head branches**.
 
-### 2.2 Protección de `main`
-En **Settings → Rules → Rulesets → New branch ruleset**:
+### 2.2 Protecting `main`
+In **Settings → Rules → Rulesets → New branch ruleset**:
 1. **Name:** `protect-main`. **Enforcement status:** `Active`.
-2. **Target branches:** añade `Include default branch`.
-3. Activa estas reglas:
+2. **Target branches:** add `Include default branch`.
+3. Turn on these rules:
    - **Restrict deletions**
    - **Block force pushes**
-   - **Require a pull request before merging**, con "Required approvals" a `0` si hay una sola persona en el equipo, o a `1` si hay más.
-   - **Require status checks to pass**, con el check `validate`. Esta regla se activa en la tarea T016, cuando ya existe la integración continua.
-4. Pulsa **Create**.
+   - **Require a pull request before merging**, with "Required approvals" set to `0` if the team has one person, or to `1` if it has more.
+   - **Require status checks to pass**, with the `validate` check. This rule is turned on in task T016, once continuous integration exists.
+4. Click **Create**.
 
-> Con una sola persona, GitHub no permite aprobar tus propias PR. Por eso la revisión consiste en leer los cambios y hacer tú el merge (ver [§6](#6-revisión-y-merge)).
+> With a single person, GitHub does not let you approve your own PRs. That is why the review consists of reading the changes and doing the merge yourself (see [§6](#6-review-and-merge)).
 
 ---
 
-## 3. Tipos de cambio
+## 3. Change types
 
-| Tipo | Cuándo | Ejemplo de rama |
+| Type | When | Branch example |
 |---|---|---|
-| `feat` | Añade comportamiento o contenido a la skill (fichas, flujo) | `feat/T024-deployment-cards` |
-| `fix` | Corrige un error | `fix/issue-12-wrong-django-folders` |
-| `docs` | Solo cambia documentación (`specs/`, `docs/`, ficheros raíz) | `docs/T002-license` |
-| `test` | Añade o cambia casos de prueba o tests | `test/T029-us1-eval-cases` |
-| `ci` | Cambia la integración continua (`.github/workflows/`) | `ci/T015-validate-workflow` |
-| `chore` | Configuración y mantenimiento sin cambio funcional | `chore/T007-pyproject` |
+| `feat` | Adds behavior or content to the skill (cards, workflow) | `feat/T024-deployment-cards` |
+| `fix` | Fixes an error | `fix/issue-12-wrong-django-folders` |
+| `docs` | Changes documentation only (`specs/`, `docs/`, root files) | `docs/T002-license` |
+| `test` | Adds or changes test cases or tests | `test/T029-us1-eval-cases` |
+| `ci` | Changes continuous integration (`.github/workflows/`) | `ci/T015-validate-workflow` |
+| `chore` | Configuration and maintenance with no functional change | `chore/T007-pyproject` |
 
 ---
 
-## 4. Flujo de trabajo por ramas
+## 4. Branch workflow
 
-Una rama por cambio. Una tarea de `TASKS.md` es un cambio.
+One branch per change. One task of `TASKS.md` is one change.
 
 ```mermaid
 gitGraph
-    commit id: "main actualizado"
+    commit id: "updated main"
     branch docs/T002-license
     checkout docs/T002-license
-    commit id: "docs(T002): crear LICENSE"
+    commit id: "docs(T002): create LICENSE"
     checkout main
     merge docs/T002-license id: "squash merge PR #3"
     branch docs/T003-changelog
     checkout docs/T003-changelog
-    commit id: "docs(T003): crear CHANGELOG"
+    commit id: "docs(T003): create CHANGELOG"
     checkout main
     merge docs/T003-changelog id: "squash merge PR #4"
 ```
 
-### Paso 1 · Actualiza `main`
+### Step 1 · Update `main`
 
 ```bash
 git checkout main
@@ -93,155 +93,155 @@ git checkout main
 git pull origin main
 ```
 
-### Paso 2 · Crea la rama
+### Step 2 · Create the branch
 
 ```bash
-git checkout -b <tipo>/<id>-<descripcion>
+git checkout -b <type>/<id>-<description>
 ```
 
-Ejemplo: `git checkout -b docs/T002-license`. El formato está en [§5](#5-nombres-de-ramas-commits-y-pull-requests).
+Example: `git checkout -b docs/T002-license`. The format is in [§5](#5-names-of-branches-commits-and-pull-requests).
 
-### Paso 3 · Haz el cambio
-- Modifica **solo** los ficheros que pide la tarea.
-- Marca la tarea como `[X]` en `TASKS.md`.
-- Añade una línea en `CHANGELOG.md`, sección `[Unreleased]` (desde que existe, tarea T003).
+### Step 3 · Make the change
+- Change **only** the files that the task asks for.
+- Mark the task as `[X]` in `TASKS.md`.
+- Add a line in `CHANGELOG.md`, section `[Unreleased]`.
 
-### Paso 4 · Comprueba en local
-Ejecuta las comprobaciones que ya existan (ver [`QUICKSTART.md` §3](specs/001-archifact-skill/QUICKSTART.md#3-validar-el-repositorio-tras-t014)). Todas deben terminar sin errores.
+### Step 4 · Check locally
+Run the checks that already exist (see [`QUICKSTART.md` §3](specs/001-archifact-skill/QUICKSTART.md#3-validate-the-repository-after-t014)). All of them must finish without errors.
 
-### Paso 5 · Haz el commit y súbelo
+### Step 5 · Commit and push
 
-Añade solo los ficheros de la tarea, uno a uno. **NO DEBES** usar `git add .` ni `git add -A`: el repositorio no tiene `.gitignore` y subirías ficheros generados.
-
-```bash
-git add <ficheros>
-```
+Add only the files of the task, one by one. You **MUST NOT** use `git add .` or `git add -A`: the repository has no `.gitignore` and you would upload generated files.
 
 ```bash
-git commit -m "<tipo>(<id>): <descripción en imperativo>"
+git add <files>
 ```
 
 ```bash
-git push -u origin <tipo>/<id>-<descripcion>
+git commit -m "<type>(<id>): <imperative description>"
 ```
 
-### Paso 6 · Abre la pull request
-1. Base: `main`. Comparar: tu rama.
-2. Título: igual que el mensaje del commit. Ejemplo: `docs(T002): crear LICENSE`.
-3. Descripción: rellena la plantilla [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md).
+```bash
+git push -u origin <type>/<id>-<description>
+```
 
-### Paso 7 · Espera la revisión
-- Si la persona pide cambios, haz commits nuevos **en la misma rama** y súbelos con `git push`.
-- No empieces otra tarea mientras esta PR esté abierta.
+### Step 6 · Open the pull request
+1. Base: `main`. Compare: your branch.
+2. Title: the same as the commit message. Example: `docs(T002): create LICENSE`.
+3. Description: fill in the template [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md).
 
-### Paso 8 · Merge (lo hace una persona)
-La persona pulsa **Squash and merge**. GitHub borra la rama automáticamente.
-Vuelve al paso 1 para el siguiente cambio.
+### Step 7 · Wait for the review
+- If the person asks for changes, make new commits **in the same branch** and push them with `git push`.
+- Do not start another task while this PR is open.
+
+### Step 8 · Merge (a person does it)
+The person clicks **Squash and merge**. GitHub deletes the branch automatically.
+Go back to step 1 for the next change.
 
 ---
 
-## 5. Nombres de ramas, commits y pull requests
+## 5. Names of branches, commits and pull requests
 
-Se usa el estándar [Conventional Commits](https://www.conventionalcommits.org).
+The [Conventional Commits](https://www.conventionalcommits.org) standard is used.
 
-| Elemento | Formato | Ejemplo |
+| Element | Format | Example |
 |---|---|---|
-| Rama | `<tipo>/<id>-<descripcion-en-ingles>` | `feat/T023-pilot-cards` |
-| Commit | `<tipo>(<id>): <descripción en español, en imperativo>` | `feat(T023): crear las fichas piloto` |
-| Título de la PR | Igual que el commit principal | `feat(T023): crear las fichas piloto` |
+| Branch | `<type>/<id>-<description>` | `feat/T023-pilot-cards` |
+| Commit | `<type>(<id>): <imperative description>` | `feat(T023): create the pilot cards` |
+| PR title | The same as the main commit | `feat(T023): create the pilot cards` |
 
-| Campo | Valores |
+| Field | Values |
 |---|---|
-| `<tipo>` | `feat`, `fix`, `docs`, `test`, `ci`, `chore` ([§3](#3-tipos-de-cambio)) |
-| `<id>` | Tarea (`T023`), issue (`issue-12`) o cambio de especificación (`spec`) |
-| `<descripcion-en-ingles>` | Minúsculas y guiones, 5 palabras como máximo |
+| `<type>` | `feat`, `fix`, `docs`, `test`, `ci`, `chore` ([§3](#3-change-types)) |
+| `<id>` | Task (`T023`), issue (`issue-12`) or specification change (`spec`) |
+| `<description>` in the branch | Lowercase with hyphens, 5 words at most |
 
 ---
 
-## 6. Revisión y merge
+## 6. Review and merge
 
-### 6.1 Qué se comprueba en cada PR
+### 6.1 What is checked in each PR
 
-| Comprobación | Quién | Desde |
+| Check | Who | Since |
 |---|---|---|
-| Integración continua (`validate`): validador, `ruff` y `pytest` | GitHub, automático | T015 |
-| La PR solo toca los ficheros de la tarea | Persona | Siempre |
-| Se cumple el contrato citado en la tarea | Persona | Siempre |
-| La definición de hecho está completa (casillas de la plantilla) | Persona | Siempre |
-| En tareas 🛑: el contenido es correcto | Persona | Siempre |
+| Continuous integration (`validate`): validator, `ruff` and `pytest` | GitHub, automatic | T015 |
+| The PR only touches the files of the task | Person | Always |
+| The contract cited by the task is met | Person | Always |
+| The definition of done is complete (template checkboxes) | Person | Always |
+| In 🛑 tasks: the content is correct | Person | Always |
 
-### 6.2 Reglas
-1. **Solo una persona hace el merge.** Un agente de IA **NO DEBE** hacer merge ni aprobar PR.
-2. Una PR con la integración continua en rojo **NO DEBE** mergearse.
-3. El merge siempre es **Squash and merge**: cada PR queda como un solo commit en `main`.
-4. Una tarea está **hecha** cuando su PR está mergeada, no antes.
+### 6.2 Rules
+1. **Only a person merges.** An AI agent **MUST NOT** merge or approve PRs.
+2. A PR with red continuous integration **MUST NOT** be merged.
+3. The merge is always **Squash and merge**: each PR becomes a single commit in `main`.
+4. A task is **done** when its PR is merged, not before.
 
 ---
 
-## 7. Cambios que no están en `TASKS.md`
+## 7. Changes that are not in `TASKS.md`
 
-Siguen el mismo flujo de ramas. Antes, clasifícalos:
+They follow the same branch workflow. Classify them first:
 
-| Situación | Qué hacer primero | Tipo de rama |
+| Situation | What to do first | Branch type |
 |---|---|---|
-| Cambia lo que hace la skill | Actualiza `SPEC.md`, `PLAN.md` y `TASKS.md` en una PR propia (principio VIII) | `docs/spec-<descripcion>` |
-| Corrige un error | Abre un issue y crea un caso de prueba que lo reproduzca ([§9.3](#93-corregir-una-recomendación-errónea)) | `fix/issue-<n>-<descripcion>` |
-| Solo mejora la documentación | Nada | `docs/<descripcion>` |
-| Funcionalidad nueva grande (MCP, móvil…) | Crea `specs/<NNN>-<nombre>/` con su propia especificación | `docs/spec-<NNN>-<nombre>` |
+| Changes what the skill does | Update `SPEC.md`, `PLAN.md` and `TASKS.md` in their own PR (principle VIII) | `docs/spec-<description>` |
+| Fixes an error | Open an issue and create a test case that reproduces it ([§9.3](#93-fix-a-wrong-recommendation)) | `fix/issue-<n>-<description>` |
+| Only improves the documentation | Nothing | `docs/<description>` |
+| Large new feature (MCP, mobile…) | Create `specs/<NNN>-<name>/` with its own specification | `docs/spec-<NNN>-<name>` |
 
 ---
 
-## 8. Versionado y CHANGELOG
+## 8. Versioning and CHANGELOG
 
-- **Formato del CHANGELOG:** [Keep a Changelog](https://keepachangelog.com). Cada PR añade su línea en `[Unreleased]`.
-- **Versiones:** [SemVer](https://semver.org).
+- **CHANGELOG format:** [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each PR adds its line in `[Unreleased]`.
+- **Versions:** [SemVer](https://semver.org).
 
-| Sube | Cuándo | Ejemplo |
+| Bump | When | Example |
 |---|---|---|
-| MAYOR | Cambia el flujo de la skill o el formato del informe | Una sección nueva en el informe |
-| MENOR | Se añade una ficha | Ficha `dotnet` |
-| PARCHE | Se corrige o actualiza una ficha existente | Nueva versión de Django en `DJANGO.md` |
+| MAJOR | The skill workflow or the report format changes | A new section in the report |
+| MINOR | A card is added | `dotnet` card |
+| PATCH | An existing card is fixed or updated | New Django version in `DJANGO.md` |
 
-Para publicar una versión: una PR `chore/release-<versión>` que mueve `[Unreleased]` a `[<versión>]`. Después del merge, la persona crea la etiqueta `v<versión>` y la release en GitHub.
+To publish a version: a `chore/release-<version>` PR that moves `[Unreleased]` to `[<version>]`. After the merge, the person creates the `v<version>` tag and the GitHub release.
 
 ---
 
-## 9. Recetas de mantenimiento
+## 9. Maintenance recipes
 
-Cada receta se hace en su propia rama, siguiendo [§4](#4-flujo-de-trabajo-por-ramas).
-Los límites de antigüedad de cada tipo de ficha están en [`DATA-MODEL.md` §4](specs/001-archifact-skill/DATA-MODEL.md#4-fichas).
+Each recipe is done in its own branch, following [§4](#4-branch-workflow).
+The age limits of each card type are in [`DATA-MODEL.md` §4](specs/001-archifact-skill/DATA-MODEL.md#4-cards).
 
-### 9.1 Añadir un stack
-1. Crea la rama `feat/add-stack-<id>`.
-2. Copia `skills/archifact/references/stacks/_TEMPLATE.md` a `stacks/<ID>.md`.
-3. Rellénalo consultando la documentación oficial y cítala en `sources`.
-4. Añade su línea en `stacks/_INDEX.md`.
-5. Crea 1 caso de prueba que lo use (formato en [`contracts/EVAL-CASE.md`](specs/001-archifact-skill/contracts/EVAL-CASE.md)).
-6. Ejecuta los evals y comprueba que el acierto no baja.
-7. Añade la línea al CHANGELOG y abre la PR.
+### 9.1 Add a stack
+1. Create the branch `feat/add-stack-<id>`.
+2. Copy `skills/archifact/references/stacks/_TEMPLATE.md` to `stacks/<ID>.md`.
+3. Fill it in using the official documentation and cite it in `sources`.
+4. Add its line in `stacks/_INDEX.md`.
+5. Create 1 test case that uses it (format in [`contracts/EVAL-CASE.md`](specs/001-archifact-skill/contracts/EVAL-CASE.md)).
+6. Run the evals and check that the pass rate does not drop.
+7. Add the line to the CHANGELOG and open the PR.
 
-### 9.2 Añadir una arquitectura
-1. Crea la rama `feat/add-architecture-<id>`.
-2. Copia `architectures/_TEMPLATE.md` a `architectures/<capa>/<ID>.md` y rellénalo.
-3. Añádela a `architectures/_INDEX.md`.
-4. Añade su columna en la matriz de `references/workflow/2-DECISION.md`.
-5. Crea 1 caso de prueba en el que deba ganar.
-6. Ejecuta todos los evals y comprueba que no hay regresiones.
-7. Añade la línea al CHANGELOG y abre la PR.
+### 9.2 Add an architecture
+1. Create the branch `feat/add-architecture-<id>`.
+2. Copy `architectures/_TEMPLATE.md` to `architectures/<layer>/<ID>.md` and fill it in.
+3. Add it to `architectures/_INDEX.md`.
+4. Add its column in the matrix of `references/workflow/2-DECISION.md`.
+5. Create 1 test case in which it must win.
+6. Run all the evals and check that there are no regressions.
+7. Add the line to the CHANGELOG and open the PR.
 
-### 9.3 Corregir una recomendación errónea
-1. Abre un issue con la plantilla `wrong-recommendation`.
-2. Crea la rama `fix/issue-<n>-<descripcion>`.
-3. Crea un caso de prueba que reproduzca el error y comprueba que falla.
-4. Corrige la ficha o la matriz.
-5. Ejecuta los evals hasta que el caso pase sin romper otros.
-6. Añade la línea al CHANGELOG y abre la PR. Enlaza el issue en la descripción.
+### 9.3 Fix a wrong recommendation
+1. Open an issue with the `wrong-recommendation` template.
+2. Create the branch `fix/issue-<n>-<description>`.
+3. Create a test case that reproduces the error and check that it fails.
+4. Fix the card or the matrix.
+5. Run the evals until the case passes without breaking others.
+6. Add the line to the CHANGELOG and open the PR. Link the issue in the description.
 
-### 9.4 Actualizar fichas caducadas
-1. Ejecuta `python tools/check_freshness.py`, o abre el issue mensual que crea GitHub.
-2. Crea la rama `fix/refresh-<id>` (una por ficha, o una por tipo de ficha).
-3. Revisa la ficha con la documentación oficial y actualiza `last_reviewed`.
-4. Añade la línea al CHANGELOG y abre la PR.
+### 9.4 Update outdated cards
+1. Run `python tools/check_freshness.py`, or open the monthly issue that GitHub creates.
+2. Create the branch `fix/refresh-<id>` (one per card, or one per card type).
+3. Review the card against the official documentation and update `last_reviewed`.
+4. Add the line to the CHANGELOG and open the PR.
 
-### 9.5 Ejecutar los evals
-Ver [`QUICKSTART.md` §5](specs/001-archifact-skill/QUICKSTART.md#5-ejecutar-los-evals-tras-t029).
+### 9.5 Run the evals
+See [`QUICKSTART.md` §5](specs/001-archifact-skill/QUICKSTART.md#5-run-the-evals-after-t029).
