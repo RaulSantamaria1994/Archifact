@@ -43,7 +43,7 @@
 - [X] T005 [P] Create `CODE_OF_CONDUCT.md` with Contributor Covenant 2.1 in English
 - [X] T006 [P] Create `SECURITY.md`: how to report a problem and within how many days the project answers (7 days)
 - [X] T007 [P] Create `pyproject.toml` with the configuration of [`PLAN.md` §5.2](PLAN.md#52-code-and-content-repository-root)
-- [ ] T008 [P] Create `tools/requirements.txt` with `PyYAML`, `pytest` and `ruff` in their current stable versions, pinned with `==`
+- [X] T008 [P] Create `tools/requirements.txt` with `PyYAML`, `pytest` and `ruff` in their current stable versions, pinned with `==`
 
 **Checkpoint:** `main` is protected and has the standard files.
 
