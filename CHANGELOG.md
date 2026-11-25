@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `CHANGELOG.md` in the Keep a Changelog format (T003).
 - `CODE_OF_CONDUCT.md` with the Contributor Covenant 2.1 (T005).
 - `SECURITY.md` with GitHub private vulnerability reporting and a first answer within 7 days (T006).
+- `pyproject.toml` with the `ruff` and `pytest` configuration (T007).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
