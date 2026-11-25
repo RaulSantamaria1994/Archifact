@@ -1,12 +1,12 @@
 # Contrato: ficha de tecnología
 
-**Ruta:** `skills/archifact/references/technologies/<id>.md` · **Máximo:** 150 líneas · **Plantilla:** `technologies/_template.md`
+**Ruta:** `skills/archifact/references/technologies/<ID>.md` · **Máximo:** 150 líneas · **Plantilla:** `technologies/_TEMPLATE.md`
 
 ## Frontmatter
 
 | Campo | Tipo | Obligatorio | Regla |
 |---|---|---|---|
-| `id` | texto | Sí | Igual al nombre del fichero (V-02) |
+| `id` | texto | Sí | Minúsculas y guiones. El nombre del fichero es este `id` en mayúsculas (V-02) |
 | `name` | texto | Sí | Nombre del área en español |
 | `last_reviewed` | fecha | Sí | `AAAA-MM-DD` (V-03) |
 | `sources` | lista de URL | Sí | Mínimo 1 (V-04) |

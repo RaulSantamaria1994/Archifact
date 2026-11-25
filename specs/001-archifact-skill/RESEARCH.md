@@ -14,9 +14,9 @@ Cada decisión sigue el formato: **Decisión**, **Motivo** y **Alternativas desc
 ## 1. Decisiones
 
 ### R-01 · Estructura de la documentación
-- **Decisión:** Spec-Driven Development con la estructura de GitHub Spec Kit (`.specify/memory/constitution.md` y `specs/<NNN>-<nombre>/`), más `AGENTS.md` en la raíz.
+- **Decisión:** Spec-Driven Development con la estructura de GitHub Spec Kit (`.specify/memory/CONSTITUTION.md` y `specs/<NNN>-<nombre>/`), más `AGENTS.md` en la raíz.
 - **Motivo:** son los estándares abiertos más usados para proyectos desarrollados con agentes de IA. Cualquier persona o agente que los conozca sabe dónde está cada cosa.
-- **Alternativas descartadas:** documentos propios (`PLAN.md`, `TASKS.md`), que nadie conoce de antemano; Kiro specs (`requirements.md`, `design.md`, `tasks.md`), ligado a una herramienta concreta.
+- **Alternativas descartadas:** documentos con una estructura propia, que nadie conoce de antemano; Kiro specs (`requirements.md`, `design.md`, `tasks.md`), ligado a una herramienta concreta.
 
 ### R-02 · Instrucciones para agentes
 - **Decisión:** `AGENTS.md` es la fuente única. `CLAUDE.md` solo contiene `@AGENTS.md` y notas específicas de Claude Code.
@@ -39,7 +39,7 @@ Cada decisión sigue el formato: **Decisión**, **Motivo** y **Alternativas desc
 - **Alternativas descartadas:** un único `SKILL.md` grande, que gasta contexto en cada ejecución.
 
 ### R-06 · Método de decisión
-- **Decisión:** puntuación ponderada con una matriz explícita (ver [`plan.md` §4.2](plan.md#42-algoritmo-de-decisión)).
+- **Decisión:** puntuación ponderada con una matriz explícita (ver [`PLAN.md` §4.2](PLAN.md#42-algoritmo-de-decisión)).
 - **Motivo:** el resultado se puede comprobar a mano y, en la especificación 002, convertir en código.
 - **Alternativas descartadas:** dejar la decisión al criterio libre del modelo, que no es reproducible; un árbol de decisión, que no maneja bien los trade-offs.
 
@@ -67,6 +67,15 @@ Cada decisión sigue el formato: **Decisión**, **Motivo** y **Alternativas desc
 - **Decisión:** GitHub Flow: una rama por cambio desde `main`, pull request, integración continua, revisión humana y "Squash and merge". Mensajes con Conventional Commits.
 - **Motivo:** es el flujo más simple y conocido. Cada tarea queda como un solo commit revisado en `main`, y el historial se puede leer como una lista de tareas.
 - **Alternativas descartadas:** Git Flow (ramas `develop` y `release`), demasiado complejo para un solo producto; trabajar en `main` directamente, que no permite revisar antes de integrar.
+
+### R-12 · Nombres de ficheros Markdown en mayúsculas
+- **Decisión:** todos los ficheros `.md` llevan el nombre en mayúsculas (`SPEC.md`, `PLAN.md`, `FASTAPI.md`). Las carpetas y los ficheros que no son Markdown siguen en minúsculas.
+- **Motivo:** decisión del propietario del proyecto. Distingue a simple vista la documentación del resto de ficheros.
+- **Consecuencias:**
+  - Los comandos automáticos de Spec Kit (`/speckit.*`) buscan `spec.md`, `plan.md` y `tasks.md` en minúsculas. No se usan: la estructura de Spec Kit se sigue a mano.
+  - Los ficheros de los casos de prueba (`prompt.md` y graders) mantienen su nombre en minúsculas porque lo exige `claude plugin eval`.
+  - En macOS y Windows, que no distinguen mayúsculas de minúsculas en los nombres, un cambio solo de mayúsculas se hace con `git mv`.
+- **Alternativas descartadas:** minúsculas, como en Spec Kit; mayúsculas también en los casos de prueba, que rompería la herramienta de evals.
 
 ---
 

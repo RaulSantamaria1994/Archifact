@@ -12,7 +12,7 @@
 - [ ] Solo se modifican los ficheros que pide la tarea.
 - [ ] Se cumple el contrato citado en la tarea (`specs/.../contracts/`).
 - [ ] El validador, `ruff` y `pytest` terminan sin errores (si ya existen).
-- [ ] La tarea está marcada `[X]` en `tasks.md`.
+- [ ] La tarea está marcada `[X]` en `TASKS.md`.
 - [ ] Hay una línea nueva en `CHANGELOG.md`, sección `[Unreleased]` (si ya existe).
 - [ ] El título de la PR sigue `<tipo>(<id>): <descripción>`.
 

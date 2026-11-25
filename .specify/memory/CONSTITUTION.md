@@ -62,7 +62,7 @@ El informe dice qué señales medibles indicarán que toca cambiar de arquitectu
 Definen cómo se construye el proyecto.
 
 ### VIII. Primero la especificación
-Todo cambio de comportamiento empieza en `specs/<NNN>-<nombre>/spec.md`.
+Todo cambio de comportamiento empieza en `specs/<NNN>-<nombre>/SPEC.md`.
 El orden es siempre: especificación → plan → tareas → implementación.
 
 ### IX. Primero los evals
@@ -82,7 +82,7 @@ Una instrucción que admite dos interpretaciones es un error.
 Cada dato vive en un único fichero. Los demás enlazan a él.
 
 ### XIII. Ejecución por IA con control humano
-- La IA ejecuta las tareas de `tasks.md` en orden, una a la vez.
+- La IA ejecuta las tareas de `TASKS.md` en orden, una a la vez.
 - La IA lee los documentos en el orden fijo de `AGENTS.md` §1 al inicio de cada sesión, sin fiarse de la memoria de la conversación.
 - Si algo es ambiguo, contradictorio o falta información, la IA **DEBE** parar y preguntar. **NO DEBE** suponer.
 - En cada checkpoint marcado con 🛑, la IA **DEBE** parar hasta que una persona apruebe.
@@ -103,7 +103,7 @@ Aplican a la documentación, las fichas, `SKILL.md` y el informe que genera la s
 2. Usa el imperativo en las instrucciones: "Lee", "Crea", "Comprueba".
 3. Usa números concretos. Escribe "3 personas", no "pocas personas".
 4. **NO DEBES** usar palabras vagas: "quizás", "podría", "etc.", "algunos", "normalmente", "a veces", "y similares".
-5. Define cada término técnico la primera vez que aparezca en un fichero, con un enlace a [`docs/glossary.md`](../../docs/glossary.md) o con una definición breve entre paréntesis.
+5. Define cada término técnico la primera vez que aparezca en un fichero, con un enlace a [`docs/GLOSSARY.md`](../../docs/GLOSSARY.md) o con una definición breve entre paréntesis.
 6. Prefiere listas y tablas antes que párrafos.
 7. Pon un ejemplo concreto en cada regla que no sea evidente.
 8. Cada fichero trata un solo tema.
@@ -119,12 +119,16 @@ Aplican a la documentación, las fichas, `SKILL.md` y el informe que genera la s
 ### 5.1 Nombres
 | Elemento | Regla | Ejemplo |
 |---|---|---|
-| Ficheros estándar de la raíz | En mayúsculas, como dicta su estándar | `README.md`, `AGENTS.md`, `CHANGELOG.md` |
-| Resto de ficheros y carpetas | Inglés, minúsculas y guiones (kebab-case) | `modular-monolith.md` |
-| Fichas | El nombre del fichero es igual al campo `id` | `id: fastapi` → `fastapi.md` |
-| Ficheros que se leen en orden | Prefijo numérico | `1-interview.md` |
-| Plantillas e índices | Prefijo `_` | `_template.md`, `_index.md` |
+| Ficheros Markdown | Nombre en inglés y en **MAYÚSCULAS**, con guiones; extensión `.md` en minúsculas | `DATA-MODEL.md` |
+| Ficheros Markdown con nombre estándar | El nombre que fija su estándar, también en mayúsculas | `README.md`, `CODE_OF_CONDUCT.md`, `PULL_REQUEST_TEMPLATE.md` |
+| Resto de ficheros | Inglés, minúsculas y guiones (kebab-case). Los ficheros Python usan guion bajo, porque Python no admite guiones en los nombres de módulo. | `trigger-queries.json`, `validate_references.py` |
+| Carpetas | Inglés, minúsculas y guiones (kebab-case) | `references/stacks/` |
+| Fichas | El nombre del fichero es el campo `id` en mayúsculas. El `id` va en minúsculas. | `id: fastapi` → `FASTAPI.md` |
+| Ficheros que se leen en orden | Prefijo numérico | `1-INTERVIEW.md` |
+| Plantillas e índices | Prefijo `_` | `_TEMPLATE.md`, `_INDEX.md` |
 | Especificaciones | `specs/<NNN>-<nombre>/` con 3 cifras | `specs/001-archifact-skill/` |
+
+**Excepción a las mayúsculas:** los ficheros de un caso de prueba (`evals/<caso>/prompt.md` y `evals/<caso>/graders/*.md`). Su nombre lo fija el formato de `claude plugin eval`, y cambiarlo rompería la herramienta.
 
 ### 5.2 Idioma
 - La documentación, las fichas y los comentarios del código van en **español**.
@@ -152,7 +156,7 @@ Aplican a `tools/` y a `skills/archifact/scripts/`.
 6. **NO DEBES** usar: comprensiones anidadas, lambdas de más de una expresión, metaprogramación, `global` ni importaciones con `*`.
 7. Usa funciones. Usa una `dataclass` solo si hay estado que guardar.
 8. Los mensajes de error dicen: el fichero, la línea si se conoce, qué falla y cómo arreglarlo.
-   - Ejemplo: `stacks/fastapi.md: falta el campo 'last_reviewed'. Añádelo con formato AAAA-MM-DD.`
+   - Ejemplo: `stacks/FASTAPI.md: falta el campo 'last_reviewed'. Añádelo con formato AAAA-MM-DD.`
 9. Lee los ficheros con `pathlib` y `encoding="utf-8"`. Recorre cada fichero una sola vez.
 10. `ruff check` y `ruff format --check` terminan sin avisos. Cada función pública tiene al menos un test en `pytest`.
 
@@ -186,7 +190,7 @@ def count_lines(file_path: Path) -> int:
 | Ficha de arquitectura | 120 líneas | Validador |
 | Ficha de stack | 200 líneas | Validador |
 | Ficha de tecnología | 150 líneas | Validador |
-| `_index.md` | 60 líneas | Validador |
+| `_INDEX.md` | 60 líneas | Validador |
 | `AGENTS.md` | 100 líneas | Validador |
 | Fichero Python | 300 líneas | Validador |
 | Función Python | 30 líneas | Revisión de la tarea |
@@ -200,9 +204,9 @@ def count_lines(file_path: Path) -> int:
 ## 8. Flujo de desarrollo
 
 ### 8.1 Spec-Driven Development (SDD)
-1. **Especificar:** `spec.md` dice **qué** y **por qué**, sin detalles técnicos.
-2. **Planificar:** `plan.md`, `research.md`, `data-model.md`, `contracts/` y `quickstart.md` dicen **cómo**.
-3. **Dividir:** `tasks.md` lista las tareas en orden.
+1. **Especificar:** `SPEC.md` dice **qué** y **por qué**, sin detalles técnicos.
+2. **Planificar:** `PLAN.md`, `RESEARCH.md`, `DATA-MODEL.md`, `contracts/` y `QUICKSTART.md` dicen **cómo**.
+3. **Dividir:** `TASKS.md` lista las tareas en orden.
 4. **Implementar:** se ejecutan las tareas una a una.
 
 ### 8.2 Git
@@ -221,7 +225,7 @@ El procedimiento completo está en [`CONTRIBUTING.md`](../../CONTRIBUTING.md). R
 - [ ] Se cumple lo que pide la tarea y su contrato en `contracts/`.
 - [ ] El validador, `ruff` y `pytest` terminan sin errores (desde que existen).
 - [ ] El CHANGELOG tiene la línea de la tarea (desde que existe).
-- [ ] La tarea está marcada `[X]` en `tasks.md`.
+- [ ] La tarea está marcada `[X]` en `TASKS.md`.
 - [ ] La PR está abierta con la plantilla completa y la integración continua en verde.
 - [ ] Una persona ha hecho el merge. **Hasta el merge, la tarea no está hecha.**
 
@@ -233,9 +237,10 @@ El procedimiento completo está en [`CONTRIBUTING.md`](../../CONTRIBUTING.md). R
 2. Cambiarla exige una pull request que explique el motivo y actualice los documentos afectados.
 3. Versionado de la constitución: MAYOR = se elimina o redefine un principio; MENOR = se añade un principio o una regla; PARCHE = aclaraciones.
 
-**Versión:** 1.1.0 · **Ratificada:** 2026-11-25 · **Última modificación:** 2026-11-25
+**Versión:** 1.2.0 · **Ratificada:** 2026-11-25 · **Última modificación:** 2026-11-25
 
 | Versión | Cambio |
 |---|---|
+| 1.2.0 | Nombres de ficheros Markdown en mayúsculas (§5.1) |
 | 1.1.0 | Principio XIV (flujo por ramas y pull requests) y orden de lectura fijo en el principio XIII |
 | 1.0.0 | Versión inicial |

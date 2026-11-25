@@ -32,7 +32,7 @@ Las secciones van en este orden y con estos títulos exactos:
 |---|---|---|
 | 1 | `## Propósito` | 3 frases como máximo |
 | 2 | `## Principios` | Los principios I–VII de la constitución, con una frase de motivo cada uno |
-| 3 | `## Flujo` | Los 6 pasos de [`plan.md` §4.1](../plan.md#41-flujo), cada uno con la ruta exacta del fichero que hay que leer |
+| 3 | `## Flujo` | Los 6 pasos de [`PLAN.md` §4.1](../PLAN.md#41-flujo), cada uno con la ruta exacta del fichero que hay que leer |
 | 4 | `## Casos especiales` | Stack sin ficha, fuera de alcance, restricciones incompatibles y fichas caducadas |
 | 5 | `## Mapa de referencias` | Tabla: carpeta de `references/` y cuándo se lee |
 

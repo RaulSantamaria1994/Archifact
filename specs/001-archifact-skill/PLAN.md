@@ -1,8 +1,8 @@
 # Plan de implementación: skill Archifact
 
-**Rama:** `001-archifact-skill` · **Fecha:** 2026-11-25 · **Especificación:** [`spec.md`](spec.md)
+**Rama:** `001-archifact-skill` · **Fecha:** 2026-11-25 · **Especificación:** [`SPEC.md`](SPEC.md)
 
-Este documento dice **cómo** se construye lo que pide [`spec.md`](spec.md).
+Este documento dice **cómo** se construye lo que pide [`SPEC.md`](SPEC.md).
 
 ## Índice
 1. [Resumen](#1-resumen)
@@ -35,7 +35,7 @@ Dos herramientas en Python validan las fichas y detectan las caducadas. La calid
 | **Pruebas** | Evals en el formato de `claude plugin eval`, ejecutados con la skill `skill-creator`; `pytest` para las herramientas |
 | **Plataforma** | Claude Code y claude.ai |
 | **Rendimiento** | ≤ 10 ficheros de `references/` por ejecución; tokens ≤ +15 % entre versiones |
-| **Restricciones** | Límites de líneas de la [constitución §7](../../.specify/memory/constitution.md#7-límites-medibles) |
+| **Restricciones** | Límites de líneas de la [constitución §7](../../.specify/memory/CONSTITUTION.md#7-límites-medibles) |
 | **Alcance** | 20 fichas de arquitectura, 8 de stack, 7 de tecnología y ≥ 25 casos de prueba |
 
 ---
@@ -46,17 +46,17 @@ Dos herramientas en Python validan las fichas y detectan las caducadas. La calid
 |---|---|---|
 | I. Restricciones mandan | Filtro duro y regla de arquitectura impuesta (§4.2, pasos 1 y 6) | ✅ |
 | II. Lo más simple | Desempate por complejidad (§4.2, paso 5) | ✅ |
-| III. Sin suposiciones ocultas | Sección "Supuestos" en el informe ([contrato](contracts/report.md)) | ✅ |
+| III. Sin suposiciones ocultas | Sección "Supuestos" en el informe ([contrato](contracts/REPORT.md)) | ✅ |
 | IV. Trade-offs | Secciones "Puntuaciones" y "Alternativas" en el informe | ✅ |
 | V. Junior | Sección "Términos usados" en el informe; grader común | ✅ |
 | VI. Conocimiento fechado | `last_reviewed` y `sources` obligatorios; `check_freshness.py` | ✅ |
 | VII. Evolución | Sección "Evolución" en el informe; campo `evolves_to` | ✅ |
-| VIII. Primero la especificación | Este plan sale de `spec.md` | ✅ |
-| IX. Primero los evals | En `tasks.md`, los casos de cada historia van antes que su implementación | ✅ |
+| VIII. Primero la especificación | Este plan sale de `SPEC.md` | ✅ |
+| IX. Primero los evals | En `TASKS.md`, los casos de cada historia van antes que su implementación | ✅ |
 | X. Lenguaje explícito | Reglas de redacción y graders sin palabras vagas | ✅ |
 | XI. Optimización medible | Lectura bajo demanda (§4.1) y límites de líneas | ✅ |
-| XII. Una sola fuente | Formatos en `contracts/`, entidades en `data-model.md` | ✅ |
-| XIII. IA con control humano | Checkpoints 🛑 en `tasks.md` y orden de lectura fijo en `AGENTS.md` | ✅ |
+| XII. Una sola fuente | Formatos en `contracts/`, entidades en `DATA-MODEL.md` | ✅ |
+| XIII. IA con control humano | Checkpoints 🛑 en `TASKS.md` y orden de lectura fijo en `AGENTS.md` | ✅ |
 | XIV. Todo cambio por PR | Una rama y una PR por tarea; integración continua desde T015 | ✅ |
 
 ---
@@ -67,14 +67,14 @@ Dos herramientas en Python validan las fichas y detectan las caducadas. La calid
 
 | Paso | Acción | Fichero que lee | Resultado |
 |---|---|---|---|
-| 1 | Entrevistar | `references/workflow/1-interview.md` | Respuestas o supuestos |
-| 2 | Crear el perfil | (el mismo) | [Perfil del proyecto](data-model.md#3-perfil-del-proyecto) |
-| 3 | Aplicar filtros y puntuar | `references/workflow/2-decision.md` | Ranking por capa |
-| 4 | Leer las fichas ganadoras | `references/architectures/<capa>/<id>.md` (1–3 fichas) | Detalle de la arquitectura |
-| 5 | Adaptar al stack | `references/stacks/<id>.md` (1) y `references/technologies/<id>.md` (0–2) | Carpetas, librerías y herramientas |
-| 6 | Escribir el informe | `references/workflow/3-report.md` | [Informe](contracts/report.md) |
+| 1 | Entrevistar | `references/workflow/1-INTERVIEW.md` | Respuestas o supuestos |
+| 2 | Crear el perfil | (el mismo) | [Perfil del proyecto](DATA-MODEL.md#3-perfil-del-proyecto) |
+| 3 | Aplicar filtros y puntuar | `references/workflow/2-DECISION.md` | Ranking por capa |
+| 4 | Leer las fichas ganadoras | `references/architectures/<capa>/<ID>.md` (1–3 fichas) | Detalle de la arquitectura |
+| 5 | Adaptar al stack | `references/stacks/<ID>.md` (1) y `references/technologies/<ID>.md` (0–2) | Carpetas, librerías y herramientas |
+| 6 | Escribir el informe | `references/workflow/3-REPORT.md` | [Informe](contracts/REPORT.md) |
 
-**Total máximo de ficheros leídos:** 3 + 3 + 1 + 2 + 1 (`_index.md` de stacks) = **10**.
+**Total máximo de ficheros leídos:** 3 + 3 + 1 + 2 + 1 (`_INDEX.md` de stacks) = **10**.
 
 ### 4.2 Algoritmo de decisión
 
@@ -102,14 +102,14 @@ Gana el monolito modular.
 
 | Componente | Responsabilidad | Formato |
 |---|---|---|
-| `SKILL.md` | Flujo y mapa de referencias | [contrato](contracts/skill-md.md) |
-| `references/workflow/` | Entrevista, decisión e informe | [data-model](data-model.md) y [contrato del informe](contracts/report.md) |
-| `references/architectures/` | 20 fichas | [contrato](contracts/architecture-card.md) |
-| `references/stacks/` | 8 fichas | [contrato](contracts/stack-card.md) |
-| `references/technologies/` | 7 fichas | [contrato](contracts/technology-card.md) |
+| `SKILL.md` | Flujo y mapa de referencias | [contrato](contracts/SKILL-MD.md) |
+| `references/workflow/` | Entrevista, decisión e informe | [data-model](DATA-MODEL.md) y [contrato del informe](contracts/REPORT.md) |
+| `references/architectures/` | 20 fichas | [contrato](contracts/ARCHITECTURE-CARD.md) |
+| `references/stacks/` | 8 fichas | [contrato](contracts/STACK-CARD.md) |
+| `references/technologies/` | 7 fichas | [contrato](contracts/TECHNOLOGY-CARD.md) |
 | `assets/` | Plantillas de ADR y C4 | Markdown |
-| `evals/` | Casos de prueba | [contrato](contracts/eval-case.md) |
-| `tools/validate_references.py` | Aplica las reglas de validación V-01 a V-10 | Python |
+| `evals/` | Casos de prueba | [contrato](contracts/EVAL-CASE.md) |
+| `tools/validate_references.py` | Aplica las reglas de validación V-01 a V-11 | Python |
 | `tools/check_freshness.py` | Lista las fichas caducadas | Python |
 
 ---
@@ -119,22 +119,22 @@ Gana el monolito modular.
 ### 5.1 Documentación (estándar Spec Kit)
 
 ```text
-.specify/memory/constitution.md      Reglas no negociables
+.specify/memory/CONSTITUTION.md      Reglas no negociables
 specs/001-archifact-skill/
-├── spec.md                          Qué y por qué
-├── plan.md                          Cómo (este fichero)
-├── research.md                      Decisiones e investigación
-├── data-model.md                    Entidades y reglas de validación
+├── SPEC.md                          Qué y por qué
+├── PLAN.md                          Cómo (este fichero)
+├── RESEARCH.md                      Decisiones e investigación
+├── DATA-MODEL.md                    Entidades y reglas de validación
 ├── contracts/                       Formatos exactos de cada fichero
-│   ├── skill-md.md
-│   ├── report.md
-│   ├── architecture-card.md
-│   ├── stack-card.md
-│   ├── technology-card.md
-│   └── eval-case.md
-├── quickstart.md                    Cómo probar la funcionalidad
-├── tasks.md                         Tareas en orden
-└── checklists/requirements.md       Calidad de la especificación
+│   ├── SKILL-MD.md
+│   ├── REPORT.md
+│   ├── ARCHITECTURE-CARD.md
+│   ├── STACK-CARD.md
+│   ├── TECHNOLOGY-CARD.md
+│   └── EVAL-CASE.md
+├── QUICKSTART.md                    Cómo probar la funcionalidad
+├── TASKS.md                         Tareas en orden
+└── checklists/REQUIREMENTS.md       Calidad de la especificación
 ```
 
 ### 5.2 Código y contenido (raíz del repositorio)
@@ -151,16 +151,16 @@ Archifact/
 ├── LICENSE                      MIT
 ├── .gitignore
 ├── pyproject.toml               Configuración de ruff y pytest
-├── docs/glossary.md
+├── docs/GLOSSARY.md
 ├── skills/
 │   ├── archifact/
 │   │   ├── SKILL.md
 │   │   ├── references/
-│   │   │   ├── workflow/        1-interview.md, 2-decision.md, 3-report.md
-│   │   │   ├── architectures/   _index.md, _template.md, deployment/, code/, frontend/
-│   │   │   ├── stacks/          _index.md, _template.md, <id>.md
-│   │   │   └── technologies/    _index.md, _template.md, <id>.md
-│   │   ├── assets/              adr-template.md, c4-mermaid-template.md
+│   │   │   ├── workflow/        1-INTERVIEW.md, 2-DECISION.md, 3-REPORT.md
+│   │   │   ├── architectures/   _INDEX.md, _TEMPLATE.md, deployment/, code/, frontend/
+│   │   │   ├── stacks/          _INDEX.md, _TEMPLATE.md, <ID>.md
+│   │   │   └── technologies/    _INDEX.md, _TEMPLATE.md, <ID>.md
+│   │   ├── assets/              ADR-TEMPLATE.md, C4-MERMAID-TEMPLATE.md
 │   │   └── evals/<caso>/        prompt.md, case.yaml, graders/
 │   └── archifact-workspace/     Resultados de los evals (fuera de git)
 ├── tests/trigger-queries.json   Consultas de activación
@@ -171,8 +171,8 @@ Archifact/
 │   └── tests/                   fixtures/, test_*.py
 ├── .github/
 │   ├── workflows/               validate.yml, freshness.yml
-│   ├── ISSUE_TEMPLATE/          new-stack.md, knowledge-update.md, wrong-recommendation.md
-│   └── pull_request_template.md
+│   ├── ISSUE_TEMPLATE/          NEW-STACK.md, KNOWLEDGE-UPDATE.md, WRONG-RECOMMENDATION.md
+│   └── PULL_REQUEST_TEMPLATE.md
 └── .claude-plugin/              plugin.json, marketplace.json
 ```
 
@@ -198,7 +198,7 @@ No hay excepciones a la constitución.
 |---|---|
 | Flujo por ramas, pull requests y merge | [`CONTRIBUTING.md` §4–§6](../../CONTRIBUTING.md#4-flujo-de-trabajo-por-ramas) |
 | Recetas: añadir un stack o una arquitectura, corregir una recomendación, actualizar fichas | [`CONTRIBUTING.md` §9](../../CONTRIBUTING.md#9-recetas-de-mantenimiento) |
-| Límites de antigüedad de las fichas | [`data-model.md` §4](data-model.md#4-fichas) |
+| Límites de antigüedad de las fichas | [`DATA-MODEL.md` §4](DATA-MODEL.md#4-fichas) |
 | Versionado | [`CONTRIBUTING.md` §8](../../CONTRIBUTING.md#8-versionado-y-changelog) |
 
 Todos los evals se ejecutan en cada versión MENOR o MAYOR.

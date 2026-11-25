@@ -1,6 +1,6 @@
 # Contrato: informe de salida
 
-Respuesta final de la skill. La plantilla vive en `skills/archifact/references/workflow/3-report.md`.
+Respuesta final de la skill. La plantilla vive en `skills/archifact/references/workflow/3-REPORT.md`.
 **Máximo:** 300 líneas.
 
 ## Secciones
@@ -23,9 +23,9 @@ Van siempre en este orden y con estos títulos.
 | 12 | `## Riesgos y avisos` | Conflictos con restricciones, fichas caducadas y temas fuera de alcance, o "Ninguno" | FR-006, FR-017 |
 | 13 | `## Diagrama` | Mermaid: C4 de contexto y de contenedores | — |
 | 14 | `## Términos usados` | Cada término técnico del informe, con una línea de definición | FR-015 |
-| 15 | `## ADR` | Solo si el usuario lo pide, rellenado desde `assets/adr-template.md` | FR-018 |
+| 15 | `## ADR` | Solo si el usuario lo pide, rellenado desde `assets/ADR-TEMPLATE.md` | FR-018 |
 
 ## Reglas
-1. El informe sigue las reglas de redacción de la [constitución §4](../../../.specify/memory/constitution.md#4-reglas-de-redacción).
+1. El informe sigue las reglas de redacción de la [constitución §4](../../../.specify/memory/CONSTITUTION.md#4-reglas-de-redacción).
 2. Si el usuario no tiene web (D01 = API), la capa frontend aparece como "No aplica".
 3. El informe completo se escribe en el idioma del usuario.

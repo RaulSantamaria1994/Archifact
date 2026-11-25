@@ -76,9 +76,9 @@ Ficheros de conocimiento. Hay 3 tipos y su formato está en `contracts/`.
 
 | Tipo | Carpeta | Contrato | Límite de antigüedad |
 |---|---|---|---|
-| Arquitectura | `references/architectures/<capa>/` | [architecture-card.md](contracts/architecture-card.md) | 365 días |
-| Stack | `references/stacks/` | [stack-card.md](contracts/stack-card.md) | 90 días |
-| Tecnología | `references/technologies/` | [technology-card.md](contracts/technology-card.md) | 180 días |
+| Arquitectura | `references/architectures/<capa>/` | [ARCHITECTURE-CARD.md](contracts/ARCHITECTURE-CARD.md) | 365 días |
+| Stack | `references/stacks/` | [STACK-CARD.md](contracts/STACK-CARD.md) | 90 días |
+| Tecnología | `references/technologies/` | [TECHNOLOGY-CARD.md](contracts/TECHNOLOGY-CARD.md) | 180 días |
 
 ### 4.1 Lista exacta de fichas (`id`)
 
@@ -96,7 +96,7 @@ Ficheros de conocimiento. Hay 3 tipos y su formato está en `contracts/`.
 
 ## 5. Matriz de decisión
 
-Tabla que dice cuánto encaja cada arquitectura con cada valor de driver. Vive en `references/workflow/2-decision.md`.
+Tabla que dice cuánto encaja cada arquitectura con cada valor de driver. Vive en `references/workflow/2-DECISION.md`.
 
 | Elemento | Definición |
 |---|---|
@@ -124,14 +124,14 @@ Se calcula en cada ejecución y no se guarda en ningún fichero.
 
 ## 7. Informe
 
-Respuesta final de la skill. Formato en [`contracts/report.md`](contracts/report.md).
+Respuesta final de la skill. Formato en [`contracts/REPORT.md`](contracts/REPORT.md).
 
 ---
 
 ## 8. Caso de prueba
 
-Carpeta de `evals/` con un prompt y el resultado esperado. Formato en [`contracts/eval-case.md`](contracts/eval-case.md).
-Cada caso corresponde a un escenario de aceptación de [`spec.md`](spec.md) con el mismo identificador.
+Carpeta de `evals/` con un prompt y el resultado esperado. Formato en [`contracts/EVAL-CASE.md`](contracts/EVAL-CASE.md).
+Cada caso corresponde a un escenario de aceptación de [`SPEC.md`](SPEC.md) con el mismo identificador.
 
 ---
 
@@ -142,17 +142,18 @@ Las aplica `tools/validate_references.py`. Cada regla tiene al menos 1 test.
 | ID | Regla |
 |---|---|
 | V-01 | Cada ficha tiene todos los campos obligatorios del frontmatter de su contrato. |
-| V-02 | El `id` es igual al nombre del fichero sin `.md` y no se repite en todo `references/`. |
+| V-02 | El nombre del fichero es el `id` en mayúsculas más `.md`, y el `id` no se repite en todo `references/`. Ejemplo: `id: fastapi` → `FASTAPI.md`. |
 | V-03 | `last_reviewed` tiene formato `AAAA-MM-DD` y no es una fecha futura. |
 | V-04 | `sources` tiene al menos 1 URL que empieza por `https://`. |
 | V-05 | Los ids de `related`, `evolves_to` e `idiomatic_architectures` existen. |
-| V-06 | Cada ficha aparece en el `_index.md` de su carpeta, y cada línea del índice apunta a una ficha que existe. |
+| V-06 | Cada ficha aparece en el `_INDEX.md` de su carpeta, y cada línea del índice apunta a una ficha que existe. |
 | V-07 | Los enlaces Markdown internos apuntan a ficheros que existen. |
-| V-08 | Cada fichero respeta su límite de líneas ([constitución §7](../../.specify/memory/constitution.md#7-límites-medibles)). |
+| V-08 | Cada fichero respeta su límite de líneas ([constitución §7](../../.specify/memory/CONSTITUTION.md#7-límites-medibles)). |
 | V-09 | Cada caso de prueba tiene `prompt.md`, `case.yaml` y al menos 1 grader, y `name` es igual al nombre de la carpeta. |
 | V-10 | La matriz de decisión no tiene celdas vacías ni `?`, y todas son enteros de 0 a 3. |
+| V-11 | Todo fichero `.md` del repositorio tiene el nombre en mayúsculas, salvo las excepciones de la [constitución §5.1](../../.specify/memory/CONSTITUTION.md#51-nombres). |
 
-**Salida del validador:** un error por línea con el formato de la [constitución §6.8](../../.specify/memory/constitution.md#6-reglas-de-código-python). Código de salida `0` si no hay errores y `1` si los hay.
+**Salida del validador:** un error por línea con el formato de la [constitución §6.8](../../.specify/memory/CONSTITUTION.md#6-reglas-de-código-python). Código de salida `0` si no hay errores y `1` si los hay.
 
 ---
 

@@ -1,12 +1,12 @@
 # Contrato: ficha de stack
 
-**Ruta:** `skills/archifact/references/stacks/<id>.md` · **Máximo:** 200 líneas · **Plantilla:** `stacks/_template.md`
+**Ruta:** `skills/archifact/references/stacks/<ID>.md` · **Máximo:** 200 líneas · **Plantilla:** `stacks/_TEMPLATE.md`
 
 ## Frontmatter
 
 | Campo | Tipo | Obligatorio | Regla |
 |---|---|---|---|
-| `id` | texto | Sí | Igual al nombre del fichero (V-02) |
+| `id` | texto | Sí | Minúsculas y guiones. El nombre del fichero es este `id` en mayúsculas (V-02) |
 | `name` | texto | Sí | Nombre oficial del framework |
 | `language` | texto | Sí | Lenguaje principal en minúsculas: `python`, `typescript`, `java` |
 | `kind` | texto | Sí | `frontend`, `backend` o `fullstack` |

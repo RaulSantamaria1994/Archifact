@@ -5,7 +5,7 @@
 **Estado:** Borrador
 **Entrada (descripción del usuario):** "Quiero construir una skill que adapte la arquitectura de software al proyecto que se quiere realizar. Le explicas el proyecto y te dice qué arquitectura usar. Se adapta al framework que utilices, ya que no es lo mismo React que Python. Te sugerirá las tecnologías de desarrollo que puedes usar, pero se adaptará a lo que le pidas."
 
-Este documento dice **qué** hace la skill y **por qué**. El **cómo** está en [`plan.md`](plan.md).
+Este documento dice **qué** hace la skill y **por qué**. El **cómo** está en [`PLAN.md`](PLAN.md).
 
 ## Índice
 1. [Escenarios de usuario y pruebas](#1-escenarios-de-usuario-y-pruebas)
@@ -115,7 +115,7 @@ La persona que mantiene el repositorio añade y actualiza fichas siguiendo un pr
 
 **Entrada y entrevista**
 - **FR-001:** La skill DEBE aceptar una descripción del proyecto en lenguaje natural.
-- **FR-002:** La skill DEBE obtener el valor de los 14 drivers definidos en [`data-model.md`](data-model.md#1-driver).
+- **FR-002:** La skill DEBE obtener el valor de los 14 drivers definidos en [`DATA-MODEL.md`](DATA-MODEL.md#1-driver).
 - **FR-003:** Si falta un driver crítico, la skill DEBE preguntar: como máximo 5 preguntas por ronda y 2 rondas.
 - **FR-004:** Después de 2 rondas, la skill DEBE usar el valor por defecto de cada driver que falte y listarlo en "Supuestos".
 - **FR-005:** Ante restricciones incompatibles entre sí, la skill DEBE preguntar cuál manda antes de recomendar.
@@ -123,7 +123,7 @@ La persona que mantiene el repositorio añade y actualiza fichas siguiendo un pr
 **Decisión**
 - **FR-006:** La skill DEBE respetar todas las restricciones del usuario.
 - **FR-007:** La skill DEBE descartar las arquitecturas que incumplan una restricción.
-- **FR-008:** La skill DEBE puntuar las arquitecturas con el método de [`plan.md`](plan.md#42-algoritmo-de-decisión) y elegir una por capa: despliegue, código y frontend (esta última solo si el producto tiene web).
+- **FR-008:** La skill DEBE puntuar las arquitecturas con el método de [`PLAN.md`](PLAN.md#42-algoritmo-de-decisión) y elegir una por capa: despliegue, código y frontend (esta última solo si el producto tiene web).
 - **FR-009:** Si el usuario impone una arquitectura, la skill DEBE usarla y mostrar la ganadora por puntuación en "Alternativas".
 
 **Adaptación al stack**
@@ -133,7 +133,7 @@ La persona que mantiene el repositorio añade y actualiza fichas siguiendo un pr
 - **FR-013:** La skill DEBE etiquetar cada tecnología como `[IMPUESTA]` o `[SUGERIDA]` y dar una alternativa para cada una.
 
 **Informe**
-- **FR-014:** La skill DEBE entregar el informe con el formato de [`contracts/report.md`](contracts/report.md).
+- **FR-014:** La skill DEBE entregar el informe con el formato de [`contracts/REPORT.md`](contracts/REPORT.md).
 - **FR-015:** El informe DEBE definir cada término técnico que use.
 - **FR-016:** El informe DEBE incluir señales de evolución medibles.
 - **FR-017:** El informe DEBE avisar cuando una ficha usada supere su límite de antigüedad.
@@ -142,13 +142,13 @@ La persona que mantiene el repositorio añade y actualiza fichas siguiendo un pr
 - **FR-020:** La skill NO DEBE generar código de aplicación ni crear proyectos.
 
 **Mantenimiento**
-- **FR-021:** Cada ficha DEBE poder validarse automáticamente con las reglas de [`data-model.md`](data-model.md#9-reglas-de-validación).
+- **FR-021:** Cada ficha DEBE poder validarse automáticamente con las reglas de [`DATA-MODEL.md`](DATA-MODEL.md#9-reglas-de-validación).
 - **FR-022:** Las fichas que superen su límite de antigüedad DEBEN detectarse automáticamente.
 - **FR-023:** Añadir un stack DEBE requerir solo 3 cambios: la ficha, su línea en el índice y 1 caso de prueba.
 
 ### 2.2 Entidades principales
 
-Definidas en [`data-model.md`](data-model.md): Driver, Restricción, Perfil del proyecto, Ficha de arquitectura, Ficha de stack, Ficha de tecnología, Matriz de decisión, Informe y Caso de prueba.
+Definidas en [`DATA-MODEL.md`](DATA-MODEL.md): Driver, Restricción, Perfil del proyecto, Ficha de arquitectura, Ficha de stack, Ficha de tecnología, Matriz de decisión, Informe y Caso de prueba.
 
 ---
 

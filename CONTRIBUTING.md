@@ -1,7 +1,7 @@
 # Cómo contribuir
 
 Este fichero explica **cómo se hace cualquier cambio** en el repositorio. Aplica igual a personas y a agentes de IA.
-Las reglas no negociables están en la [constitución](.specify/memory/constitution.md); aquí está el procedimiento paso a paso.
+Las reglas no negociables están en la [constitución](.specify/memory/CONSTITUTION.md); aquí está el procedimiento paso a paso.
 
 ## Índice
 1. [Antes de empezar](#1-antes-de-empezar)
@@ -10,7 +10,7 @@ Las reglas no negociables están en la [constitución](.specify/memory/constitut
 4. [Flujo de trabajo por ramas](#4-flujo-de-trabajo-por-ramas)
 5. [Nombres de ramas, commits y pull requests](#5-nombres-de-ramas-commits-y-pull-requests)
 6. [Revisión y merge](#6-revisión-y-merge)
-7. [Cambios que no están en `tasks.md`](#7-cambios-que-no-están-en-tasksmd)
+7. [Cambios que no están en `TASKS.md`](#7-cambios-que-no-están-en-tasksmd)
 8. [Versionado y CHANGELOG](#8-versionado-y-changelog)
 9. [Recetas de mantenimiento](#9-recetas-de-mantenimiento)
 
@@ -21,7 +21,7 @@ Las reglas no negociables están en la [constitución](.specify/memory/constitut
 | Si eres… | Lee primero |
 |---|---|
 | Un agente de IA | [`AGENTS.md`](AGENTS.md). Define el orden de lectura obligatorio. |
-| Una persona | [`README.md`](README.md) → [constitución](.specify/memory/constitution.md) → [`spec.md`](specs/001-archifact-skill/spec.md) → este fichero |
+| Una persona | [`README.md`](README.md) → [constitución](.specify/memory/CONSTITUTION.md) → [`SPEC.md`](specs/001-archifact-skill/SPEC.md) → este fichero |
 
 **Regla de oro:** nadie trabaja directamente en `main`. Todo cambio, por pequeño que sea, va en una rama nueva y entra en `main` mediante una pull request (PR) revisada.
 
@@ -29,7 +29,7 @@ Las reglas no negociables están en la [constitución](.specify/memory/constitut
 
 ## 2. Configuración inicial de GitHub (una sola vez)
 
-La hace la persona propietaria del repositorio, con permisos de administración. Es la tarea T001 de [`tasks.md`](specs/001-archifact-skill/tasks.md).
+La hace la persona propietaria del repositorio, con permisos de administración. Es la tarea T001 de [`TASKS.md`](specs/001-archifact-skill/TASKS.md).
 
 ### 2.1 Opciones de merge
 En **Settings → General → Pull Requests**:
@@ -66,7 +66,7 @@ En **Settings → Rules → Rulesets → New branch ruleset**:
 
 ## 4. Flujo de trabajo por ramas
 
-Una rama por cambio. Una tarea de `tasks.md` es un cambio.
+Una rama por cambio. Una tarea de `TASKS.md` es un cambio.
 
 ```mermaid
 gitGraph
@@ -103,11 +103,11 @@ Ejemplo: `git checkout -b docs/T002-license`. El formato está en [§5](#5-nombr
 
 ### Paso 3 · Haz el cambio
 - Modifica **solo** los ficheros que pide la tarea.
-- Marca la tarea como `[X]` en `tasks.md`.
+- Marca la tarea como `[X]` en `TASKS.md`.
 - Añade una línea en `CHANGELOG.md`, sección `[Unreleased]` (desde que existe, tarea T003).
 
 ### Paso 4 · Comprueba en local
-Ejecuta las comprobaciones que ya existan (ver [`quickstart.md` §3](specs/001-archifact-skill/quickstart.md#3-validar-el-repositorio-tras-t014)). Todas deben terminar sin errores.
+Ejecuta las comprobaciones que ya existan (ver [`QUICKSTART.md` §3](specs/001-archifact-skill/QUICKSTART.md#3-validar-el-repositorio-tras-t014)). Todas deben terminar sin errores.
 
 ### Paso 5 · Haz el commit y súbelo
 
@@ -126,7 +126,7 @@ git push -u origin <tipo>/<id>-<descripcion>
 ### Paso 6 · Abre la pull request
 1. Base: `main`. Comparar: tu rama.
 2. Título: igual que el mensaje del commit. Ejemplo: `docs(T002): crear LICENSE`.
-3. Descripción: rellena la plantilla [`.github/pull_request_template.md`](.github/pull_request_template.md).
+3. Descripción: rellena la plantilla [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md).
 
 ### Paso 7 · Espera la revisión
 - Si la persona pide cambios, haz commits nuevos **en la misma rama** y súbelos con `git push`.
@@ -176,13 +176,13 @@ Se usa el estándar [Conventional Commits](https://www.conventionalcommits.org).
 
 ---
 
-## 7. Cambios que no están en `tasks.md`
+## 7. Cambios que no están en `TASKS.md`
 
 Siguen el mismo flujo de ramas. Antes, clasifícalos:
 
 | Situación | Qué hacer primero | Tipo de rama |
 |---|---|---|
-| Cambia lo que hace la skill | Actualiza `spec.md`, `plan.md` y `tasks.md` en una PR propia (principio VIII) | `docs/spec-<descripcion>` |
+| Cambia lo que hace la skill | Actualiza `SPEC.md`, `PLAN.md` y `TASKS.md` en una PR propia (principio VIII) | `docs/spec-<descripcion>` |
 | Corrige un error | Abre un issue y crea un caso de prueba que lo reproduzca ([§9.3](#93-corregir-una-recomendación-errónea)) | `fix/issue-<n>-<descripcion>` |
 | Solo mejora la documentación | Nada | `docs/<descripcion>` |
 | Funcionalidad nueva grande (MCP, móvil…) | Crea `specs/<NNN>-<nombre>/` con su propia especificación | `docs/spec-<NNN>-<nombre>` |
@@ -198,7 +198,7 @@ Siguen el mismo flujo de ramas. Antes, clasifícalos:
 |---|---|---|
 | MAYOR | Cambia el flujo de la skill o el formato del informe | Una sección nueva en el informe |
 | MENOR | Se añade una ficha | Ficha `dotnet` |
-| PARCHE | Se corrige o actualiza una ficha existente | Nueva versión de Django en `django.md` |
+| PARCHE | Se corrige o actualiza una ficha existente | Nueva versión de Django en `DJANGO.md` |
 
 Para publicar una versión: una PR `chore/release-<versión>` que mueve `[Unreleased]` a `[<versión>]`. Después del merge, la persona crea la etiqueta `v<versión>` y la release en GitHub.
 
@@ -207,22 +207,22 @@ Para publicar una versión: una PR `chore/release-<versión>` que mueve `[Unrele
 ## 9. Recetas de mantenimiento
 
 Cada receta se hace en su propia rama, siguiendo [§4](#4-flujo-de-trabajo-por-ramas).
-Los límites de antigüedad de cada tipo de ficha están en [`data-model.md` §4](specs/001-archifact-skill/data-model.md#4-fichas).
+Los límites de antigüedad de cada tipo de ficha están en [`DATA-MODEL.md` §4](specs/001-archifact-skill/DATA-MODEL.md#4-fichas).
 
 ### 9.1 Añadir un stack
 1. Crea la rama `feat/add-stack-<id>`.
-2. Copia `skills/archifact/references/stacks/_template.md` a `stacks/<id>.md`.
+2. Copia `skills/archifact/references/stacks/_TEMPLATE.md` a `stacks/<ID>.md`.
 3. Rellénalo consultando la documentación oficial y cítala en `sources`.
-4. Añade su línea en `stacks/_index.md`.
-5. Crea 1 caso de prueba que lo use (formato en [`contracts/eval-case.md`](specs/001-archifact-skill/contracts/eval-case.md)).
+4. Añade su línea en `stacks/_INDEX.md`.
+5. Crea 1 caso de prueba que lo use (formato en [`contracts/EVAL-CASE.md`](specs/001-archifact-skill/contracts/EVAL-CASE.md)).
 6. Ejecuta los evals y comprueba que el acierto no baja.
 7. Añade la línea al CHANGELOG y abre la PR.
 
 ### 9.2 Añadir una arquitectura
 1. Crea la rama `feat/add-architecture-<id>`.
-2. Copia `architectures/_template.md` a `architectures/<capa>/<id>.md` y rellénalo.
-3. Añádela a `architectures/_index.md`.
-4. Añade su columna en la matriz de `references/workflow/2-decision.md`.
+2. Copia `architectures/_TEMPLATE.md` a `architectures/<capa>/<ID>.md` y rellénalo.
+3. Añádela a `architectures/_INDEX.md`.
+4. Añade su columna en la matriz de `references/workflow/2-DECISION.md`.
 5. Crea 1 caso de prueba en el que deba ganar.
 6. Ejecuta todos los evals y comprueba que no hay regresiones.
 7. Añade la línea al CHANGELOG y abre la PR.
@@ -242,4 +242,4 @@ Los límites de antigüedad de cada tipo de ficha están en [`data-model.md` §4
 4. Añade la línea al CHANGELOG y abre la PR.
 
 ### 9.5 Ejecutar los evals
-Ver [`quickstart.md` §5](specs/001-archifact-skill/quickstart.md#5-ejecutar-los-evals-tras-t029).
+Ver [`QUICKSTART.md` §5](specs/001-archifact-skill/QUICKSTART.md#5-ejecutar-los-evals-tras-t029).

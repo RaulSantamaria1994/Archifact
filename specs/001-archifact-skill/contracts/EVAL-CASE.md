@@ -1,7 +1,7 @@
 # Contrato: caso de prueba (eval)
 
 **Ruta:** `skills/archifact/evals/<id>/` · **Formato:** el que leen `claude plugin eval` y `skill-creator`.
-El `<id>` es el del escenario de aceptación de [`spec.md`](../spec.md).
+El `<id>` es el del escenario de aceptación de [`SPEC.md`](../SPEC.md).
 
 ## Estructura
 
@@ -13,6 +13,8 @@ evals/<id>/
     ├── 01-<descripcion>.md     Específicos del caso: 01–89
     └── 90-<descripcion>.md     Comunes: 90–93
 ```
+
+> **Excepción de nombres:** estos ficheros van en minúsculas, aunque sean `.md`. Su nombre lo fija `claude plugin eval` ([constitución §5.1](../../../.specify/memory/CONSTITUTION.md#51-nombres)).
 
 ## `prompt.md`
 
@@ -48,7 +50,7 @@ expected_outcome: |
 |---|---|
 | `schema_version` | Exactamente `"1.1"`, con comillas |
 | `name` | Igual al nombre de la carpeta (V-09) |
-| `expected_outcome` | Amplía la columna "Entonces" del escenario de `spec.md` |
+| `expected_outcome` | Amplía la columna "Entonces" del escenario de `SPEC.md` |
 
 ## Graders
 
@@ -75,4 +77,4 @@ Recomienda un monolito (por capas o modular) como arquitectura de despliegue.
 | `92-report-length.md` | El informe tiene 300 líneas o menos. |
 | `93-max-ten-references.md` | La ejecución lee como máximo 10 ficheros de `references/`. |
 
-**Regla:** ningún grader usa palabras vagas ([constitución §4](../../../.specify/memory/constitution.md#4-reglas-de-redacción)).
+**Regla:** ningún grader usa palabras vagas ([constitución §4](../../../.specify/memory/CONSTITUTION.md#4-reglas-de-redacción)).

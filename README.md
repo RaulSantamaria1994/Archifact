@@ -5,7 +5,7 @@ Describes tu proyecto y recibes la arquitectura de cada capa, la estructura de c
 
 ## Estado
 
-🟡 **En especificación.** Todavía no hay código. Las tareas están en [`tasks.md`](specs/001-archifact-skill/tasks.md).
+🟡 **En especificación.** Todavía no hay código. Las tareas están en [`TASKS.md`](specs/001-archifact-skill/TASKS.md).
 
 ## Documentación
 
@@ -18,15 +18,15 @@ El proyecto sigue estándares abiertos de desarrollo con IA:
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Instrucciones para agentes de IA: orden de lectura y protocolo |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Flujo de ramas, pull requests y recetas de mantenimiento |
-| [`.specify/memory/constitution.md`](.specify/memory/constitution.md) | Reglas no negociables |
-| [`spec.md`](specs/001-archifact-skill/spec.md) | Qué hace la skill y por qué |
-| [`plan.md`](specs/001-archifact-skill/plan.md) | Cómo se construye |
-| [`data-model.md`](specs/001-archifact-skill/data-model.md) | Entidades y reglas de validación |
+| [`.specify/memory/CONSTITUTION.md`](.specify/memory/CONSTITUTION.md) | Reglas no negociables |
+| [`SPEC.md`](specs/001-archifact-skill/SPEC.md) | Qué hace la skill y por qué |
+| [`PLAN.md`](specs/001-archifact-skill/PLAN.md) | Cómo se construye |
+| [`DATA-MODEL.md`](specs/001-archifact-skill/DATA-MODEL.md) | Entidades y reglas de validación |
 | [`contracts/`](specs/001-archifact-skill/contracts/) | Formato exacto de cada tipo de fichero |
-| [`research.md`](specs/001-archifact-skill/research.md) | Decisiones tomadas y su motivo |
-| [`tasks.md`](specs/001-archifact-skill/tasks.md) | Tareas en orden |
-| [`quickstart.md`](specs/001-archifact-skill/quickstart.md) | Cómo probarla |
-| [`docs/glossary.md`](docs/glossary.md) | Definiciones de términos |
+| [`RESEARCH.md`](specs/001-archifact-skill/RESEARCH.md) | Decisiones tomadas y su motivo |
+| [`TASKS.md`](specs/001-archifact-skill/TASKS.md) | Tareas en orden |
+| [`QUICKSTART.md`](specs/001-archifact-skill/QUICKSTART.md) | Cómo probarla |
+| [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | Definiciones de términos |
 
 ## Flujo de trabajo
 
@@ -38,7 +38,7 @@ El procedimiento completo está en [`CONTRIBUTING.md`](CONTRIBUTING.md).
 | Si eres… | Empieza por |
 |---|---|
 | Un agente de IA | [`AGENTS.md`](AGENTS.md) §1: orden de lectura obligatorio |
-| Una persona | Este README → [constitución](.specify/memory/constitution.md) → [`spec.md`](specs/001-archifact-skill/spec.md) → [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| Una persona | Este README → [constitución](.specify/memory/CONSTITUTION.md) → [`SPEC.md`](specs/001-archifact-skill/SPEC.md) → [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 ## Licencia
 

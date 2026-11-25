@@ -89,7 +89,7 @@ Abre Claude Code y prueba estos 3 escenarios:
 
 ## 5. Ejecutar los evals (tras T029)
 
-**Opción A: con la skill `skill-creator`** (la que usa `tasks.md`). Pide a Claude Code:
+**Opción A: con la skill `skill-creator`** (la que usa `TASKS.md`). Pide a Claude Code:
 
 ```text
 Usa skill-creator para ejecutar los evals de skills/archifact con y sin la skill.

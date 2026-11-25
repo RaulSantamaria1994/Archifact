@@ -15,11 +15,11 @@ Si necesitas un término que no está, añádelo en su posición.
 | **Capa** | Cada decisión de arquitectura que toma la skill: despliegue, organización del código y frontend. |
 | **Caso de prueba (eval)** | Carpeta con un prompt de ejemplo y la descripción del resultado correcto. Mide si la skill responde bien. |
 | **CHANGELOG** | Fichero `CHANGELOG.md` con la lista de cambios de cada versión. |
-| **Checkpoint 🛑** | Punto de `tasks.md` en el que la IA para hasta que una persona escribe "aprobado". |
+| **Checkpoint 🛑** | Punto de `TASKS.md` en el que la IA para hasta que una persona escribe "aprobado". |
 | **CI** (integración continua) | Comprobaciones automáticas que GitHub ejecuta en cada pull request. |
 | **Commit** | Conjunto de cambios guardado en git, con un mensaje que lo describe. |
 | **Complejidad (1–5)** | Dificultad de una arquitectura: 1 = muy baja, 2 = baja, 3 = media, 4 = alta, 5 = muy alta. |
-| **Constitución** | Fichero `.specify/memory/constitution.md` con las reglas no negociables del proyecto. |
+| **Constitución** | Fichero `.specify/memory/CONSTITUTION.md` con las reglas no negociables del proyecto. |
 | **Contexto (ventana de contexto)** | Texto que el modelo de IA tiene cargado mientras trabaja. Cuanto menos ocupe, más rápido y barato es. |
 | **Contrato** | Fichero de `contracts/` que define el formato exacto de un tipo de fichero. |
 | **Conventional Commits** | Estándar para escribir mensajes de commit: `<tipo>(<id>): <descripción>`. Ejemplo: `docs(T002): crear LICENSE`. |
@@ -33,7 +33,7 @@ Si necesitas un término que no está, añádelo en su posición.
 | **Grader** | Fichero con una afirmación comprobable sobre el resultado de un caso de prueba. Pasa o falla. |
 | **Historia de usuario (US)** | Funcionalidad descrita desde el punto de vista de quien la usa, con su prioridad (P1, P2, P3). |
 | **Idiomático** | La forma natural y recomendada de hacer algo en un framework concreto. |
-| **Informe** | Respuesta final de la skill. Su formato está en `contracts/report.md`. |
+| **Informe** | Respuesta final de la skill. Su formato está en `contracts/REPORT.md`. |
 | **Linter** | Programa que revisa el código y avisa de errores de estilo o de calidad. Usamos `ruff`. |
 | **Markdown** | Formato de texto con marcas sencillas (`#` para títulos, `-` para listas). |
 | **MCP** (Model Context Protocol) | Protocolo para que un asistente de IA use herramientas externas. Llegará en la especificación 002. |
@@ -55,7 +55,7 @@ Si necesitas un término que no está, añádelo en su posición.
 | **SemVer** | Formato de versión `MAYOR.MENOR.PARCHE`, por ejemplo `1.2.0`. |
 | **Skill** | Carpeta con instrucciones (`SKILL.md`) y ficheros de apoyo que Claude carga cuando la tarea lo requiere. |
 | **Sobreingeniería** | Recomendar una solución más compleja de lo que el proyecto necesita. |
-| **Spec Kit** | Herramienta y estructura de GitHub para Spec-Driven Development: `constitution.md`, `spec.md`, `plan.md`, `tasks.md`. |
+| **Spec Kit** | Herramienta y estructura de GitHub para Spec-Driven Development: `CONSTITUTION.md`, `SPEC.md`, `PLAN.md`, `TASKS.md`. |
 | **Squash and merge** | Forma de merge que junta todos los commits de una PR en uno solo dentro de `main`. |
 | **Stack** | Lenguaje y framework con los que se construye el proyecto. Ejemplo: Python + Django. |
 | **Tarea `[P]`** | Tarea que se puede hacer en paralelo con otras `[P]` de la misma fase. |

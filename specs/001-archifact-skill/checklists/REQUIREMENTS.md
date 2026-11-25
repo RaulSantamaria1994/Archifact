@@ -1,6 +1,6 @@
 # Checklist de calidad de la especificación
 
-**Especificación:** [`spec.md`](../spec.md) · **Revisada:** 2026-11-25
+**Especificación:** [`SPEC.md`](../SPEC.md) · **Revisada:** 2026-11-25
 
 ## Calidad del contenido
 - [X] No contiene detalles de implementación (lenguajes de las herramientas, estructura de ficheros de la skill).

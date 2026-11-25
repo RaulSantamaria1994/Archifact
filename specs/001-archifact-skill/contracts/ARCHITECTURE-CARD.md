@@ -1,12 +1,12 @@
 # Contrato: ficha de arquitectura
 
-**Ruta:** `skills/archifact/references/architectures/<capa>/<id>.md` · **Máximo:** 120 líneas · **Plantilla:** `architectures/_template.md`
+**Ruta:** `skills/archifact/references/architectures/<capa>/<ID>.md` · **Máximo:** 120 líneas · **Plantilla:** `architectures/_TEMPLATE.md`
 
 ## Frontmatter
 
 | Campo | Tipo | Obligatorio | Regla |
 |---|---|---|---|
-| `id` | texto | Sí | Igual al nombre del fichero (V-02) |
+| `id` | texto | Sí | Minúsculas y guiones. El nombre del fichero es este `id` en mayúsculas (V-02) |
 | `name` | texto | Sí | Nombre en español |
 | `layer` | texto | Sí | `deployment`, `code` o `frontend`; coincide con la carpeta |
 | `complexity` | entero | Sí | 1–5 |

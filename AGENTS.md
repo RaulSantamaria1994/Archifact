@@ -10,9 +10,9 @@ Lee estos ficheros **en este orden**, completos, al inicio de cada sesión. Tamb
 | # | Fichero | Para qué |
 |---|---|---|
 | 1 | `AGENTS.md` | Este protocolo |
-| 2 | `.specify/memory/constitution.md` | Reglas no negociables |
+| 2 | `.specify/memory/CONSTITUTION.md` | Reglas no negociables |
 | 3 | `CONTRIBUTING.md` | Flujo de ramas, commits y pull requests |
-| 4 | `specs/001-archifact-skill/tasks.md` | Estado del trabajo y siguiente tarea |
+| 4 | `specs/001-archifact-skill/TASKS.md` | Estado del trabajo y siguiente tarea |
 
 **Fuente de verdad del estado:** la rama `main` de GitHub y las pull requests abiertas. **NO DEBES** fiarte de la memoria de la conversación ni de un resumen.
 
@@ -20,8 +20,8 @@ Lee estos ficheros **en este orden**, completos, al inicio de cada sesión. Tamb
 
 1. **Hay ambigüedad, contradicción o falta información** → para y pregunta a la persona.
 2. **Hay una PR tuya abierta** → lee sus comentarios, aplica los cambios en esa misma rama y espera el merge. No empieces otra tarea.
-3. **La persona pide algo que no está en `tasks.md`** → clasifícalo con `CONTRIBUTING.md` §7 y sigue ese camino.
-4. **En cualquier otro caso** → actualiza `main` y toma la primera tarea `[ ]` de `tasks.md`, de arriba abajo, cuyas fases previas estén completas.
+3. **La persona pide algo que no está en `TASKS.md`** → clasifícalo con `CONTRIBUTING.md` §7 y sigue ese camino.
+4. **En cualquier otro caso** → actualiza `main` y toma la primera tarea `[ ]` de `TASKS.md`, de arriba abajo, cuyas fases previas estén completas.
 
 ## 3. Qué leer para cada tarea
 
@@ -30,14 +30,14 @@ Después del paso 1, lee **solo** lo que necesite la tarea:
 | La tarea… | Lee además |
 |---|---|
 | Cita un contrato (`contracts/…`) | Ese contrato |
-| Cita una sección (`plan.md §4.2`, `data-model.md §1`…) | Esa sección |
-| Crea o cambia una ficha | Su contrato, su plantilla `_template.md` y la ficha piloto del mismo tipo |
-| Crea casos de prueba | `contracts/eval-case.md` y los escenarios de `spec.md` |
+| Cita una sección (`PLAN.md §4.2`, `DATA-MODEL.md §1`…) | Esa sección |
+| Crea o cambia una ficha | Su contrato, su plantilla `_TEMPLATE.md` y la ficha piloto del mismo tipo |
+| Crea casos de prueba | `contracts/EVAL-CASE.md` y los escenarios de `SPEC.md` |
 | Cambia código Python | La constitución §6 y los tests existentes |
-| Cambia la especificación | `spec.md`, `plan.md` y `checklists/requirements.md` |
-| Usa un término que no conoces | `docs/glossary.md` |
+| Cambia la especificación | `SPEC.md`, `PLAN.md` y `checklists/REQUIREMENTS.md` |
+| Usa un término que no conoces | `docs/GLOSSARY.md` |
 
-`research.md` solo se lee si la tarea pregunta por el motivo de una decisión.
+`RESEARCH.md` solo se lee si la tarea pregunta por el motivo de una decisión.
 
 ## 4. Flujo de cada tarea
 
@@ -45,7 +45,7 @@ El detalle, con comandos, está en `CONTRIBUTING.md` §4.
 
 1. Actualiza `main` y crea la rama `<tipo>/<id>-<descripcion>`.
 2. Modifica **solo** los ficheros que nombra la tarea.
-3. Marca la tarea `[X]` en `tasks.md` y añade su línea al `CHANGELOG.md`.
+3. Marca la tarea `[X]` en `TASKS.md` y añade su línea al `CHANGELOG.md`.
 4. Ejecuta las comprobaciones locales (§5).
 5. Haz el commit `<tipo>(<id>): <descripción>` y sube la rama.
 6. Abre la PR hacia `main` con la plantilla. En tareas 🛑, explica qué debe aprobar la persona.
@@ -79,3 +79,4 @@ Ejecuta solo los que ya existan.
 - Modificar ficheros que la tarea no nombra.
 - Escribir versiones o librerías de memoria: consulta la documentación oficial.
 - Saltarte un checkpoint 🛑.
+- Crear un fichero `.md` con el nombre en minúsculas, salvo las excepciones de la constitución §5.1.
