@@ -46,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Run of the 13 story-1 and story-2 eval cases with and without the skill; reports live in the local workspace `skills/archifact-workspace/iteration-3/` and are not versioned (T038). SC-004 is met (2/2 imposed cases). Story 1 stays above SC-001, SC-002 and SC-003.
 - 2 test cases of story 3 in `skills/archifact/evals/`: `vague-description-asks-questions` (3 specific graders, no common graders) and `unknown-values-uses-defaults` (3 specific graders and the 4 common graders) (T039).
 - Interview rules in `references/workflow/1-INTERVIEW.md`: ask missing critical drivers, at most 5 questions per round and 2 rounds, and declared default values (T040).
+- Run of the 15 story-1, 2 and 3 eval cases with and without the skill; reports live in the local workspace `skills/archifact-workspace/iteration-4/` and are not versioned (T041). SC-005 is met (the vague case asks before recommending). Story 1 stays above SC-001, SC-002 and SC-003. Story 2 stays at SC-004. "I do not have a deadline" now uses D06 = 3–12 months.
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).

@@ -59,10 +59,15 @@ Fill every driver you can from the description before you ask.
 |---|---|
 | The description gives a value | Use it. Origin: `user`. |
 | The user says they do not know | Use the default of that driver. Origin: `assumed`. Do not ask it again. |
+| The user has no deadline or no estimate | Use the default. Origin: `assumed`. Do not ask. |
 | A non-critical driver has no value | Use the default. Origin: `assumed`. Do not ask. |
 | A critical driver has no value | Ask. Do not write the report in that message. |
 
 Critical drivers: D01, D02, D03, D05 and D06.
+
+**Example.** The user says "I do not have a deadline for the first version."
+This is unknown. It is not D06 = more than 12 months.
+Use D06 = 3–12 months. Origin: `assumed`. List it in "Assumptions".
 
 If 0 critical drivers are missing, skip questions and build the profile.
 

@@ -128,7 +128,7 @@
 
 - [X] T039 [US3] 🛑 Create the 2 cases of story 3. `vague-description-asks-questions` does not have the common graders.
 - [X] T040 [US3] Add the interview rules to `references/workflow/1-INTERVIEW.md`: ask the critical drivers, at most 5 questions per round and 2 rounds, and declared default values (FR-003, FR-004)
-- [ ] T041 [US3] Run the cases of stories 1, 2 and 3. Iterate until SC-005 is met without regressions.
+- [X] T041 [US3] Run the cases of stories 1, 2 and 3. Iterate until SC-005 is met without regressions.
 
 **Checkpoint:** stories 1 to 3 work.
 
