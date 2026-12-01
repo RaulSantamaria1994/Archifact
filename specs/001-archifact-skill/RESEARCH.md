@@ -24,9 +24,9 @@ Each decision follows the format: **Decision**, **Reason** and **Discarded alter
 - **Discarded alternatives:** only `CLAUDE.md`, which leaves out other agents; duplicating the content in both files, which breaks principle XII.
 
 ### R-03 · The skill first, the MCP later
-- **Decision:** specification 001 is the skill. The MCP will be specification 002.
+- **Decision:** specification 001 is the skill and runs on any Agent Skills host. The MCP will be specification 002 and will serve any MCP client.
 - **Reason:** the skill is built and validated sooner. The MCP will reuse the cards and the matrix.
-- **Discarded alternatives:** starting with the MCP, which requires code and maintenance from day one.
+- **Discarded alternatives:** starting with the MCP, which requires code and maintenance from day one. Starting as a Claude-only skill, which leaves out other hosts.
 
 ### R-04 · Knowledge format
 - **Decision:** Markdown with YAML frontmatter.
