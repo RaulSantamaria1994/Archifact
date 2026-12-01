@@ -99,7 +99,7 @@
 **Implementation**
 - [X] T030 [P] [US1] Create the other 7 cards of `references/stacks/` with the same format as `FASTAPI.md`
 - [X] T031 [US1] Add the 8 cards to `references/stacks/_INDEX.md`
-- [ ] T032 [US1] Complete the special cases "stack without a card" (FR-011) and "out of scope" in `SKILL.md`
+- [X] T032 [US1] Complete the special cases "stack without a card" (FR-011) and "out of scope" in `SKILL.md`
 
 **Evaluation**
 - [ ] T033 [US1] Run the 11 cases with `skill-creator`, with and without the skill (1 run per case). Save them in `skills/archifact-workspace/iteration-1/`, with `timing.json`. This task does not change versioned files: its PR only marks the task and summarizes the results.

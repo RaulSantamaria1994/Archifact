@@ -52,12 +52,34 @@ Follow these 6 steps in order. Read only the files that each step names: one run
 
 ## Special cases
 
-| Case | What to do |
+Apply the first matching case. Then continue the workflow.
+
+| Case | When |
 |---|---|
-| Stack without a card | Say that there is no card for that stack. Apply the general principles and the architecture cards, and add a warning in "Risks and warnings". |
-| Out of scope (mobile, data and AI) | Say that this version does not cover it. Apply the general principles and add a warning in "Risks and warnings". |
-| Incompatible constraints | Ask which constraint rules. Do not recommend until the user answers. Example: "only AWS" and "only Azure". |
-| Outdated card | Compare `last_reviewed` with today. Warn in "Risks and warnings" when a card is older than its limit: architecture 365 days, stack 90 days, technology 180 days. |
+| Stack without a card | No row of `references/stacks/_INDEX.md` matches the stack name (`id` or `Name`, ignore letter case) |
+| Out of scope | The request is about mobile, or about data and AI |
+| Incompatible constraints | Two constraints cannot both be true |
+| Outdated card | A card in use is older than its age limit |
+
+**Stack without a card (FR-011).** Keep the user's stack. Do not switch to a stack that has a card.
+
+1. State in "Recommendation" that there is no card for that stack.
+2. Continue steps 1 to 4 of the workflow.
+3. Skip `references/stacks/<ID>.md`. Do not invent a folder tree for that stack.
+4. For "Folder structure", use the trees in the winning architecture cards.
+5. For "Technologies", "Enforcing the architecture" and "Performance", use at most 2 technology cards and the architecture cards.
+6. Warn in "Risks and warnings" that folders and libraries are generic because the stack has no card.
+
+**Out of scope.** This version does not cover mobile (Flutter, Android, iOS, React Native) or data and AI (RAG, pipelines).
+
+1. State that this version does not cover that topic.
+2. If the user also described a web or API product, continue the workflow for that part.
+3. Apply the principles and the architecture cards. Do not invent mobile or data/AI structures.
+4. Warn in "Risks and warnings" and name the out-of-scope topic.
+
+**Incompatible constraints.** Ask which constraint rules. Do not recommend until the user answers. Example: "only AWS" and "only Azure".
+
+**Outdated card.** Compare `last_reviewed` with today. Warn in "Risks and warnings" when a card is older than its limit: architecture 365 days, stack 90 days, technology 180 days.
 
 ## Reference map
 
