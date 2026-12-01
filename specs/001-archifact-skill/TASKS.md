@@ -152,8 +152,8 @@
 
 **Independent test:** the 3 scenarios of story 5 pass. They are `pytest` tests and a manual test, not evals.
 
-- [ ] T047 [US5] Write `tools/tests/test_check_freshness.py` (scenario `freshness-detects-old-card` and the 3 age limits). Check that they fail.
-- [ ] T048 [US5] Implement `tools/check_freshness.py` until the tests of T047 pass. Exit code `1` if there are outdated cards.
+- [X] T047 [US5] Write `tools/tests/test_check_freshness.py` (scenario `freshness-detects-old-card` and the 3 age limits). Check that they fail.
+- [X] T048 [US5] Implement `tools/check_freshness.py` until the tests of T047 pass. Exit code `1` if there are outdated cards.
 - [ ] T049 [P] [US5] Add the `validator-reports-missing-field` scenario to `tools/tests/test_validate_references.py`, if T013 does not cover it yet
 - [ ] T050 [P] [US5] Create `.github/workflows/freshness.yml`: on day 1 of each month it runs `check_freshness.py` and, if it fails, opens an issue with the list
 - [ ] T051 [P] [US5] Create `.github/ISSUE_TEMPLATE/NEW-STACK.md`, `KNOWLEDGE-UPDATE.md` and `WRONG-RECOMMENDATION.md` (the last one asks for the prompt, the answer received and the expected answer)
