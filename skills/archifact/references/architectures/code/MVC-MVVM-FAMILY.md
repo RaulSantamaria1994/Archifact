@@ -7,8 +7,8 @@ team_size: "1-30"
 last_reviewed: 2026-12-01
 sources:
   - https://martinfowler.com/eaaDev/uiArchs.html
-related: [layered]
-evolves_to: []
+related: [layered, feature-sliced-design, state-management]
+evolves_to: [layered, hexagonal]
 ---
 
 # MVC, MVP and MVVM
@@ -46,7 +46,7 @@ They differ in who handles the user actions: a controller (MVC), a presenter (MV
 ## Works well with
 
 - [layered](LAYERED.md): MVC, MVP or MVVM organize its presentation layer.
-- `feature-sliced-design` and `state-management` (frontend layer): the structure of a large frontend.
+- [feature-sliced-design](../frontend/FEATURE-SLICED-DESIGN.md) and [state-management](../frontend/STATE-MANAGEMENT.md) (frontend layer): the structure of a large frontend.
 
 ## Signals to evolve
 

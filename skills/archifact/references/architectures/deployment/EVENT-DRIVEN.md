@@ -8,7 +8,7 @@ last_reviewed: 2026-12-01
 sources:
   - https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven
 related: [microservices, serverless, pipes-and-filters]
-evolves_to: []
+evolves_to: [modular-monolith]
 ---
 
 # Event-driven

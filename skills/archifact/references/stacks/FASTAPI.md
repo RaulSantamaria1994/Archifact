@@ -5,7 +5,7 @@ language: python
 kind: backend
 versions: "0.165.0 (requires Python 3.11 or later)"
 last_reviewed: 2026-12-01
-idiomatic_architectures: [modular-monolith]
+idiomatic_architectures: [layered-monolith, modular-monolith, layered, hexagonal]
 sources:
   - https://fastapi.tiangolo.com/tutorial/bigger-applications/
   - https://fastapi.tiangolo.com/tutorial/sql-databases/

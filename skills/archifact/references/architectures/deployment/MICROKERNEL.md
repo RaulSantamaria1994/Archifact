@@ -7,7 +7,7 @@ team_size: "1-30"
 last_reviewed: 2026-12-01
 sources:
   - https://www.oreilly.com/library/view/software-architecture-patterns/9781491971437/ch03.html
-related: [modular-monolith]
+related: [modular-monolith, hexagonal]
 evolves_to: [microservices]
 ---
 
@@ -47,7 +47,7 @@ The core defines how plug-ins connect; each plug-in is independent of the others
 ## Works well with
 
 - [modular-monolith](MODULAR-MONOLITH.md): each plug-in is a module with a clear boundary.
-- `hexagonal` (code layer): the plug-in contract works as a port.
+- [hexagonal](../code/HEXAGONAL.md) (code layer): the plug-in contract works as a port.
 
 ## Signals to evolve
 

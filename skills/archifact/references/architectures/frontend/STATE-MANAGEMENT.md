@@ -7,7 +7,7 @@ team_size: "1-500"
 last_reviewed: 2026-12-01
 sources:
   - https://tanstack.com/query/latest/docs/framework/react/guides/does-this-replace-client-state
-related: [rendering-strategies, feature-sliced-design]
+related: [rendering-strategies, feature-sliced-design, mvc-mvvm-family]
 evolves_to: [feature-sliced-design]
 ---
 

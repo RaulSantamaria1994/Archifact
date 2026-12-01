@@ -8,8 +8,8 @@ last_reviewed: 2026-12-01
 sources:
   - https://martinfowler.com/bliki/MonolithFirst.html
   - https://www.kamilgrzybek.com/blog/posts/modular-monolith-primer
-related: []
-evolves_to: []
+related: [layered-monolith, microservices, ddd, layered, hexagonal, vertical-slice]
+evolves_to: [microservices]
 ---
 
 # Modular monolith
@@ -49,9 +49,9 @@ Each module owns its data and exposes a small public interface. Other modules us
 
 ## Works well with
 
-- `ddd` (code layer): bounded contexts give the module boundaries.
-- `layered` or `hexagonal` (code layer): the internal structure of each module.
-- `vertical-slice` (code layer): when modules have many small, independent use cases.
+- [ddd](../code/DDD.md) (code layer): bounded contexts give the module boundaries.
+- [layered](../code/LAYERED.md) or [hexagonal](../code/HEXAGONAL.md) (code layer): the internal structure of each module.
+- [vertical-slice](../code/VERTICAL-SLICE.md) (code layer): when modules have many small, independent use cases.
 
 ## Signals to evolve
 

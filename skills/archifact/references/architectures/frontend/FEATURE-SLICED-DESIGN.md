@@ -7,7 +7,7 @@ team_size: "1-30"
 last_reviewed: 2026-12-01
 sources:
   - https://feature-sliced.design/docs/get-started/overview
-related: [rendering-strategies, state-management, micro-frontends]
+related: [rendering-strategies, state-management, micro-frontends, mvc-mvvm-family]
 evolves_to: [micro-frontends]
 ---
 

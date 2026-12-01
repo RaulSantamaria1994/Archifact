@@ -8,7 +8,7 @@ last_reviewed: 2026-12-01
 sources:
   - https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier
   - https://martinfowler.com/bliki/MonolithFirst.html
-related: [modular-monolith]
+related: [modular-monolith, layered, mvc-mvvm-family]
 evolves_to: [modular-monolith]
 ---
 
@@ -49,8 +49,8 @@ Each layer calls only the layer below it.
 ## Works well with
 
 - [modular-monolith](MODULAR-MONOLITH.md): the next step when business areas appear.
-- `layered` (code layer): the same layers, inside the code.
-- `mvc-mvvm-family` (code layer): the structure of the presentation layer.
+- [layered](../code/LAYERED.md) (code layer): the same layers, inside the code.
+- [mvc-mvvm-family](../code/MVC-MVVM-FAMILY.md) (code layer): the structure of the presentation layer.
 
 ## Signals to evolve
 

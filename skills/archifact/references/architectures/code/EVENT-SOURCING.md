@@ -8,7 +8,7 @@ last_reviewed: 2026-12-01
 sources:
   - https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing
 related: [cqrs, event-driven]
-evolves_to: []
+evolves_to: [cqrs]
 ---
 
 # Event sourcing

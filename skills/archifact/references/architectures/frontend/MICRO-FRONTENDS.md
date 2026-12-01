@@ -8,7 +8,7 @@ last_reviewed: 2026-12-01
 sources:
   - https://martinfowler.com/articles/micro-frontends.html
 related: [feature-sliced-design, bff, microservices]
-evolves_to: []
+evolves_to: [feature-sliced-design]
 ---
 
 # Micro-frontends
