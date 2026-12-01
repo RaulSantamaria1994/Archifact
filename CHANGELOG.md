@@ -62,6 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Trigger eval set `tests/trigger-queries.json`: 10 queries that must invoke the skill and 10 near-miss queries that must not (T054).
 
 ### Changed
+- `SKILL.md` description rewritten so vague "build an app" requests invoke the skill and near-miss queries do not (T055, SC-006 8/8 on held-out).
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
 - The repository does not include a `.gitignore`: exclusions are local (decision R-13, #4).
 - The whole repository is translated into English, and the language rules now require English (T004).

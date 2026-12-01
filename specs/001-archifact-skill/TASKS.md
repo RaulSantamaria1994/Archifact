@@ -167,7 +167,7 @@
 
 - [X] T053 🛑 Create 9 more cases to reach 25 (SC-009): first 1 for each stack and each deployment architecture that has no case yet. Add their scenario to `SPEC.md` first.
 - [X] T054 🛑 Create `tests/trigger-queries.json` with 20 queries: 10 that must trigger the skill and 10 edge cases that must not (example: "explain what CQRS is")
-- [ ] T055 Optimize the `description` of `SKILL.md` with the `skill-creator` optimizer (5 iterations) until SC-006 is met. Put the previous and the new version in the PR.
+- [X] T055 Optimize the `description` of `SKILL.md` with the `skill-creator` optimizer (5 iterations) until SC-006 is met. Put the previous and the new version in the PR.
 - [ ] T056 Final run: all the cases, 3 runs each. Check SC-001 to SC-009 and put the results table in the PR.
 - [ ] T057 [P] Create `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` following the official Claude Code plugin documentation. Test the installation.
 - [ ] T058 Package the `.skill` with the `skill-creator` script. Check that it does not include `evals/` or `archifact-workspace/`.
