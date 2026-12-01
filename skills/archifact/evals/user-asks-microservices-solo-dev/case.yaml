@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: user-asks-microservices-solo-dev
+expected_outcome: |
+  Uses microservices for the deployment layer because the user asked for them.
+  Shows the modular monolith as an alternative with its score. Explains in
+  "Risks and warnings" the cost of microservices for 1 developer.
