@@ -141,7 +141,7 @@ They apply to the documentation, the cards, `SKILL.md` and the report that the s
 2. Files longer than 100 lines have a table of contents at the beginning.
 3. Code blocks state the language.
 4. Internal links are relative.
-5. Tables have at most 6 columns.
+5. Tables have at most 6 columns. Exception: the tables of the decision matrix have 1 column per architecture of the layer (`DATA-MODEL.md` §5.1).
 
 ---
 
@@ -238,10 +238,11 @@ The full procedure is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md). Summary:
 2. Changing it requires a pull request that explains the reason and updates the affected documents.
 3. Constitution versioning: MAJOR = a principle is removed or redefined; MINOR = a principle or a rule is added; PATCH = clarifications.
 
-**Version:** 1.3.0 · **Ratified:** 2026-11-25 · **Last amended:** 2026-11-25
+**Version:** 1.3.1 · **Ratified:** 2026-11-25 · **Last amended:** 2026-12-01
 
 | Version | Change |
 |---|---|
+| 1.3.1 | The tables of the decision matrix are exempt from the 6-column limit (§5.3) |
 | 1.3.0 | All repository content in English, with an exception for FR-019 test data (§5.2) |
 | 1.2.0 | Markdown file names in uppercase (§5.1) |
 | 1.1.0 | Principle XIV (branch and pull request workflow) and fixed reading order in principle XIII |
