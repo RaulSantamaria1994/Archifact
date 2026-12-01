@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "archifact",
+  "description": "Archifact marketplace. One plugin: the architecture recommendation skill.",
+  "owner": {
+    "name": "RaulSantamaria1994",
+    "url": "https://github.com/RaulSantamaria1994"
+  },
+  "plugins": [
+    {
+      "name": "archifact",
+      "source": ".",
+      "description": "Recommends a software architecture per layer and adapts it to the stack. Claude Code plugin is one install path."
+    }
+  ]
+}
