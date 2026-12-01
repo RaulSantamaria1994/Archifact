@@ -11,6 +11,7 @@ Read this file in step 6 of `SKILL.md`. It defines the report that you deliver t
 5. Define every technical term of the report in "Terms used".
 6. If the product has no web interface (D01 = API), write "Not applicable" for the frontend layer.
 7. If D05 = more than 10,000, "Performance" names a cache for responses (a technology or a time to live) and horizontal scaling: several instances behind a load balancer.
+8. In "Technologies", every row names an alternative that is not the chosen technology. Do not write "—" or leave that cell empty.
 
 ## Template
 
@@ -37,7 +38,7 @@ Read this file in step 6 of `SKILL.md`. It defines the report that you deliver t
 <Tree of the stack, with a one-line comment per folder.>
 
 ## Technologies
-<Table: need | technology | [IMPOSED] or [SUGGESTED] | alternative.>
+<Table: need | technology | [IMPOSED] or [SUGGESTED] | alternative that is not the chosen one.>
 
 ## Enforcing the architecture
 <The tool that checks the boundaries, and 1 example rule.>

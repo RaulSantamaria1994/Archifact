@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 6 technology cards: messaging, caching, auth, hosting-deploy, observability and testing (T043).
 - The 7 technology cards listed in `references/technologies/_INDEX.md` (T044).
 - Rule 3 (no stack, FR-012) in `references/workflow/2-DECISION.md`: propose a stack from the index and justify it (T045).
+- Run of the 16 story-1 to 4 eval cases with and without the skill; reports live in the local workspace `skills/archifact-workspace/iteration-5/` and are not versioned (T046). The no-stack case passes. Stories 1 to 3 stay above SC-001 to SC-005. Every Technologies row now names an alternative.
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
