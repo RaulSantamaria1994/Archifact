@@ -34,4 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - D04 ("Known stack") is no longer scored: it only chooses the stack (new `PLAN.md` §4.3, FR-024 and decision R-14).
 - The decision matrix is created in T028 with all its values, not in T019 with `?` cells. V-10 only checks a file that has the `## Decision matrix` section.
 
+### Fixed
+- The validator found the matrix section when a sentence quoted `## Decision matrix`; it now needs the exact title line (T019).
+
 [Unreleased]: https://github.com/RaulSantamaria1994/Archifact/commits/main
