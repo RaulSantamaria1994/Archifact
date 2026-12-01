@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `references/workflow/2-DECISION.md`: layers, decision algorithm (steps 1 to 5), complexity table and stack choice (T019).
 - `references/workflow/3-REPORT.md`: report rules, the 15-section template and a short example (T020).
 - `assets/ADR-TEMPLATE.md`: ADR template with the sections Context, Decision, Alternatives and Consequences (T021).
+- `assets/C4-MERMAID-TEMPLATE.md`: Mermaid C4 context and container diagram templates (T022).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
