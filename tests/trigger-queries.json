@@ -1,0 +1,82 @@
+[
+  {
+    "query": "I'm building an online shop for my family's hardware store. We are two developers, we know Django and some React, about 300 products, launch in 3 months. How should I structure it?",
+    "should_trigger": true
+  },
+  {
+    "query": "ok so my team at Northwind (3 people) is doing a booking app for padel courts, we dont have a stack yet, launch in 4 months. what should we even use?",
+    "should_trigger": true
+  },
+  {
+    "query": "The company requires Angular on the frontend and Spring Boot on the backend for every new project. We are 5 people building a vacation-request app for 2,000 employees. What architecture do you recommend?",
+    "should_trigger": true
+  },
+  {
+    "query": "we have a public FastAPI at work (payments-api) that already sees more than 10k concurrent users. hexagonal or vertical slice? and how do we split the folders?",
+    "should_trigger": true
+  },
+  {
+    "query": "Recommend a deployment and code architecture for a B2B SaaS at Contoso: 6 developers, each client company has its own data, 12-month deadline.",
+    "should_trigger": true
+  },
+  {
+    "query": "our monolith at ledger-app has been around 8 years, java, 40 people, we want to modernize without a full rewrite. where do we start?",
+    "should_trigger": true
+  },
+  {
+    "query": "Next.js site for a cooking school: 2,000 public recipes plus a private homework area for students. How should I organize the folders?",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to build an app",
+    "should_trigger": true
+  },
+  {
+    "query": "realtime chat for our support team, presence indicators, 4 devs, we know NestJS. event-driven? microservices? need a folder tree tonight",
+    "should_trigger": true
+  },
+  {
+    "query": "We are 4 people on a Django inventory tool for 30 shops. Please include an ADR with the recommendation.",
+    "should_trigger": true
+  },
+  {
+    "query": "explain what CQRS is",
+    "should_trigger": false
+  },
+  {
+    "query": "What is the difference between hexagonal architecture and clean architecture? I have an exam on Friday.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a FastAPI path operation at GET /health that returns {\"status\": \"ok\"} for our payments-api repo.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our Django queryset in shops/views.py hits the database inside a for-loop over Order.objects.all(). How do I fix this N+1?",
+    "should_trigger": false
+  },
+  {
+    "query": "Should I put React or Vue on my CV if I only built tutorial apps? Recruiters keep asking for a frontend framework.",
+    "should_trigger": false
+  },
+  {
+    "query": "Review this NestJS pull request: BookingsService injects the TypeORM repository in the controller instead of the service. Is that a bug?",
+    "should_trigger": false
+  },
+  {
+    "query": "What is the current stable FastAPI version and the Python version it requires?",
+    "should_trigger": false
+  },
+  {
+    "query": "How do I deploy this Next.js app to Vercel? I already have the project in github.com/northwind/recipes and I need the exact CLI steps.",
+    "should_trigger": false
+  },
+  {
+    "query": "Implement CQRS in this existing Node service: add a command bus and a query bus in src/ and wire them to the current Express routes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain the C4 model and draw a context diagram for a retail bank. This is for a lunch-and-learn, not for a product we are building.",
+    "should_trigger": false
+  }
+]
