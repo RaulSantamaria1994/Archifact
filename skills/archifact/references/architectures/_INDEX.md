@@ -17,3 +17,8 @@
 | [ddd](code/DDD.md) | Domain-driven design | A business model split into bounded contexts with their own language |
 | [cqrs](code/CQRS.md) | CQRS | Separate models for the operations that write and the ones that read |
 | [event-sourcing](code/EVENT-SOURCING.md) | Event sourcing | State stored as an append-only list of events |
+| [rendering-strategies](frontend/RENDERING-STRATEGIES.md) | Rendering strategies | Where and when each page is built: server, build time or browser |
+| [feature-sliced-design](frontend/FEATURE-SLICED-DESIGN.md) | Feature-sliced design | Frontend code in standard layers, split into slices by business area |
+| [state-management](frontend/STATE-MANAGEMENT.md) | State management | Where each piece of frontend data lives: server cache, component, global store or URL |
+| [bff](frontend/BFF.md) | Backend for frontend (BFF) | One small backend per client type that shapes the data for that client |
+| [micro-frontends](frontend/MICRO-FRONTENDS.md) | Micro-frontends | A frontend split into applications that separate teams deploy on their own |
