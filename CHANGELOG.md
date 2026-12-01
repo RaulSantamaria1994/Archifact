@@ -62,6 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Trigger eval set `tests/trigger-queries.json`: 10 queries that must invoke the skill and 10 near-miss queries that must not (T054).
 
 ### Changed
+- Spec 001 is host-agnostic: any agent that loads Agent Skills. Specification 002 (MCP) targets any MCP client.
 - `SKILL.md` description rewritten so vague "build an app" requests invoke the skill and near-miss queries do not (T055, SC-006 8/8 on held-out).
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
 - The repository does not include a `.gitignore`: exclusions are local (decision R-13, #4).

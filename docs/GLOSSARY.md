@@ -30,18 +30,19 @@ If you need a term that is missing, add it in its position.
 | **Functional requirement (FR)** | Something the system MUST do. Example: FR-001. |
 | **Grader** | A file with a checkable statement about the result of a test case. It passes or fails. |
 | **Hard filter** | A rule that discards an architecture before scoring it, because it breaks a constraint. |
+| **Host** | An agent product that loads skills. Examples: Cursor, Claude Code, GitHub Copilot, Gemini CLI. |
 | **Idiomatic** | The natural and recommended way of doing something in a specific framework. |
 | **Layer** | Each architecture decision that the skill takes: deployment, code organization and frontend. |
 | **Linter** | A program that reviews the code and warns about style or quality errors. The project uses `ruff`. |
 | **Markdown** | A text format with simple marks (`#` for titles, `-` for lists). |
-| **MCP** (Model Context Protocol) | A protocol that lets an AI assistant use external tools. It arrives in specification 002. |
+| **MCP** (Model Context Protocol) | A protocol that lets an AI assistant use external tools. Specification 002 will serve any MCP client. |
 | **Merge** | Integrating the changes of one branch into another. Here it is always done with "Squash and merge" into `main`. |
 | **Mermaid** | A text language that turns into diagrams. |
 | **Microservices** | An architecture in which the system is split into small services that are deployed separately. |
 | **Monolith** | An architecture in which the whole system is deployed as a single application. |
 | **MVP** (minimum viable product) | The smallest version that already delivers value. Here it is user story 1. |
 | **Overengineering** | Recommending a solution that is more complex than the project needs. |
-| **Plugin** | A package that installs one or more skills in Claude Code. |
+| **Plugin** | A host-specific package that installs one or more skills. Claude Code uses `.claude-plugin/`. |
 | **Prompt** | The text that is sent to the AI model. |
 | **Pull request (PR)** | A proposal of changes on GitHub, to review them before joining them to the main branch. |
 | **pytest** | A Python tool to run tests. |
@@ -50,7 +51,7 @@ If you need a term that is missing, add it in its position.
 | **Ruleset** | A set of GitHub rules that protects a branch. Example: blocking direct pushes to `main`. |
 | **SDD** (Spec-Driven Development) | A way of working in which the specification is written first, then the plan, then the tasks and finally the code. |
 | **SemVer** | Version format `MAJOR.MINOR.PATCH`, for example `1.2.0`. |
-| **Skill** | A folder with instructions (`SKILL.md`) and support files that Claude loads when the task needs it. |
+| **Skill** | A folder with instructions (`SKILL.md`) and support files that an agent loads when the task needs it. |
 | **Software architecture** | The way a system is organized: which parts it is split into, what each part does and how they communicate. |
 | **Spec Kit** | GitHub tool and structure for Spec-Driven Development: `constitution`, `spec`, `plan`, `tasks`. |
 | **Squash and merge** | A type of merge that joins all the commits of a PR into a single commit in `main`. |
@@ -59,6 +60,6 @@ If you need a term that is missing, add it in its position.
 | **Task `[P]`** | A task that can be done in parallel with other `[P]` tasks of the same phase. |
 | **Token** | The unit of text that the model processes (about 3/4 of a word). It measures the cost of each run. |
 | **Trade-off** | What is gained and what is lost when choosing an option. |
-| **Trigger** | When Claude decides to use the skill based on what the user writes. It depends on the `description` field of `SKILL.md`. |
+| **Trigger** | When an agent decides to use the skill based on what the user writes. It depends on the `description` field of `SKILL.md`. |
 | **User story (US)** | A feature described from the point of view of the person who uses it, with its priority (P1, P2, P3). |
 | **YAML** | A text format for structured data (`key: value`). |

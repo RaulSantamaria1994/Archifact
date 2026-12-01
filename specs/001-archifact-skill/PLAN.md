@@ -27,13 +27,13 @@ Two Python tools validate the cards and detect the outdated ones. Quality is mea
 
 | Field | Value |
 |---|---|
-| **Project type** | Claude skill (Agent Skills standard) with maintenance tools |
+| **Project type** | Agent Skills skill with maintenance tools |
 | **Skill language** | Markdown with YAML frontmatter |
 | **Tools language** | Python 3.12 |
 | **Dependencies** | `PyYAML` (runtime); `pytest` and `ruff` (development) |
 | **Storage** | Files in the repository; no database |
-| **Testing** | Evals in the `claude plugin eval` format, run with the `skill-creator` skill; `pytest` for the tools |
-| **Platform** | Claude Code and claude.ai |
+| **Testing** | Evals in the `claude plugin eval` folder format; `pytest` for the tools. Trigger tests are host-agnostic. |
+| **Platform** | Any host that loads Agent Skills: Cursor, Claude Code, GitHub Copilot, Gemini CLI |
 | **Performance** | ≤ 10 files from `references/` per run; tokens ≤ +15 % between versions |
 | **Constraints** | Line limits of [constitution §7](../../.specify/memory/CONSTITUTION.md#7-measurable-limits) |
 | **Scope** | 20 architecture cards, 8 stack cards, 7 technology cards and ≥ 25 test cases |
@@ -216,7 +216,7 @@ All the evals run in each MINOR or MAJOR version.
 ### 7.1 Future specifications
 | Specification | Contents |
 |---|---|
-| `002-archifact-mcp` | MCP server with a deterministic decision engine |
+| `002-archifact-mcp` | MCP server with a deterministic decision engine, for any MCP client |
 | `003-mobile` | Mobile cards |
 | `004-data-ai` | Data and AI cards |
 | `005-more-stacks` | .NET, Go, Rails, Laravel, Express and Flask |

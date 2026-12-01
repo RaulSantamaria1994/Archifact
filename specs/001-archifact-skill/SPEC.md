@@ -178,7 +178,7 @@ Defined in [`DATA-MODEL.md`](DATA-MODEL.md): Driver, Constraint, Project profile
 | SC-003 | No overengineering | Cases `small-shop-django-react`, `internal-crud-dashboard`, `static-landing-page` and `b2b-saas-multitenant` that recommend an architecture with complexity ≥ 4 that the user did not ask for | 0 cases |
 | SC-004 | Respect for constraints | Story 2 cases that use what was imposed | 100 % |
 | SC-005 | Asks when data is missing | The `vague-description-asks-questions` case asks before recommending | 100 % |
-| SC-006 | Correct triggering | Hits in the held-out set of trigger queries | ≥ 90 % |
+| SC-006 | Correct triggering | Held-out trigger queries, scored from name and description only, on a host-agnostic agent | ≥ 90 % |
 | SC-007 | Controlled cost | Average tokens per run compared with the previous version | ≤ +15 % |
 | SC-008 | Simple maintenance | Files changed when adding a stack | Exactly 3 |
 | SC-009 | Coverage | Number of test cases | ≥ 25 |
@@ -188,7 +188,8 @@ Defined in [`DATA-MODEL.md`](DATA-MODEL.md): Driver, Constraint, Project profile
 ## 4. Assumptions
 
 - The user can describe their project but does not need to know about architecture.
-- The skill is used in Claude Code or in claude.ai.
+- Any host that loads Agent Skills (`SKILL.md`) can run the skill. Examples: Cursor, Claude Code, GitHub Copilot and Gemini CLI.
+- Specification 002 will expose the same knowledge as an MCP server for any MCP client.
 - The repository is maintained by a person who reviews the 🛑 checkpoints.
 - The cards are written by checking the official documentation of each technology.
 
@@ -202,5 +203,5 @@ Defined in [`DATA-MODEL.md`](DATA-MODEL.md): Driver, Constraint, Project profile
 | Data and AI (RAG, pipelines) | Specification `004` |
 | More stacks (.NET, Go, Rails, Laravel, Express, Flask) | Specification `005` |
 | Analysis of existing repositories | Specification `006` |
-| MCP server | Specification `002` |
+| MCP server for any MCP client | Specification `002` |
 | Generating code or estimating infrastructure costs | Not planned |
