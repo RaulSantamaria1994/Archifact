@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: nextjs-content-plus-app
+expected_outcome: |
+  Recommends mixed rendering: static generation (SSG) or incremental static
+  regeneration (ISR) for the public recipe pages, and server-side rendering
+  (SSR) or React Server Components (RSC) for the private area.

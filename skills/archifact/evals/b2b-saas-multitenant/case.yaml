@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: b2b-saas-multitenant
+expected_outcome: |
+  Recommends a modular monolith with 1 module per business area. Explains how
+  the data of each client company is kept separate. The code architecture is
+  layered or hexagonal (complexity 3 or less), not DDD, CQRS or event sourcing.

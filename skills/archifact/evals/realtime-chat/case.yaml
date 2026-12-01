@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: realtime-chat
+expected_outcome: |
+  Recommends an event-driven architecture for the messages and the online
+  status. Uses WebSockets to push the messages to the clients.

@@ -94,7 +94,7 @@
 **Independent test:** the 11 cases of story 1 meet SC-001, SC-002 and SC-003.
 
 **Test cases (first)**
-- [ ] T029 [US1] 🛑 Create the 11 cases of story 1 in `skills/archifact/evals/<id>/` following [`contracts/EVAL-CASE.md`](contracts/EVAL-CASE.md). In the PR, include a table with the case, a summary of the prompt and the `expected_outcome` for the person to review.
+- [X] T029 [US1] 🛑 Create the 11 cases of story 1 in `skills/archifact/evals/<id>/` following [`contracts/EVAL-CASE.md`](contracts/EVAL-CASE.md). In the PR, include a table with the case, a summary of the prompt and the `expected_outcome` for the person to review.
 
 **Implementation**
 - [ ] T030 [P] [US1] Create the other 7 cards of `references/stacks/` with the same format as `FASTAPI.md`

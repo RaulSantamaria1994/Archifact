@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: small-shop-django-react
+expected_outcome: |
+  Recommends a monolith (layered or modular) with Django and React. Does not
+  recommend microservices, CQRS or event sourcing. Includes the folder structure
+  with Django apps and the React one. States at least one measurable signal to
+  evolve.

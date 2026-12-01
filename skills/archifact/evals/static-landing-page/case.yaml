@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: static-landing-page
+expected_outcome: |
+  Recommends static site generation (SSG) for the 5 pages, without a backend
+  server, an API or a database. Uses Next.js.

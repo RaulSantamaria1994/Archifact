@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: high-traffic-public-api-fastapi
+expected_outcome: |
+  Recommends hexagonal or vertical slice for the code. Recommends a cache for
+  the responses and horizontal scaling. The frontend layer is "Not applicable".
