@@ -62,7 +62,7 @@
 - [X] T012 Create `tools/tests/fixtures/` with 1 valid and 1 invalid card per type, 1 valid and 1 invalid test case, and 1 valid and 1 invalid matrix
 - [X] T013 Write `tools/tests/test_validate_references.py` with at least 1 test per rule V-01 to V-11 ([`DATA-MODEL.md` §9](DATA-MODEL.md#9-validation-rules)). Check that all of them fail.
 - [X] T014 Implement `tools/validate_references.py` until all the tests of T013 pass
-- [ ] T015 Create `.github/workflows/validate.yml`: a job named `validate` that, on each PR to `main`, runs the validator, `ruff check`, `ruff format --check` and `pytest`
+- [X] T015 Create `.github/workflows/validate.yml`: a job named `validate` that, on each PR to `main`, runs the validator, `ruff check`, `ruff format --check` and `pytest`
 - [ ] T016 🛑 (person) Turn on the "Require status checks to pass" rule with the `validate` check in the `protect-main` ruleset ([`CONTRIBUTING.md` §2.2](../../CONTRIBUTING.md#22-protecting-main))
 
 **Skill**

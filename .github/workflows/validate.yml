@@ -1,0 +1,40 @@
+# Checks every pull request to main (task T015, CONTRIBUTING.md §6.1).
+# The job id "validate" is the status check that the protect-main ruleset requires (T016).
+name: validate
+
+on:
+  pull_request:
+    branches: [main]
+
+# The job only reads the repository.
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+
+      - name: Install the dependencies
+        run: pip install -r tools/requirements.txt
+
+      - name: Validate the references (V-01 to V-11)
+        run: python tools/validate_references.py
+
+      - name: Lint with ruff
+        run: ruff check .
+
+      - name: Check the format with ruff
+        run: ruff format --check .
+
+      - name: Run the tests
+        run: pytest
