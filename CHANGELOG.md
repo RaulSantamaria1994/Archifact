@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 1 test case of story 4 in `skills/archifact/evals/`: `no-stack-suggests-stack` (4 specific graders and the 4 common graders) (T042).
 - 6 technology cards: messaging, caching, auth, hosting-deploy, observability and testing (T043).
 - The 7 technology cards listed in `references/technologies/_INDEX.md` (T044).
+- Rule 3 (no stack, FR-012) in `references/workflow/2-DECISION.md`: propose a stack from the index and justify it (T045).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
