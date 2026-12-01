@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `assets/ADR-TEMPLATE.md`: ADR template with the sections Context, Decision, Alternatives and Consequences (T021).
 - `assets/C4-MERMAID-TEMPLATE.md`: Mermaid C4 context and container diagram templates (T022).
 - Pilot cards `MODULAR-MONOLITH.md`, `FASTAPI.md` and `DATABASES.md`, and the 3 `_INDEX.md` files (T023).
+- 6 deployment architecture cards: layered monolith, microservices, serverless, event-driven, microkernel, and pipes and filters (T024).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
