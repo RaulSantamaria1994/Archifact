@@ -77,6 +77,8 @@ tests/                   One folder per module, with pytest and TestClient
 - Create one database `engine` for the whole app, and one `Session` per request through a dependency.
 - Paginate every list with `offset` and `limit`. Example: return 20 rows per page.
 - Index the columns used in filters with `Field(index=True)`.
+- Cache GET responses. Name the cache (Redis) and a time to live in seconds. Example: 60 seconds for forecasts.
+- Run several FastAPI instances behind a load balancer when D05 is more than 10,000.
 
 ## Enforcing the boundaries
 

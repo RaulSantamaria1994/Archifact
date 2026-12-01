@@ -85,3 +85,13 @@ Then check for conflicts:
   - Example: D10 = yes (real time) and a stack without real-time support.
 
 If the chosen stack has no card, follow the special case "Stack without a card" of `SKILL.md`.
+
+## Extra rules
+
+Apply these after the score and the stack choice. They do not undo the hard filter.
+
+**High-traffic API (code).** If D01 = API and D05 = more than 10,000, choose `vertical-slice` or `hexagonal` for the code layer. Do not choose `layered`. Prefer `vertical-slice` when D02 is low or medium. Prefer `hexagonal` when D02 is high.
+
+**Real time.** If D10 = yes, recommend an event-driven path for live messages and presence: a message broker or a publish-subscribe system. Push those events to clients with WebSockets, or a library built on WebSockets. Write this in "Recommendation" even if the deployment winner is a monolith.
+
+**Existing system.** If the user has a live system they want to modernize or evolve, recommend the strangler fig pattern by that name. New parts replace old ones one at a time while the current system keeps running. Do not recommend a full rewrite of that live system.

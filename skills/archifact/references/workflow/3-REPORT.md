@@ -10,6 +10,7 @@ Read this file in step 6 of `SKILL.md`. It defines the report that you deliver t
 4. Write sentences of 25 words or fewer, with concrete numbers. Do not use vague words such as "maybe" or "usually".
 5. Define every technical term of the report in "Terms used".
 6. If the product has no web interface (D01 = API), write "Not applicable" for the frontend layer.
+7. If D05 = more than 10,000, "Performance" names a cache for responses (a technology or a time to live) and horizontal scaling: several instances behind a load balancer.
 
 ## Template
 
