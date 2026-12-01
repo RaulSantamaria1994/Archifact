@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Continuous integration: `.github/workflows/validate.yml` runs the validator, `ruff` and `pytest` on each pull request to `main` (T015).
 - `skills/archifact/SKILL.md`: purpose, principles, the 6-step workflow, special cases and reference map (T017).
 - `references/workflow/1-INTERVIEW.md`: drivers, constraints, profile template and an example (T018).
+- `references/workflow/2-DECISION.md`: layers, decision algorithm (steps 1 to 5), complexity table and stack choice (T019).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
