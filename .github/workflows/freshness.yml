@@ -1,0 +1,57 @@
+# Runs on day 1 of each month (task T050, FR-022).
+# If any card is older than its age limit, it opens an issue with the list.
+name: freshness
+
+on:
+  schedule:
+    # 07:17 UTC on day 1. Offset from :00 to avoid the GitHub Actions hourly load.
+    - cron: "17 7 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+
+      - name: Install the dependencies
+        run: pip install -r tools/requirements.txt
+
+      - name: Check the freshness of the cards
+        id: check
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python tools/check_freshness.py | tee outdated.txt
+
+      - name: Open an issue with the outdated cards
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          {
+            echo "The monthly freshness check found cards older than their age limit."
+            echo
+            echo "Age limits (DATA-MODEL.md section 4): architecture 365 days, stack 90 days, technology 180 days."
+            echo
+            echo '```'
+            cat outdated.txt
+            echo '```'
+            echo
+            echo "Review the sources and update last_reviewed. See CONTRIBUTING.md section 9.4."
+          } > "$RUNNER_TEMP/body.md"
+          month=$(date -u +%Y-%m)
+          gh issue create --title "Outdated knowledge cards ($month)" --body-file "$RUNNER_TEMP/body.md"
