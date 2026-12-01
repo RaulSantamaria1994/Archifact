@@ -82,12 +82,12 @@ def _check_matrix_section(relative: Path, title: str, lines: list[str]) -> list[
 
 
 def check_matrices(texts: dict[Path, str]) -> list[tuple[Path, str]]:
-    """Check the matrix in `texts` ({relative path: text}); return (path, message) pairs."""
+    """Check the matrix in `texts` ({relative path: text}); return (path, message) pairs.
+
+    A file without the `## Decision matrix` section is not checked: task T028 creates it.
+    """
     present = [relative for relative in MATRIX_FILES if relative in texts]
     with_matrix = [relative for relative in present if "## Decision matrix" in texts[relative]]
-    if present and not with_matrix:
-        message = "has no '## Decision matrix' section. Add it (DATA-MODEL.md §5.1)."
-        return [(present[0], message)]
     problems = []
     for relative in with_matrix:
         sections = _matrix_sections(texts[relative])

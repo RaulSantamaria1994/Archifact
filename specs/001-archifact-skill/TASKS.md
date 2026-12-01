@@ -68,7 +68,7 @@
 **Skill**
 - [ ] T017 Create `skills/archifact/SKILL.md` following [`contracts/SKILL-MD.md`](contracts/SKILL-MD.md)
 - [ ] T018 Create `references/workflow/1-INTERVIEW.md` with the driver table ([`DATA-MODEL.md` §1](DATA-MODEL.md#1-driver)), the constraints (§2), the profile template (§3) and 1 example of a description with the resulting profile. No question rules (they arrive in T040).
-- [ ] T019 Create `references/workflow/2-DECISION.md` with steps 1 to 5 of [`PLAN.md` §4.2](PLAN.md#42-decision-algorithm), a `## Stack choice` section with rules 1, 2 and 4 of [`PLAN.md` §4.3](PLAN.md#43-stack-choice) and the empty matrix (cells with `?`) following [`DATA-MODEL.md` §5](DATA-MODEL.md#5-decision-matrix)
+- [ ] T019 Create `references/workflow/2-DECISION.md` with steps 1 to 5 of [`PLAN.md` §4.2](PLAN.md#42-decision-algorithm) and a `## Stack choice` section with rules 1, 2 and 4 of [`PLAN.md` §4.3](PLAN.md#43-stack-choice). Do not create the `## Decision matrix` section: T028 creates it with all its values.
 - [ ] T020 Create `references/workflow/3-REPORT.md` following [`contracts/REPORT.md`](contracts/REPORT.md), with a short example report
 - [ ] T021 [P] Create `skills/archifact/assets/ADR-TEMPLATE.md` with the MADR sections: Context, Decision, Alternatives and Consequences
 - [ ] T022 [P] Create `skills/archifact/assets/C4-MERMAID-TEMPLATE.md` with a context diagram and a container diagram, with `<...>` placeholders
@@ -79,7 +79,7 @@
 - [ ] T025 [P] Create the 8 cards of `references/architectures/code/`
 - [ ] T026 [P] Create the 5 cards of `references/architectures/frontend/`
 - [ ] T027 Add the 20 cards to `references/architectures/_INDEX.md`
-- [ ] T028 Fill in the matrix of `references/workflow/2-DECISION.md`. Calculate `small-shop-django-react`, `b2b-saas-multitenant` and `large-org-many-teams` by hand, put the calculations in the PR description and check that the architecture expected by `SPEC.md` wins. If the matrix does not fit in 200 lines, move it to `references/workflow/2B-DECISION-MATRIX.md` and link it.
+- [ ] T028 Create the `## Decision matrix` section in `references/workflow/2-DECISION.md` with all its values, following [`DATA-MODEL.md` §5](DATA-MODEL.md#5-decision-matrix). Calculate `small-shop-django-react`, `b2b-saas-multitenant` and `large-org-many-teams` by hand, put the calculations in the PR description and check that the architecture expected by `SPEC.md` wins. If the matrix does not fit in 200 lines, move it to `references/workflow/2B-DECISION-MATRIX.md` and link it.
 
 **Checkpoint:** the foundation is ready and continuous integration is green.
 

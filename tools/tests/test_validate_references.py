@@ -226,6 +226,14 @@ def test_v10_reports_invalid_matrix() -> None:
     assert len(problems) >= 4
 
 
+def test_v10_ignores_decision_file_without_matrix(tmp_path: Path) -> None:
+    """V-10: a 2-DECISION.md without the matrix section is valid (T028 adds the matrix)."""
+    root = copy_valid_root(tmp_path)
+    decision = root / REFERENCES / "workflow/2-DECISION.md"
+    decision.write_text("# Decision\n\n## Stack choice\n", encoding="utf-8")
+    assert problems_of(root, "V-10") == []
+
+
 def test_v11_reports_lowercase_markdown_name(tmp_path: Path) -> None:
     """V-11: a `.md` file with a lowercase name outside the exceptions is reported."""
     root = copy_valid_root(tmp_path)
