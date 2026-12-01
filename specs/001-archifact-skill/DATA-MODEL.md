@@ -113,7 +113,7 @@ A table that states how well each architecture fits each driver value. It lives 
 
 The validator (V-10) and the skill find the matrix with these rules:
 
-1. The matrix is in a section with the exact title `## Decision matrix`.
+1. The matrix is in a section with the exact title `## Decision matrix`. Task T028 creates the whole section, with all its values; before T028 the section does not exist.
 2. That section has 3 subsections with the exact titles `### Deployment`, `### Code` and `### Frontend`, in this order.
 3. Each subsection has exactly 1 table.
 4. The first header cell is `Driver value`. The other header cells are the architecture ids of that layer, in the order of [§4.1](#41-exact-list-of-cards-id).
@@ -176,7 +176,7 @@ Each case matches an acceptance scenario of [`SPEC.md`](SPEC.md) with the same i
 | V-07 | Internal Markdown links point to files that exist. |
 | V-08 | Each file respects its line limit ([constitution §7](../../.specify/memory/CONSTITUTION.md#7-measurable-limits)). |
 | V-09 | Each test case has `prompt.md`, `case.yaml` and at least 1 grader, and `name` equals the folder name. |
-| V-10 | The decision matrix follows the format of [§5.1](#51-markdown-format), has no empty cells and no `?`, and all its cells are integers from 0 to 3. |
+| V-10 | If a file has the `## Decision matrix` section, the matrix follows the format of [§5.1](#51-markdown-format), has no empty cells and no `?`, and all its cells are integers from 0 to 3. A file without that section is not checked. |
 | V-11 | Every `.md` file in the repository has an uppercase name, except for the exceptions in [constitution §5.1](../../.specify/memory/CONSTITUTION.md#51-names). |
 
 **Validator output:** one error per line in the format of [constitution §6.8](../../.specify/memory/CONSTITUTION.md#6-python-code-rules). Exit code `0` if there are no errors and `1` if there are.
