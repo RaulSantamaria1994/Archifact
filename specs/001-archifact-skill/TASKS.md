@@ -74,11 +74,14 @@
 - [X] T022 [P] Create `skills/archifact/assets/C4-MERMAID-TEMPLATE.md` with a context diagram and a container diagram, with `<...>` placeholders
 
 **Base content**
+
+> **Links between cards (decision of the owner):** until T027, a card links only to cards that already exist (rule V-05). It names the other cards as code, for example `microservices`. T027 completes the links.
+
 - [X] T023 🛑 Create the pilot cards `references/architectures/deployment/MODULAR-MONOLITH.md`, `references/stacks/FASTAPI.md` and `references/technologies/DATABASES.md`, plus the 3 `_INDEX.md` files (table: `id`, name, one-line description and link). Apply the person's corrections to the templates too.
 - [ ] T024 [P] Create the other 6 cards of `references/architectures/deployment/` ([`DATA-MODEL.md` §4.1](DATA-MODEL.md#41-exact-list-of-cards-id)) with the same format as the pilot
 - [ ] T025 [P] Create the 8 cards of `references/architectures/code/`
 - [ ] T026 [P] Create the 5 cards of `references/architectures/frontend/`
-- [ ] T027 Add the 20 cards to `references/architectures/_INDEX.md`
+- [ ] T027 Add the 20 cards to `references/architectures/_INDEX.md`. Then, in every architecture card and in `references/stacks/FASTAPI.md`, fill `related`, `evolves_to` and `idiomatic_architectures` with the ids that now exist, and turn the card names of "Works well with" into links
 - [ ] T028 Create the `## Decision matrix` section in `references/workflow/2-DECISION.md` with all its values, following [`DATA-MODEL.md` §5](DATA-MODEL.md#5-decision-matrix). Calculate `small-shop-django-react`, `b2b-saas-multitenant` and `large-org-many-teams` by hand, put the calculations in the PR description and check that the architecture expected by `SPEC.md` wins. If the matrix does not fit in 200 lines, move it to `references/workflow/2B-DECISION-MATRIX.md` and link it.
 
 **Checkpoint:** the foundation is ready and continuous integration is green.
