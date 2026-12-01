@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Extra decision rules for high-traffic APIs, real time and live-system evolution, plus FastAPI cache and horizontal scaling; story-1 evals reach SC-001, SC-002 and SC-003 on iteration 2 (T035).
 - 2 test cases of story 2 in `skills/archifact/evals/`: `imposed-stack-angular-spring` and `user-asks-microservices-solo-dev`, each with 4 specific graders and the 4 common graders (T036).
 - Step 6 (imposed architecture) and the check for incompatible constraints (FR-005) in `references/workflow/2-DECISION.md` (T037).
+- Run of the 13 story-1 and story-2 eval cases with and without the skill; reports live in the local workspace `skills/archifact-workspace/iteration-3/` and are not versioned (T038). SC-004 is met (2/2 imposed cases). Story 1 stays above SC-001, SC-002 and SC-003.
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
