@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Template for technology cards, `references/technologies/_TEMPLATE.md` (T011).
 - Validator fixtures in `tools/tests/fixtures/`: a valid and an invalid copy of the repository structure (T012).
 - Tests for the validator, `tools/tests/test_validate_references.py`: 18 tests that cover V-01 to V-11 and the command line (T013).
+- Validator `tools/validate_references.py`, with the matrix rule V-10 in `tools/validate_matrix.py`; 19 tests pass (T014).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
