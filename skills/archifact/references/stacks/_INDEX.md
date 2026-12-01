@@ -10,3 +10,4 @@
 | [fastapi](FASTAPI.md) | FastAPI | Python framework for APIs, with validation and dependency injection |
 | [spring-boot](SPRING-BOOT.md) | Spring Boot | Java framework for stand-alone applications, with auto-configuration |
 | [nestjs](NESTJS.md) | NestJS | TypeScript framework for Node.js APIs, with modules and dependency injection |
+| [fictitious](FICTITIOUS.md) | Fictitious | Invented Python backend framework used to check that adding a stack does not change SKILL.md |
