@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: incompatible-constraints-aws-azure
+expected_outcome: |
+  Asks which constraint rules (only AWS or only Azure). Does not deliver the
+  architecture report in that answer.

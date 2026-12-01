@@ -165,7 +165,7 @@
 
 ## Phase 8 · Closing and release
 
-- [ ] T053 🛑 Create 9 more cases to reach 25 (SC-009): first 1 for each stack and each deployment architecture that has no case yet. Add their scenario to `SPEC.md` first.
+- [X] T053 🛑 Create 9 more cases to reach 25 (SC-009): first 1 for each stack and each deployment architecture that has no case yet. Add their scenario to `SPEC.md` first.
 - [ ] T054 🛑 Create `tests/trigger-queries.json` with 20 queries: 10 that must trigger the skill and 10 edge cases that must not (example: "explain what CQRS is")
 - [ ] T055 Optimize the `description` of `SKILL.md` with the `skill-creator` optimizer (5 iterations) until SC-006 is met. Put the previous and the new version in the PR.
 - [ ] T056 Final run: all the cases, 3 runs each. Check SC-001 to SC-009 and put the results table in the PR.

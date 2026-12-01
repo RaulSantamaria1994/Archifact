@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: vue-nuxt-content-site
+expected_outcome: |
+  Uses Nuxt. Recommends SSG or ISR for the 40 public articles. The folder
+  structure follows the Nuxt card (app/pages/ and the Nuxt app directory).

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: react-spa-kanban
+expected_outcome: |
+  Uses React. The folder structure follows the React card (src/app, src/pages
+  or the feature-sliced layers). Does not recommend a public SSG site.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: nestjs-internal-api
+expected_outcome: |
+  Uses NestJS. Recommends a modular monolith with one NestJS feature module per
+  business area (bookings and catalog). The folder structure follows the NestJS
+  card (src/app.module.ts and one folder per module).
