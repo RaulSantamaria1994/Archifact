@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "archifact",
+  "displayName": "Archifact",
+  "version": "0.3.0",
+  "description": "Recommends a software architecture per layer and adapts it to the stack. Claude Code plugin is one install path.",
+  "author": {
+    "name": "RaulSantamaria1994",
+    "url": "https://github.com/RaulSantamaria1994"
+  },
+  "homepage": "https://github.com/RaulSantamaria1994/Archifact",
+  "repository": "https://github.com/RaulSantamaria1994/Archifact",
+  "license": "MIT",
+  "keywords": ["architecture", "agent-skills"]
+}
