@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "archifact",
   "displayName": "Archifact",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "Recommends a software architecture per layer and adapts it to the stack. Claude Code plugin is one install path.",
   "author": {
     "name": "RaulSantamaria1994",

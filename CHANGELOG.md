@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Claude Code plugin version is `1.0.0`. `SECURITY.md` lists 1.0.x. The README points to the GitHub release and the `archifact.skill` download.
+
 ## [1.0.0] - 2026-12-01
 
 ### Added

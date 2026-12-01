@@ -4,9 +4,11 @@
 
 | Version | Supported |
 |---|---|
+| 1.0.x | Yes |
 | `main` branch | Yes |
 
-There is no published release yet. Until `v1.0.0` exists, only the `main` branch receives security fixes.
+Fixes land on `main` first.
+They ship in the next 1.0.x GitHub release.
 
 ## Scope
 

@@ -8,7 +8,7 @@ The skill returns one architecture per layer, the folder tree, technologies and 
 It respects the technologies and architectures you impose.
 
 The skill is ready to install.
-The `1.0.0` GitHub release is task T060.
+The current release is [1.0.0](https://github.com/RaulSantamaria1994/Archifact/releases/tag/v1.0.0).
 
 ## Contents
 - [Install](#install)
@@ -88,10 +88,12 @@ Custom skills need a Pro, Max, Ultra, Team or Enterprise plan.
 Turn on **Code execution and file creation** under **Settings → Capabilities**
 ([help](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)).
 
-1. Package `skills/archifact` as `archifact.skill` (a zip whose root is `archifact/SKILL.md`).
+1. Download [`archifact.skill`](https://github.com/RaulSantamaria1994/Archifact/releases/download/v1.0.0/archifact.skill) from the [1.0.0 release](https://github.com/RaulSantamaria1994/Archifact/releases/tag/v1.0.0).
 2. Open **Settings → Capabilities → Skills** (or **Customize → Skills**).
 3. Upload `archifact.skill`.
 4. Enable the skill.
+
+To package from a clone instead, zip `skills/archifact` so the archive root is `archifact/SKILL.md`.
 
 Skills uploaded to claude.ai do not sync to Claude Code or the API.
 
