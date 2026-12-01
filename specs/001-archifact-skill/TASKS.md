@@ -63,10 +63,10 @@
 - [X] T013 Write `tools/tests/test_validate_references.py` with at least 1 test per rule V-01 to V-11 ([`DATA-MODEL.md` §9](DATA-MODEL.md#9-validation-rules)). Check that all of them fail.
 - [X] T014 Implement `tools/validate_references.py` until all the tests of T013 pass
 - [X] T015 Create `.github/workflows/validate.yml`: a job named `validate` that, on each PR to `main`, runs the validator, `ruff check`, `ruff format --check` and `pytest`
-- [ ] T016 🛑 (person) Turn on the "Require status checks to pass" rule with the `validate` check in the `protect-main` ruleset ([`CONTRIBUTING.md` §2.2](../../CONTRIBUTING.md#22-protecting-main))
+- [X] T016 🛑 (person) Turn on the "Require status checks to pass" rule with the `validate` check in the `protect-main` ruleset ([`CONTRIBUTING.md` §2.2](../../CONTRIBUTING.md#22-protecting-main))
 
 **Skill**
-- [ ] T017 Create `skills/archifact/SKILL.md` following [`contracts/SKILL-MD.md`](contracts/SKILL-MD.md)
+- [X] T017 Create `skills/archifact/SKILL.md` following [`contracts/SKILL-MD.md`](contracts/SKILL-MD.md)
 - [ ] T018 Create `references/workflow/1-INTERVIEW.md` with the driver table ([`DATA-MODEL.md` §1](DATA-MODEL.md#1-driver)), the constraints (§2), the profile template (§3) and 1 example of a description with the resulting profile. No question rules (they arrive in T040).
 - [ ] T019 Create `references/workflow/2-DECISION.md` with steps 1 to 5 of [`PLAN.md` §4.2](PLAN.md#42-decision-algorithm) and a `## Stack choice` section with rules 1, 2 and 4 of [`PLAN.md` §4.3](PLAN.md#43-stack-choice). Do not create the `## Decision matrix` section: T028 creates it with all its values.
 - [ ] T020 Create `references/workflow/3-REPORT.md` following [`contracts/REPORT.md`](contracts/REPORT.md), with a short example report
