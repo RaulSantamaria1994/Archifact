@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `references/workflow/3-REPORT.md`: report rules, the 15-section template and a short example (T020).
 - `assets/ADR-TEMPLATE.md`: ADR template with the sections Context, Decision, Alternatives and Consequences (T021).
 - `assets/C4-MERMAID-TEMPLATE.md`: Mermaid C4 context and container diagram templates (T022).
+- Pilot cards `MODULAR-MONOLITH.md`, `FASTAPI.md` and `DATABASES.md`, and the 3 `_INDEX.md` files (T023).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
