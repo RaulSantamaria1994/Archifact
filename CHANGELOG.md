@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Graded iteration-1 evals, `benchmark.json` and the skill-creator viewer; waiting for the person's `feedback.json` (T034).
 - Extra decision rules for high-traffic APIs, real time and live-system evolution, plus FastAPI cache and horizontal scaling; story-1 evals reach SC-001, SC-002 and SC-003 on iteration 2 (T035).
 - 2 test cases of story 2 in `skills/archifact/evals/`: `imposed-stack-angular-spring` and `user-asks-microservices-solo-dev`, each with 4 specific graders and the 4 common graders (T036).
+- Step 6 (imposed architecture) and the check for incompatible constraints (FR-005) in `references/workflow/2-DECISION.md` (T037).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
