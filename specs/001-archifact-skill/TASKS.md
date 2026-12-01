@@ -172,7 +172,7 @@
 - [X] T057 [P] Create `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` following the official Claude Code plugin documentation. This is one install path, not the only host. Test the installation.
 - [X] T058 Package the `.skill` with the `skill-creator` script. Check that it does not include `evals/` or `archifact-workspace/`.
 - [X] T059 Complete `README.md`: installation in Agent Skills hosts (Cursor, Claude Code, claude.ai, GitHub Copilot, Gemini CLI), and 1 real example report
-- [ ] T060 🛑 Open the `chore/release-1.0.0` PR that moves the CHANGELOG to `[1.0.0]`. After the merge, the person creates the `v1.0.0` tag and the GitHub release with the `.skill` attached.
+- [X] T060 🛑 Open the `chore/release-1.0.0` PR that moves the CHANGELOG to `[1.0.0]`. After the merge, the person creates the `v1.0.0` tag and the GitHub release with the `.skill` attached.
 
 ---
 

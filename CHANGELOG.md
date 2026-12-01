@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-01
+
 ### Added
 - Project documentation: constitution, specification, plan, data model, contracts, tasks, `AGENTS.md` and `CONTRIBUTING.md` (#1).
 - `LICENSE` with the MIT license (T002, #2).
@@ -64,6 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Claude Code plugin manifests `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. This is one install path, not the only host (T057).
 - Packaged `archifact.skill` with skill-creator `package_skill.py`. The archive excludes `evals/` and does not include `archifact-workspace/` (T058). The `.skill` file is not versioned.
 - `README.md` with install steps for Cursor, Claude Code, claude.ai, GitHub Copilot and Gemini CLI, plus one real eval report (T059).
+- First public release of the Archifact skill (T060).
 
 ### Changed
 - Spec 001 is host-agnostic: any agent that loads Agent Skills. Specification 002 (MCP) targets any MCP client.
@@ -82,4 +85,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - The validator found the matrix section when a sentence quoted `## Decision matrix`; it now needs the exact title line (T019).
 
-[Unreleased]: https://github.com/RaulSantamaria1994/Archifact/commits/main
+[Unreleased]: https://github.com/RaulSantamaria1994/Archifact/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/RaulSantamaria1994/Archifact/releases/tag/v1.0.0
