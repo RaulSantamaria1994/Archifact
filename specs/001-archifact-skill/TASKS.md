@@ -97,7 +97,7 @@
 - [X] T029 [US1] 🛑 Create the 11 cases of story 1 in `skills/archifact/evals/<id>/` following [`contracts/EVAL-CASE.md`](contracts/EVAL-CASE.md). In the PR, include a table with the case, a summary of the prompt and the `expected_outcome` for the person to review.
 
 **Implementation**
-- [ ] T030 [P] [US1] Create the other 7 cards of `references/stacks/` with the same format as `FASTAPI.md`
+- [X] T030 [P] [US1] Create the other 7 cards of `references/stacks/` with the same format as `FASTAPI.md`
 - [ ] T031 [US1] Add the 8 cards to `references/stacks/_INDEX.md`
 - [ ] T032 [US1] Complete the special cases "stack without a card" (FR-011) and "out of scope" in `SKILL.md`
 
