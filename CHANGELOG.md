@@ -54,6 +54,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Run of the 16 story-1 to 4 eval cases with and without the skill; reports live in the local workspace `skills/archifact-workspace/iteration-5/` and are not versioned (T046). The no-stack case passes. Stories 1 to 3 stay above SC-001 to SC-005. Every Technologies row now names an alternative.
 - Tests for the freshness checker, `tools/tests/test_check_freshness.py`: 8 tests for the 3 age limits, the SPEC old-card scenario and the command line (T047).
 - Freshness checker `tools/check_freshness.py`: lists cards older than architecture 365, stack 90 or technology 180 days and exits with code 1 (T048).
+- SPEC scenario `validator-reports-missing-field` in `tools/tests/test_validate_references.py`: a card without `last_reviewed` makes the validator print the file, the field and how to fix it, and exit with code 1 (T049).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
