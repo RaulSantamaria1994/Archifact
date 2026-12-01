@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8 code architecture cards: layered, hexagonal, clean and onion, DDD, vertical slice, CQRS, event sourcing, and MVC, MVP and MVVM (T025).
 - 5 frontend architecture cards: rendering strategies, feature-sliced design, state management, backend for frontend, and micro-frontends (T026).
 - Links between the 20 architecture cards: `related`, `evolves_to` and the "Works well with" links, and the `idiomatic_architectures` of `FASTAPI.md` (T027).
+- Decision matrix in `references/workflow/2B-DECISION-MATRIX.md`: the fit (0–3) of the 20 architectures for the 38 values of the 13 scored drivers, linked from step 2 of `2-DECISION.md` (T028).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
