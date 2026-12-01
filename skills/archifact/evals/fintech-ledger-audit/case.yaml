@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fintech-ledger-audit
+expected_outcome: |
+  Recommends hexagonal architecture for the code. Recommends event sourcing only
+  in the accounting module; the other modules store their current state
+  directly.
