@@ -63,6 +63,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Final eval run of the 25 cases, 3 runs with the skill and 3 without; reports live in the local workspace `skills/archifact-workspace/iteration-6/` and are not versioned (T056). SC-001 93.5 %, SC-002 +34 points, SC-003 to SC-009 met.
 - Claude Code plugin manifests `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. This is one install path, not the only host (T057).
 - Packaged `archifact.skill` with skill-creator `package_skill.py`. The archive excludes `evals/` and does not include `archifact-workspace/` (T058). The `.skill` file is not versioned.
+- `README.md` with install steps for Cursor, Claude Code, claude.ai, GitHub Copilot and Gemini CLI, plus one real eval report (T059).
 
 ### Changed
 - Spec 001 is host-agnostic: any agent that loads Agent Skills. Specification 002 (MCP) targets any MCP client.
