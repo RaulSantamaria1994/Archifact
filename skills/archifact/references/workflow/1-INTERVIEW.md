@@ -2,6 +2,13 @@
 
 Read this file in steps 1 and 2 of `SKILL.md`. It defines the data to collect and the profile to build.
 
+## Contents
+1. [Drivers](#drivers)
+2. [Constraints](#constraints)
+3. [Questions](#questions)
+4. [Project profile](#project-profile)
+5. [Example](#example)
+
 ## Drivers
 
 A driver is a project characteristic that influences the decision. There are 14.
@@ -40,6 +47,46 @@ A constraint is something the user imposes. Always respect it (principle I).
 | `max-budget` | A spending limit | "At most €20 per month" |
 
 A known stack (D04) is a preference, not a constraint. A stack is a constraint only when the user says it is mandatory.
+
+## Questions
+
+A **round** is one message that asks questions and then waits for the user's answers.
+Fill every driver you can from the description before you ask.
+
+### Missing values
+
+| Situation | Action |
+|---|---|
+| The description gives a value | Use it. Origin: `user`. |
+| The user says they do not know | Use the default of that driver. Origin: `assumed`. Do not ask it again. |
+| A non-critical driver has no value | Use the default. Origin: `assumed`. Do not ask. |
+| A critical driver has no value | Ask. Do not write the report in that message. |
+
+Critical drivers: D01, D02, D03, D05 and D06.
+
+If 0 critical drivers are missing, skip questions and build the profile.
+
+### Rounds (FR-003)
+
+1. Ask only missing critical drivers.
+2. Use the text in the "Question" column of the driver table.
+3. Ask at most 5 questions per round.
+4. Stop after the questions. Wait for the answer. Do not write the report.
+5. Run at most 2 rounds.
+
+**Example (round 1).** Description: "I want to build an app."
+Missing critical drivers: D01, D02, D03, D05 and D06.
+Ask those 5 questions. Do not write the report.
+
+### Defaults after 2 rounds (FR-004)
+
+After 2 rounds, use the default of each driver that has no value yet.
+Set origin to `assumed`.
+List every `assumed` value in the "Assumptions" section of the report.
+
+**Example.** The user says they do not know the number of users or the deadline.
+Use D05 = fewer than 100 and D06 = 3–12 months.
+List both in "Assumptions". Do not ask those 2 drivers.
 
 ## Project profile
 
