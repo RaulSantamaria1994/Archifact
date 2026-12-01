@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Run of the 15 story-1, 2 and 3 eval cases with and without the skill; reports live in the local workspace `skills/archifact-workspace/iteration-4/` and are not versioned (T041). SC-005 is met (the vague case asks before recommending). Story 1 stays above SC-001, SC-002 and SC-003. Story 2 stays at SC-004. "I do not have a deadline" now uses D06 = 3–12 months.
 - 1 test case of story 4 in `skills/archifact/evals/`: `no-stack-suggests-stack` (4 specific graders and the 4 common graders) (T042).
 - 6 technology cards: messaging, caching, auth, hosting-deploy, observability and testing (T043).
+- The 7 technology cards listed in `references/technologies/_INDEX.md` (T044).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
