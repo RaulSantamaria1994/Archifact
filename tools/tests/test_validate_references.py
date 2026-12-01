@@ -234,6 +234,15 @@ def test_v10_ignores_decision_file_without_matrix(tmp_path: Path) -> None:
     assert problems_of(root, "V-10") == []
 
 
+def test_v10_ignores_matrix_title_quoted_in_text(tmp_path: Path) -> None:
+    """V-10: a sentence that quotes `## Decision matrix` is not the matrix section."""
+    root = copy_valid_root(tmp_path)
+    decision = root / REFERENCES / "workflow/2-DECISION.md"
+    text = "# Decision\n\nRead the fit in the `## Decision matrix` section.\n"
+    decision.write_text(text, encoding="utf-8")
+    assert problems_of(root, "V-10") == []
+
+
 def test_v11_reports_lowercase_markdown_name(tmp_path: Path) -> None:
     """V-11: a `.md` file with a lowercase name outside the exceptions is reported."""
     root = copy_valid_root(tmp_path)

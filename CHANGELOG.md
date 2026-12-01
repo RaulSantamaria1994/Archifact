@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Continuous integration: `.github/workflows/validate.yml` runs the validator, `ruff` and `pytest` on each pull request to `main` (T015).
 - `skills/archifact/SKILL.md`: purpose, principles, the 6-step workflow, special cases and reference map (T017).
 - `references/workflow/1-INTERVIEW.md`: drivers, constraints, profile template and an example (T018).
+- `references/workflow/2-DECISION.md`: layers, decision algorithm (steps 1 to 5), complexity table and stack choice (T019).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
@@ -32,5 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DATA-MODEL.md` §5.1 defines the Markdown format of the decision matrix, and V-10 checks it.
 - D04 ("Known stack") is no longer scored: it only chooses the stack (new `PLAN.md` §4.3, FR-024 and decision R-14).
 - The decision matrix is created in T028 with all its values, not in T019 with `?` cells. V-10 only checks a file that has the `## Decision matrix` section.
+
+### Fixed
+- The validator found the matrix section when a sentence quoted `## Decision matrix`; it now needs the exact title line (T019).
 
 [Unreleased]: https://github.com/RaulSantamaria1994/Archifact/commits/main

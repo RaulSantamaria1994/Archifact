@@ -87,7 +87,11 @@ def check_matrices(texts: dict[Path, str]) -> list[tuple[Path, str]]:
     A file without the `## Decision matrix` section is not checked: task T028 creates it.
     """
     present = [relative for relative in MATRIX_FILES if relative in texts]
-    with_matrix = [relative for relative in present if "## Decision matrix" in texts[relative]]
+    with_matrix = []
+    for relative in present:
+        # Match the exact title line: a sentence can quote "## Decision matrix" in its text.
+        if "## Decision matrix" in texts[relative].splitlines():
+            with_matrix.append(relative)
     problems = []
     for relative in with_matrix:
         sections = _matrix_sections(texts[relative])
