@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 7 stack cards: React, Next.js, Angular, Nuxt, Django, Spring Boot and NestJS (T030).
 - The 8 stack cards listed in `references/stacks/_INDEX.md` (T031).
 - Special cases in `SKILL.md` for a stack without a card (FR-011) and for out of scope (T032).
+- Run of the 11 story-1 eval cases with and without the skill; reports live in the local workspace `skills/archifact-workspace/iteration-1/` and are not versioned (T033).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).

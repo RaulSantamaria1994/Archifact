@@ -102,7 +102,7 @@
 - [X] T032 [US1] Complete the special cases "stack without a card" (FR-011) and "out of scope" in `SKILL.md`
 
 **Evaluation**
-- [ ] T033 [US1] Run the 11 cases with `skill-creator`, with and without the skill (1 run per case). Save them in `skills/archifact-workspace/iteration-1/`, with `timing.json`. This task does not change versioned files: its PR only marks the task and summarizes the results.
+- [X] T033 [US1] Run the 11 cases with `skill-creator`, with and without the skill (1 run per case). Save them in `skills/archifact-workspace/iteration-1/`, with `timing.json`. This task does not change versioned files: its PR only marks the task and summarizes the results.
 - [ ] T034 [US1] 🛑 Grade, generate `benchmark.json` and the viewer with `generate_review.py`, and deliver it to the person. Wait for their `feedback.json`.
 - [ ] T035 [US1] Fix and iterate (5 iterations at most, one branch for all of them) until SC-001, SC-002 and SC-003 are met. If they are not met in the fifth one, stop and report.
 
