@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `skills/archifact/SKILL.md`: purpose, principles, the 6-step workflow, special cases and reference map (T017).
 - `references/workflow/1-INTERVIEW.md`: drivers, constraints, profile template and an example (T018).
 - `references/workflow/2-DECISION.md`: layers, decision algorithm (steps 1 to 5), complexity table and stack choice (T019).
+- `references/workflow/3-REPORT.md`: report rules, the 15-section template and a short example (T020).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
