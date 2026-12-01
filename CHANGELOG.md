@@ -57,6 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - SPEC scenario `validator-reports-missing-field` in `tools/tests/test_validate_references.py`: a card without `last_reviewed` makes the validator print the file, the field and how to fix it, and exit with code 1 (T049).
 - Monthly GitHub Action `.github/workflows/freshness.yml`: on day 1 of each month it runs `check_freshness.py` and opens an issue with the outdated cards (T050).
 - Issue templates `NEW-STACK.md`, `KNOWLEDGE-UPDATE.md` and `WRONG-RECOMMENDATION.md` in `.github/ISSUE_TEMPLATE/` (T051).
+- Manual test of SC-008: adding the fictitious stack `fictitious` changed 3 recipe items (card, index, eval case) and did not change `SKILL.md`; the test PR was closed without merging (T052).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
