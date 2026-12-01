@@ -97,6 +97,14 @@ Choose the stack after the architecture. Apply the first rule that matches:
 2. **Known stack (D04).** If the team knows a stack that covers the product type (D01), use it. Label it `[SUGGESTED]` and write in "Recommendation" that it was chosen because the team knows it.
    - If D04 lists several stacks, use the first one the user wrote.
    - For D01 = `web + API`, the stack is one frontend stack plus one backend stack, or one `fullstack` stack.
+3. **No stack.** If D04 is `none` or empty, propose a stack that has a card. Label it `[SUGGESTED]` in the report. Write in "Recommendation" why it fits D01. Do not say the team knows it.
+   - Choose only an `id` from `references/stacks/_INDEX.md`.
+   - For D01 = `API`, propose one backend stack: `fastapi`, `django`, `nestjs` or `spring-boot`.
+   - For D01 = `web`, propose one frontend or fullstack stack: `react`, `angular`, `nextjs` or `vue-nuxt`.
+   - For D01 = `web + API`, propose one `fullstack` stack, or one frontend stack plus one backend stack.
+   - When D03 = 1–3, propose one stack, not two: a `fullstack` card, or `django`.
+   - Do not propose a stack named in a `forbidden-technology` constraint.
+   - Example: D01 = web + API, D03 = 1–3, D04 = none. Propose `django` or `nextjs`. Reason: one framework covers the web UI and the API for 3 people.
 
 Then check for conflicts:
 

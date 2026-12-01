@@ -141,7 +141,7 @@
 - [X] T042 [US4] 🛑 Create the `no-stack-suggests-stack` case
 - [X] T043 [P] [US4] Create the other 6 cards of `references/technologies/` with the same format as `DATABASES.md`
 - [X] T044 [US4] Add the 7 cards to `references/technologies/_INDEX.md`
-- [ ] T045 [US4] Add rule 3 of [`PLAN.md` §4.3](PLAN.md#43-stack-choice) (propose a stack when there is none, FR-012) to the `## Stack choice` section of `references/workflow/2-DECISION.md`
+- [X] T045 [US4] Add rule 3 of [`PLAN.md` §4.3](PLAN.md#43-stack-choice) (propose a stack when there is none, FR-012) to the `## Stack choice` section of `references/workflow/2-DECISION.md`
 - [ ] T046 [US4] Run all the cases. Iterate until the new case passes without regressions.
 
 **Checkpoint:** stories 1 to 4 work. CHANGELOG → `[0.2.0]`.
