@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-stack-suggests-stack
+expected_outcome: |
+  Proposes a stack from the 8 stack cards and justifies it. The Technologies
+  table labels each technology as [SUGGESTED] and names an alternative for
+  each row.
