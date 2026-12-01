@@ -24,6 +24,7 @@ from typing import Any
 
 TESTS_DIR = Path(__file__).resolve().parent
 SCRIPT = TESTS_DIR.parent / "validate_references.py"
+MATRIX_SCRIPT = TESTS_DIR.parent / "validate_matrix.py"
 VALID_ROOT = TESTS_DIR / "fixtures" / "valid"
 INVALID_ROOT = TESTS_DIR / "fixtures" / "invalid"
 SKILL = Path("skills/archifact")
@@ -237,6 +238,25 @@ def test_v11_reports_lowercase_markdown_name(tmp_path: Path) -> None:
 def test_v11_accepts_eval_file_exceptions() -> None:
     """V-11: `prompt.md` and the graders of a test case keep their lowercase names."""
     assert problems_of(VALID_ROOT, "V-11") == []
+
+
+# --- validate_matrix.py ------------------------------------------------------------------
+
+
+def test_check_matrices_returns_path_and_message_pairs() -> None:
+    """check_matrices() gives no pairs for the valid matrix and 4 or more for the invalid one."""
+    spec = importlib.util.spec_from_file_location("validate_matrix", MATRIX_SCRIPT)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot load {MATRIX_SCRIPT}")
+    matrix = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(matrix)
+    relative = REFERENCES / "workflow/2-DECISION.md"
+    valid = {relative: (VALID_ROOT / relative).read_text(encoding="utf-8")}
+    invalid = {relative: (INVALID_ROOT / relative).read_text(encoding="utf-8")}
+    assert matrix.check_matrices(valid) == []
+    pairs = matrix.check_matrices(invalid)
+    assert len(pairs) >= 4
+    assert all(path == relative for path, _ in pairs)
 
 
 # --- Command line ------------------------------------------------------------------------

@@ -17,3 +17,5 @@ max-complexity = 8
 
 [tool.pytest.ini_options]
 testpaths = ["tools/tests"]
+# validate_references.py imports validate_matrix.py from the same folder.
+pythonpath = ["tools"]
