@@ -1,15 +1,18 @@
 ---
 name: archifact
 description: >
-  Recommends the right software architecture for a project and adapts it to the
-  chosen framework or language (React, Next.js, Angular, Vue, Django, FastAPI,
-  Spring Boot, NestJS). Returns the folder structure, the suggested technologies,
-  the trade-offs and when to evolve, respecting the technologies that the user
-  imposes. Use it whenever someone describes a project or app they are going to
-  build and asks how to structure it, which architecture or pattern to use
-  (monolith, microservices, hexagonal, clean, DDD, CQRS, MVVM, feature-sliced),
-  which stack to choose or how to organize the folders, even if they do not say
-  "architecture".
+  Use this skill when someone will build or modernize a product and needs an
+  architecture, a stack, or a folder tree. Recommend an architecture per layer
+  and adapt it to the framework or language (React, Next.js, Angular, Vue,
+  Django, FastAPI, Spring Boot, NestJS). Return the folder structure, the
+  suggested technologies, the trade-offs, and when to evolve. Respect the
+  technologies and architectures that the user imposes. Use it when they
+  describe a shop, API, SaaS, chat, or any app they will build, even in one
+  short sentence. Use it when they ask how to structure folders or which
+  pattern to pick: monolith, microservices, hexagonal, clean, DDD, CQRS,
+  MVVM, feature-sliced. Use it when they also ask for an ADR with the
+  recommendation. Do not use it for definitions, exam answers, code patches,
+  reviews, career advice, version numbers, or teaching diagrams.
 ---
 
 # Archifact
