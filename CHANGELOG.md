@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pilot cards `MODULAR-MONOLITH.md`, `FASTAPI.md` and `DATABASES.md`, and the 3 `_INDEX.md` files (T023).
 - 6 deployment architecture cards: layered monolith, microservices, serverless, event-driven, microkernel, and pipes and filters (T024).
 - 8 code architecture cards: layered, hexagonal, clean and onion, DDD, vertical slice, CQRS, event sourcing, and MVC, MVP and MVVM (T025).
+- 5 frontend architecture cards: rendering strategies, feature-sliced design, state management, backend for frontend, and micro-frontends (T026).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
