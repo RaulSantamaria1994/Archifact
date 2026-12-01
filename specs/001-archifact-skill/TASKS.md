@@ -170,7 +170,7 @@
 - [X] T055 Optimize the `description` of `SKILL.md` with the `skill-creator` optimizer (5 iterations) until SC-006 is met. Put the previous and the new version in the PR.
 - [X] T056 Final run: all the cases, 3 runs each. Check SC-001 to SC-009 and put the results table in the PR.
 - [X] T057 [P] Create `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` following the official Claude Code plugin documentation. This is one install path, not the only host. Test the installation.
-- [ ] T058 Package the `.skill` with the `skill-creator` script. Check that it does not include `evals/` or `archifact-workspace/`.
+- [X] T058 Package the `.skill` with the `skill-creator` script. Check that it does not include `evals/` or `archifact-workspace/`.
 - [ ] T059 Complete `README.md`: installation in Agent Skills hosts (Cursor, Claude Code, claude.ai, GitHub Copilot, Gemini CLI), and 1 real example report
 - [ ] T060 🛑 Open the `chore/release-1.0.0` PR that moves the CHANGELOG to `[1.0.0]`. After the merge, the person creates the `v1.0.0` tag and the GitHub release with the `.skill` attached.
 
