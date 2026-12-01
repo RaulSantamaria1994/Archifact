@@ -59,6 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Issue templates `NEW-STACK.md`, `KNOWLEDGE-UPDATE.md` and `WRONG-RECOMMENDATION.md` in `.github/ISSUE_TEMPLATE/` (T051).
 - Manual test of SC-008: adding the fictitious stack `fictitious` changed 3 recipe items (card, index, eval case) and did not change `SKILL.md`; the test PR was closed without merging (T052).
 - 9 eval cases to reach 25 (SC-009): Nuxt, NestJS, serverless, microkernel, pipes and filters, incompatible constraints, mobile out of scope, ADR on request, and a React SPA (T053).
+- Trigger eval set `tests/trigger-queries.json`: 10 queries that must invoke the skill and 10 near-miss queries that must not (T054).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
