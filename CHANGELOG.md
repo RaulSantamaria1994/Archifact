@@ -56,6 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Freshness checker `tools/check_freshness.py`: lists cards older than architecture 365, stack 90 or technology 180 days and exits with code 1 (T048).
 - SPEC scenario `validator-reports-missing-field` in `tools/tests/test_validate_references.py`: a card without `last_reviewed` makes the validator print the file, the field and how to fix it, and exit with code 1 (T049).
 - Monthly GitHub Action `.github/workflows/freshness.yml`: on day 1 of each month it runs `check_freshness.py` and opens an issue with the outdated cards (T050).
+- Issue templates `NEW-STACK.md`, `KNOWLEDGE-UPDATE.md` and `WRONG-RECOMMENDATION.md` in `.github/ISSUE_TEMPLATE/` (T051).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
