@@ -8,8 +8,8 @@ last_reviewed: 2026-12-01
 sources:
   - https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices
   - https://martinfowler.com/bliki/MicroservicePremium.html
-related: [modular-monolith, event-driven, serverless]
-evolves_to: []
+related: [modular-monolith, event-driven, serverless, ddd]
+evolves_to: [modular-monolith]
 ---
 
 # Microservices
@@ -52,7 +52,7 @@ Each service owns one business capability and its own data, and talks to the oth
 
 - [event-driven](EVENT-DRIVEN.md): services communicate with events instead of direct calls.
 - [modular-monolith](MODULAR-MONOLITH.md): the usual starting point; services are extracted from its modules.
-- `ddd` (code layer): bounded contexts give the service boundaries.
+- [ddd](../code/DDD.md) (code layer): bounded contexts give the service boundaries.
 
 ## Signals to evolve
 

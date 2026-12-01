@@ -7,7 +7,7 @@ team_size: "1-30"
 last_reviewed: 2026-12-01
 sources:
   - https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters
-related: [event-driven]
+related: [event-driven, serverless]
 evolves_to: [event-driven]
 ---
 

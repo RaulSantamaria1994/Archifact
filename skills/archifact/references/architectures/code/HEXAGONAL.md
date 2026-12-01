@@ -7,7 +7,7 @@ team_size: "1-30"
 last_reviewed: 2026-12-01
 sources:
   - https://alistair.cockburn.us/hexagonal-architecture/
-related: [clean-onion, ddd]
+related: [clean-onion, ddd, modular-monolith]
 evolves_to: [ddd]
 ---
 

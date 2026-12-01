@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 6 deployment architecture cards: layered monolith, microservices, serverless, event-driven, microkernel, and pipes and filters (T024).
 - 8 code architecture cards: layered, hexagonal, clean and onion, DDD, vertical slice, CQRS, event sourcing, and MVC, MVP and MVVM (T025).
 - 5 frontend architecture cards: rendering strategies, feature-sliced design, state management, backend for frontend, and micro-frontends (T026).
+- Links between the 20 architecture cards: `related`, `evolves_to` and the "Works well with" links, and the `idiomatic_architectures` of `FASTAPI.md` (T027).
 
 ### Changed
 - Task T004 becomes the translation of the repository into English (decision R-10, #4).
