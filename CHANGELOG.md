@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The decision matrix is created in T028 with all its values, not in T019 with `?` cells. V-10 only checks a file that has the `## Decision matrix` section.
 
 - Links between cards are completed in T027, once the 20 architecture cards exist; until then a card links only to existing cards.
+- The `b2b-saas-multitenant` case expects layered or hexagonal code (complexity ≤ 3) instead of DDD (complexity 4), to agree with SC-003.
 
 ### Fixed
 - The validator found the matrix section when a sentence quoted `## Decision matrix`; it now needs the exact title line (T019).
