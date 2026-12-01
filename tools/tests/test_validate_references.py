@@ -1,16 +1,8 @@
 """Tests for tools/validate_references.py (rules V-01 to V-11 of DATA-MODEL.md §9).
 
-These tests define the interface that the validator must offer:
-
-- ``validate(root: Path) -> list[Problem]`` returns every problem found under ``root``.
-  ``root`` has the same structure as the repository.
-- ``Problem`` has 3 attributes: ``rule`` (for example ``"V-03"``), ``path`` (a ``Path``
-  relative to ``root``) and ``message`` (what fails and how to fix it).
-- Run as a script, ``python tools/validate_references.py [root]`` prints one problem per
-  line with the format ``<path>: <rule> <message>`` and exits with code 1 if there are
-  problems, or prints nothing and exits with code 0 if there are none.
-
-The fixtures are described in tools/tests/fixtures/README.md.
+``validate(root)`` returns ``Problem`` items with ``rule``, ``path`` and ``message``.
+The script prints ``<path>: <rule> <message>`` per line and exits 1 if there are problems.
+Fixtures: tools/tests/fixtures/README.md.
 """
 
 import importlib.util
@@ -105,16 +97,10 @@ def run_script(root: Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run(command, capture_output=True, text=True, check=False)
 
 
-# --- Valid fixture -----------------------------------------------------------------------
-
-
 def test_valid_fixture_has_no_problems() -> None:
     """The valid fixture breaks no rule."""
     validator = load_validator()
     assert validator.validate(VALID_ROOT) == []
-
-
-# --- V-01 to V-11 ------------------------------------------------------------------------
 
 
 def test_v01_reports_missing_mandatory_field() -> None:
@@ -133,11 +119,7 @@ def test_v02_reports_file_name_that_does_not_match_id() -> None:
 
 
 def test_v02_reports_repeated_id(tmp_path: Path) -> None:
-    """V-02: two cards with the same `id` are reported.
-
-    The copy also breaks the file-name part of V-02, so at least 2 problems are expected:
-    1 for the file name and at least 1 for the repeated `id`.
-    """
+    """V-02: two cards with the same `id` are reported (the copy also breaks the file name)."""
     root = copy_valid_root(tmp_path)
     stacks = root / REFERENCES / "stacks"
     shutil.copy(stacks / "FASTAPI.md", stacks / "FASTAPI-COPY.md")
@@ -257,9 +239,6 @@ def test_v11_accepts_eval_file_exceptions() -> None:
     assert problems_of(VALID_ROOT, "V-11") == []
 
 
-# --- validate_matrix.py ------------------------------------------------------------------
-
-
 def test_check_matrices_returns_path_and_message_pairs() -> None:
     """check_matrices() gives no pairs for the valid matrix and 4 or more for the invalid one."""
     spec = importlib.util.spec_from_file_location("validate_matrix", MATRIX_SCRIPT)
@@ -274,9 +253,6 @@ def test_check_matrices_returns_path_and_message_pairs() -> None:
     pairs = matrix.check_matrices(invalid)
     assert len(pairs) >= 4
     assert all(path == relative for path, _ in pairs)
-
-
-# --- Command line ------------------------------------------------------------------------
 
 
 def test_script_exits_with_0_and_no_output_when_valid() -> None:
@@ -294,3 +270,21 @@ def test_script_exits_with_1_and_one_problem_per_line_when_invalid() -> None:
     assert len(lines) >= 10
     for line in lines:
         assert re.match(r"^\S+: V-\d{2} .+$", line), line
+
+
+def test_validator_reports_missing_field(tmp_path: Path) -> None:
+    """SPEC: a card without last_reviewed is listed and the script exits with code 1."""
+    root = copy_valid_root(tmp_path)
+    card = REFERENCES / "stacks/FASTAPI.md"
+    path = root / card
+    path.write_text(
+        path.read_text(encoding="utf-8").replace("last_reviewed: 2026-11-25\n", ""),
+        encoding="utf-8",
+    )
+    result = run_script(root)
+    line = (
+        f"{card.as_posix()}: V-01 missing field 'last_reviewed'. "
+        "Add it to the frontmatter (contracts/STACK-CARD.md)."
+    )
+    assert result.returncode == 1
+    assert line in result.stdout.splitlines()
