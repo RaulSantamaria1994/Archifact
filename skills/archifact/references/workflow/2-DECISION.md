@@ -16,8 +16,17 @@ Choose one architecture for each layer:
 
 Apply these steps to each layer, in order.
 
+**Before step 1: incompatible constraints (FR-005).** Check the constraints of the profile in pairs. If 2 constraints cannot both be true, do not score. Follow the case "Incompatible constraints" of `SKILL.md`: ask which constraint rules, and wait for the answer.
+
+| Constraint | Incompatible with |
+|---|---|
+| `provider: only AWS` | `provider: only Azure` |
+| `imposed-technology: Spring Boot` | `forbidden-technology: Java` |
+| `imposed-architecture: serverless` | `provider: own servers only` |
+
 1. **Hard filter.** Discard every architecture that breaks a constraint of the profile.
    - Example: with the constraint `provider: own servers only`, discard `serverless`.
+   - If the filter discards every architecture of a layer, the constraints are incompatible. Ask as described before step 1.
 2. **Fit.** For each scored driver, read the fit (0–3) of each remaining architecture in [`2B-DECISION-MATRIX.md`](2B-DECISION-MATRIX.md). Use the row `<ID> = <value>` of the profile value.
    - Example: for D03 = 4–10, read the row `D03 = 4–10`.
 3. **Weight.** Give each scored driver a weight:
@@ -28,6 +37,11 @@ Apply these steps to each layer, in order.
 5. **Tie-break.** If the difference between the 2 highest scores is 10 % of the higher one or less, choose the architecture with the lower complexity (see `## Complexity`).
    - If both have the same complexity, keep the one with the higher score.
    - If the scores are also equal, choose the one listed first in `## Complexity`.
+6. **Imposed architecture.** If an `imposed-architecture` constraint names an architecture of this layer, use it, even if another one scores more.
+   - Write the scores of steps 1 to 5 in "Scores", unchanged.
+   - Write the winner of step 5 in "Discarded alternatives", with its score.
+   - Write in "Recommendation" that the architecture was chosen because the user imposed it.
+   - Write in "Risks and warnings" the cost of the imposed architecture: each driver where its fit is 0 or 1.
 
 **Example (deployment layer, 3 drivers to keep it short)**
 
@@ -39,6 +53,11 @@ Apply these steps to each layer, in order.
 | **Score** | | **18** | **2** |
 
 The difference is 16, more than 10 % of 18 (1.8). There is no tie: `modular-monolith` wins.
+
+**Imposed architecture example:** 1 developer imposes `microservices` (D01 = web + API, D02 = medium, D03 = 1–3, D05 = 100–10,000, D06 = 3–12 months, the rest by default).
+- Steps 1 to 5: `modular-monolith` scores 43 and `microservices` scores 30.
+- Step 6: use `microservices`. Write `modular-monolith` (43) in "Discarded alternatives".
+- "Risks and warnings": `microservices` has fit 0 for D03 = 1–3, and fit 1 for D08 = less than €50 and D09 = yes.
 
 **Tie-break example:** `layered-monolith` scores 40 and `modular-monolith` scores 38. The difference is 2, which is 10 % of 40 or less. `layered-monolith` has complexity 1 and `modular-monolith` has 2, so `layered-monolith` wins.
 
@@ -88,7 +107,7 @@ If the chosen stack has no card, follow the special case "Stack without a card" 
 
 ## Extra rules
 
-Apply these after the score and the stack choice. They do not undo the hard filter.
+Apply these after the score and the stack choice. They do not undo the hard filter or an imposed architecture (step 6).
 
 **High-traffic API (code).** If D01 = API and D05 = more than 10,000, choose `vertical-slice` or `hexagonal` for the code layer. Do not choose `layered`. Prefer `vertical-slice` when D02 is low or medium. Prefer `hexagonal` when D02 is high.
 

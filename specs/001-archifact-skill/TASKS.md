@@ -115,7 +115,7 @@
 **Independent test:** the 2 cases of story 2 meet SC-004.
 
 - [X] T036 [US2] 🛑 Create the 2 cases of story 2 in `skills/archifact/evals/`, with the review table in the PR
-- [ ] T037 [US2] Add to `references/workflow/2-DECISION.md` step 6 of [`PLAN.md` §4.2](PLAN.md#42-decision-algorithm) and the rule for incompatible constraints (FR-005)
+- [X] T037 [US2] Add to `references/workflow/2-DECISION.md` step 6 of [`PLAN.md` §4.2](PLAN.md#42-decision-algorithm) and the rule for incompatible constraints (FR-005)
 - [ ] T038 [US2] Run the cases of stories 1 and 2. Iterate until SC-004 is met without lowering the results of story 1.
 
 **Checkpoint:** stories 1 and 2 work.
