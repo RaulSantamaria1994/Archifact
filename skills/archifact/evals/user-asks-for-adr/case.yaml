@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: user-asks-for-adr
+expected_outcome: |
+  Delivers the full report and includes an ADR section with Context, Decision,
+  Alternatives and Consequences.

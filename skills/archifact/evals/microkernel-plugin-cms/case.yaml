@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: microkernel-plugin-cms
+expected_outcome: |
+  Recommends microkernel as the deployment architecture, with a core and
+  plug-ins that customers can add without changing the core.

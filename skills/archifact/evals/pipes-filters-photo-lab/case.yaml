@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: pipes-filters-photo-lab
+expected_outcome: |
+  Recommends pipes and filters as the deployment architecture. Each step
+  (resize, watermark, queue) is a filter in the chain.

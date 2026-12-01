@@ -97,6 +97,22 @@ The person who maintains the repository adds and updates cards following a fixed
 | `freshness-detects-old-card` | A stack card reviewed 100 days ago | The freshness checker runs | It lists the card as outdated |
 | `new-stack-without-skill-changes` | A new stack added with the recipe | A recommendation with that stack is requested | The skill uses the new card without changes to `SKILL.md` |
 
+### Closing coverage (SC-009)
+
+These 9 eval cases cover stacks and deployment architectures that had no case. They bring the suite to 25 cases.
+
+| ID | Given | When | Then |
+|---|---|---|---|
+| `vue-nuxt-content-site` | A team of 3 that knows Nuxt builds a public content site of 40 articles | They ask for the architecture | Uses Nuxt; recommends SSG or ISR for the articles; folder structure follows the Nuxt card |
+| `nestjs-internal-api` | A team of 5 that knows NestJS builds an internal bookings API | They ask for the architecture | Uses NestJS; recommends a modular monolith with 1 NestJS module per business area |
+| `serverless-webhook-worker` | A team of 2 with a budget under €50 processes image uploads with irregular peaks | They ask for the architecture | Recommends serverless as the deployment architecture |
+| `microkernel-plugin-cms` | A CMS that customers extend with their own features, team of 6, medium domain | They ask for the architecture | Recommends microkernel with a core and plug-ins |
+| `pipes-filters-photo-lab` | A print shop app that resizes, watermarks and queues photos in order | They ask for the architecture | Recommends pipes and filters as the deployment architecture |
+| `incompatible-constraints-aws-azure` | The user imposes only AWS and only Azure | They ask for the architecture | Asks which constraint rules and does not deliver the report in that answer |
+| `out-of-scope-mobile-with-web` | A team builds a Next.js shop and also wants an iOS app | They ask for the architecture | Delivers the web report; states that mobile is out of scope; warns in "Risks and warnings" |
+| `user-asks-for-adr` | A complete project description that also asks for an ADR | They ask for the architecture | Delivers the report and includes the ADR section |
+| `react-spa-kanban` | A team of 3 that knows React builds a private kanban board with no SEO need | They ask for the architecture | Uses React; folder structure follows the React card |
+
 ### Edge cases
 
 | Situation | Expected behavior |
