@@ -18,7 +18,7 @@ Apply these steps to each layer, in order.
 
 1. **Hard filter.** Discard every architecture that breaks a constraint of the profile.
    - Example: with the constraint `provider: own servers only`, discard `serverless`.
-2. **Fit.** For each scored driver, read the fit (0–3) of each remaining architecture in the `## Decision matrix` section. Use the row `<ID> = <value>` of the profile value.
+2. **Fit.** For each scored driver, read the fit (0–3) of each remaining architecture in [`2B-DECISION-MATRIX.md`](2B-DECISION-MATRIX.md). Use the row `<ID> = <value>` of the profile value.
    - Example: for D03 = 4–10, read the row `D03 = 4–10`.
 3. **Weight.** Give each scored driver a weight:
    - 3 if the user marked it as a priority;
